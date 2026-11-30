@@ -10,7 +10,8 @@ export function useReveal() {
     });
     const vh = window.innerHeight;
     const pending = els.filter((el) => {
-      if (el.getBoundingClientRect().top < vh) {
+      // Skip the rect read inside content-visibility sections: it would force their layout. They are below the fold anyway.
+      if (!el.closest(".cv") && el.getBoundingClientRect().top < vh) {
         el.classList.add("is-visible");
         return false;
       }

@@ -18,7 +18,7 @@ const ProjectsExplorer = () => {
   const chip = "chip chip-link pin aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground";
 
   return (
-    <Section id="projects" title="Projects" eyebrow="Treasure maps">
+    <Section id="projects" title="Projects" eyebrow="Treasure maps" cv={false}>
       <div role="group" aria-label="Filter by technology" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         <button type="button" aria-pressed={filter === null} onClick={() => pick(null)} className={`${chip} shrink-0`}>
           {filter === null && <Check className="mr-1 h-3 w-3" aria-hidden />}All

@@ -17,6 +17,14 @@ export function loadGsap(): Promise<Core> {
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
     gsap.registerPlugin(ScrollTrigger);
     void document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // A content-visibility section that renders for the first time can change its height: re-measure the triggers once.
+    let t = 0;
+    const onState = (e: Event) => {
+      if ((e as Event & { skipped?: boolean }).skipped) return;
+      clearTimeout(t);
+      t = window.setTimeout(() => ScrollTrigger.refresh(), 100);
+    };
+    document.querySelectorAll(".cv").forEach((el) => el.addEventListener("contentvisibilityautostatechange", onState));
     return { gsap, ScrollTrigger };
   })().catch((e) => {
     core = undefined; // a failed chunk can be retried

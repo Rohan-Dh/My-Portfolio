@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { wrap } from "@/lib/layout";
 
-const Section = ({ id, title, eyebrow, children }: { id: string; title: string; eyebrow: string; children: ReactNode }) => (
-  <section id={id} aria-labelledby={`${id}-h`} className="relative scroll-mt-10 py-14 md:py-[72px] lg:py-24">
+// `cv` skips layout/paint of off-screen sections (content-visibility). Off for a section that owns a fixed-position child.
+const Section = ({ id, title, eyebrow, children, cv = true }: { id: string; title: string; eyebrow: string; children: ReactNode; cv?: boolean }) => (
+  <section id={id} aria-labelledby={`${id}-h`} className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${cv ? " cv" : ""}`}>
     <div className={wrap}>
       <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
       <p className="eyebrow mb-3" aria-hidden>

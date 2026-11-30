@@ -16,7 +16,7 @@ export function createAscii(canvas: HTMLCanvasElement, img: HTMLImageElement): A
   let v = new Float32Array(0); // stretched luminance 0..1, -1 = transparent
   let edge = new Float32Array(0);
 
-  const rebuild = () => {
+  const rebuild = (paint = true) => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
@@ -64,7 +64,7 @@ export function createAscii(canvas: HTMLCanvasElement, img: HTMLImageElement): A
         if (m > max) max = m;
       }
     for (let i = 0; i < n; i++) edge[i] /= max;
-    draw();
+    if (paint) draw();
   };
 
   const draw = () => {
@@ -99,7 +99,9 @@ export function createAscii(canvas: HTMLCanvasElement, img: HTMLImageElement): A
     }
   };
 
-  rebuild();
+  // Sample and paint in separate tasks so neither one becomes a long task.
+  rebuild(false);
+  setTimeout(draw, 0);
   void document.fonts?.ready.then(draw);
-  return { draw, rebuild };
+  return { draw, rebuild: () => rebuild() };
 }

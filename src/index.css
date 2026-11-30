@@ -407,6 +407,12 @@
   }
 }
 
+/* Off-screen sections skip layout and paint until they near the viewport; `auto` remembers the real height once rendered. */
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ---------- Hero ---------- */
 .caret {
   display: inline-block;

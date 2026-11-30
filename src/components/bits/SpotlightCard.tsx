@@ -224,6 +224,8 @@ const SpotlightCard = ({
 
     const wake = () => {
       if (raf || !alive) return;
+      // Nothing to animate (no pointer, focus, press or ambient light): skip the frame and its forced layout read.
+      if (!pointer.active && !focus && !state.pressed && state.presence === 0 && state.flare === 0 && !settingsRef.current.ambient) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
