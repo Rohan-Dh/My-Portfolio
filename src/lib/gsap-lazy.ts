@@ -11,9 +11,27 @@ const afterIdle = () =>
     else window.addEventListener("load", go, { once: true });
   });
 
+// Every GSAP effect lives below the first screen. Wait until the visitor scrolls, or the About section is about to
+// come into view, so the chunk and its setup never compete with the first screen. Without both, nothing is animated and
+// the prerendered page is already in its final state.
+const nearEffects = () =>
+  new Promise<void>((res) => {
+    const about = document.getElementById("about");
+    if (!about || !("IntersectionObserver" in window)) return res();
+    const done = () => {
+      io.disconnect();
+      removeEventListener("scroll", done);
+      res();
+    };
+    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && done(), { rootMargin: "0px 0px 25% 0px" });
+    io.observe(about);
+    addEventListener("scroll", done, { once: true, passive: true });
+  });
+
 export function loadGsap(): Promise<Core> {
   core ??= (async () => {
     await afterIdle();
+    await nearEffects();
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
     gsap.registerPlugin(ScrollTrigger);
     void document.fonts?.ready.then(() => ScrollTrigger.refresh());
