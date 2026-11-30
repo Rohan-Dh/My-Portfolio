@@ -169,6 +169,11 @@ export const beyond = [
     title: "Technology exploration",
     text: "Experimenting with developer tools, AI coding agents, infrastructure and new technologies.",
   },
+  {
+    icon: "ship",
+    title: "One Piece",
+    text: "I'm a One Piece fan (Japanese anime). Between deploys, I'm somewhere on the Grand Line.",
+  },
 ] as const;
 
 export const stackMarquee = [

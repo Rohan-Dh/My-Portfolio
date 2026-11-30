@@ -782,3 +782,84 @@ html.motion-off .h1-line::after {
     transform: translateY(8px);
   }
 }
+
+/* ---------- One Piece card (GrandLine.tsx) ---------- */
+.gl-ship,
+.gl-flag {
+  transform-box: fill-box;
+}
+.gl-ship {
+  transform-origin: 50% 100%;
+}
+.gl-flag {
+  transform-origin: 0% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .gl-wave-front {
+    animation: gl-wave 4s linear infinite;
+  }
+  html:not(.motion-off) .gl-wave-back {
+    animation: gl-wave 7s linear infinite reverse;
+  }
+  html:not(.motion-off) .gl-ship {
+    animation: gl-bob 3.2s ease-in-out infinite;
+  }
+  html:not(.motion-off) .gl-flag {
+    animation: gl-flag 1.4s ease-in-out infinite;
+  }
+  html:not(.motion-off) .gl-gulls {
+    animation: gl-gulls 26s linear infinite;
+  }
+  html:not(.motion-off) .gl-sun {
+    animation: gl-sun 5s ease-in-out infinite;
+  }
+  /* hover/focus: full sail */
+  html:not(.motion-off) .group:hover .gl-wave-front,
+  html:not(.motion-off) .group:focus-within .gl-wave-front {
+    animation-duration: 1.6s;
+  }
+  html:not(.motion-off) .group:hover .gl-wave-back,
+  html:not(.motion-off) .group:focus-within .gl-wave-back {
+    animation-duration: 3s;
+  }
+  html:not(.motion-off) .group:hover .gl-flag,
+  html:not(.motion-off) .group:focus-within .gl-flag {
+    animation-duration: 0.45s;
+  }
+}
+@keyframes gl-wave {
+  to {
+    transform: translateX(-100px); /* one wave period: seamless loop */
+  }
+}
+@keyframes gl-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2.5deg);
+  }
+}
+@keyframes gl-flag {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.82) skewY(6deg);
+  }
+}
+@keyframes gl-gulls {
+  from {
+    transform: translateX(-380px);
+  }
+  to {
+    transform: translateX(700px);
+  }
+}
+@keyframes gl-sun {
+  50% {
+    opacity: 0.7;
+  }
+}

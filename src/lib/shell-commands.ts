@@ -71,6 +71,30 @@ export function run(input: string): Result {
       return { lines: [], action: { type: "clear" } };
     case "neofetch":
       return { lines: [...neofetchLogo.map((l, i) => `${l}  ${neofetchLines[i] ?? ""}`), ...neofetchLines.slice(neofetchLogo.length).map((l) => " ".repeat(18) + l)] };
+    case "wanted": {
+      // Easter egg (not in help): ASCII bounty poster, a nod to One Piece.
+      const row = (t = "") => `|${t.padStart(Math.ceil((34 + t.length) / 2)).padEnd(34)}|`;
+      return {
+        lines: [
+          "+----------------------------------+",
+          row("W A N T E D"),
+          row(),
+          row(".-----------."),
+          row("_|___________|_"),
+          row("(  ^       ^  )"),
+          row("(     ___     )"),
+          row("'-----------'"),
+          row(),
+          row(profile.name.toUpperCase()),
+          row("Backend Developer"),
+          row(),
+          row("BOUNTY: one merged PR at a time"),
+          row("ONLINE OR OFFLINE"),
+          "+----------------------------------+",
+          'Set sail: try "sudo hire-rohan".',
+        ],
+      };
+    }
     case "sudo":
       if (args[0] === "hire-rohan")
         return { lines: ["[sudo] password for recruiter: ********", "Permission granted.", `Email: ${profile.email}`, `LinkedIn: ${profile.linkedin}`, `Résumé: ${profile.resume}`] };
