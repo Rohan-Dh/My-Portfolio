@@ -7,6 +7,7 @@ import { useMotionPref } from "@/hooks/use-motion-pref";
 import { useNepalClock } from "@/hooks/use-nepal-clock";
 import { copyEmail } from "@/lib/copy-email";
 import { wrap } from "@/lib/layout";
+import { ShipG, Waves } from "./Waves";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const statuses = ["building at Nest Nepal", "customizing Omarchy", "exploring developer tools"];
@@ -112,21 +113,24 @@ const SignalFooter = () => {
   };
 
   return (
-    <footer ref={root} className="tty relative overflow-x-clip bg-tty-bg text-tty-fg" style={{ backgroundImage: "radial-gradient(60% 40% at 50% 0%, hsl(172 66% 50% / 0.10), transparent), radial-gradient(hsl(216 11% 91% / 0.06) 1px, transparent 1px)", backgroundSize: "100% 100%, 24px 24px" }}>
+    <footer ref={root} className="tty relative overflow-x-clip bg-tty-bg text-tty-fg" style={{ backgroundImage: "radial-gradient(60% 40% at 50% 0%, hsl(42 88% 62% / 0.10), transparent), radial-gradient(hsl(40 40% 90% / 0.07) 1px, transparent 1px)", backgroundSize: "100% 100%, 24px 24px" }}>
       <div className={`${wrap} pb-8 pt-16 md:pt-24`}>
         <div className="flex items-end justify-between gap-6">
           <p className="max-w-[18ch] text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            Got a system that needs to scale? Let's build it.
+            Looking for a crew member? Let's set sail.
           </p>
           <div aria-hidden className="hidden shrink-0 text-center md:block [@media(pointer:coarse)]:hidden">
             <svg viewBox="0 0 100 100" className="h-28 w-28">
-              <path d="M21.7 78.3 A40 40 0 1 1 78.3 78.3" fill="none" stroke="hsl(var(--tty-cap))" strokeWidth={6} strokeLinecap="round" />
-              <path data-tach-arc d="M21.7 78.3 A40 40 0 1 1 78.3 78.3" fill="none" stroke="hsl(var(--tty-accent))" strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={0} />
-              <line data-tach-needle x1={50} y1={50} x2={50} y2={20} stroke="hsl(var(--tty-signal))" strokeWidth={3} strokeLinecap="round" transform="rotate(135 50 50)" />
-              <circle cx={50} cy={50} r={4} fill="hsl(var(--tty-signal))" />
+              <circle cx={50} cy={50} r={44} fill="hsl(var(--tty-cap))" stroke="hsl(var(--brass))" strokeWidth={4} />
+              <circle cx={50} cy={50} r={36} fill="none" stroke="hsl(var(--tty-dim) / 0.5)" strokeWidth={1} strokeDasharray="2 4" />
+              {[0, 90, 180, 270].map((r) => (
+                <line key={r} x1={50} y1={10} x2={50} y2={18} stroke="hsl(var(--tty-fg))" strokeWidth={2.5} strokeLinecap="round" transform={`rotate(${r} 50 50)`} />
+              ))}
+              <path data-tach-needle d="M50 18 L55 50 L50 56 L45 50 Z" fill="hsl(var(--tty-signal))" stroke="hsl(var(--tty-bg))" strokeWidth={1} strokeLinejoin="round" transform="rotate(-135 50 50)" />
+              <circle cx={50} cy={50} r={4} fill="hsl(var(--brass))" />
             </svg>
-            <p data-tach-label data-redline="true" className="-mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-tty-dim data-[redline=true]:text-tty-signal">
-              redline
+            <p data-tach-label data-redline="true" className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-tty-dim data-[redline=true]:text-tty-signal">
+              log pose
             </p>
           </div>
         </div>
@@ -138,7 +142,7 @@ const SignalFooter = () => {
             data-magnetic
             data-cursor="copy"
             aria-label={`Copy email address ${profile.email}`}
-            className="inline-flex min-h-[48px] max-w-full items-center gap-2 rounded-[8px] border border-tty-dim/60 bg-tty-cap px-4 font-mono text-sm shadow-[0_3px_0_hsl(214_21%_3%)] hover:border-tty-accent active:translate-y-[3px] active:shadow-none"
+            className="inline-flex min-h-[48px] max-w-full items-center gap-2 btn-rope relative rounded-[8px] border border-tty-dim/60 bg-tty-cap px-4 font-mono text-sm shadow-[0_3px_0_hsl(var(--wood-edge))] hover:border-tty-accent active:translate-y-[3px] active:shadow-none"
           >
             {copied ? <Check className="h-4 w-4 shrink-0 text-tty-accent" aria-hidden /> : <Copy className="h-4 w-4 shrink-0" aria-hidden />}
             <span aria-hidden className="inline-block text-left" style={{ minWidth: `${profile.email.length}ch` }}>
@@ -151,7 +155,7 @@ const SignalFooter = () => {
           <a
             href={`mailto:${profile.email}`}
             data-magnetic
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] bg-tty-accent px-5 font-medium text-tty-bg hover:opacity-90"
+            className="btn-rope relative inline-flex min-h-[48px] items-center gap-2 rounded-[8px] bg-tty-accent px-5 font-medium text-tty-bg hover:opacity-90"
           >
             Send email <span aria-hidden>→</span>
           </a>
@@ -228,7 +232,15 @@ const SignalFooter = () => {
           </span>
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-tty-cap pt-6 text-sm text-tty-dim">
+        <div aria-hidden className="relative -mx-4 mt-12 h-16 overflow-hidden md:-mx-8 xl:-mx-12">
+          <div className="sail-off absolute bottom-4 left-[8%] w-12">
+            <svg viewBox="-12 -14 24 24" className="sail-bob block w-12" focusable="false">
+              <ShipG />
+            </svg>
+          </div>
+          <Waves className="absolute inset-x-0 bottom-0 h-10" />
+        </div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-tty-cap pt-6 text-sm text-tty-dim">
           <p>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}.
           </p>

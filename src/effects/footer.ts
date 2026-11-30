@@ -3,7 +3,7 @@ import { flicker } from "./scramble";
 
 type Core = Awaited<ReturnType<typeof loadGsap>>;
 
-/** Footer effects: tachometer scrub, keycap flicker, row glow, tap/focus wave, idle wave. */
+/** Footer effects: Log Pose compass swing, keycap flicker, row glow, tap/focus wave, idle wave. */
 export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
   const ctx = gsap.context(() => {});
   const caps = Array.from(root.querySelectorAll<HTMLElement>("[data-cap]"));
@@ -59,10 +59,9 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
       });
     });
 
-    const arc = root.querySelector<SVGPathElement>("[data-tach-arc]");
     const needle = root.querySelector<SVGElement>("[data-tach-needle]");
     const label = root.querySelector<HTMLElement>("[data-tach-label]");
-    if (arc && needle && label) {
+    if (needle && label) {
       ctx.add(() => {
         const tl = gsap.timeline({
         scrollTrigger: {
@@ -73,11 +72,10 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
           onUpdate: (self) => (label.dataset.redline = String(self.progress > 0.98)),
         },
       });
-      tl.fromTo(arc, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, ease: "none" }, 0).fromTo(
+      // The needle wanders, then settles on -135deg, which points at the CTA buttons (down-left of the dial).
+      tl.fromTo(needle, { rotation: 150, svgOrigin: "50 50" }, { rotation: -160, svgOrigin: "50 50", ease: "none", duration: 0.8 }, 0).to(
         needle,
-        { rotation: -135, svgOrigin: "50 50" },
-        { rotation: 135, svgOrigin: "50 50", ease: "none" },
-        0,
+        { rotation: -135, svgOrigin: "50 50", ease: "none", duration: 0.2 },
       );
       });
       label.dataset.redline = "false";
@@ -98,7 +96,7 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
 
   return () => {
     offs.forEach((f) => f());
-    ctx.revert(); // reverts tweens and kills the ScrollTrigger; arc and needle return to their static, full state
+    ctx.revert(); // reverts tweens and kills the ScrollTrigger; the needle returns to its static pose pointing at the CTA
     caps.forEach((c) => c.style.removeProperty("--wy"));
     const label = root.querySelector<HTMLElement>("[data-tach-label]");
     if (label) label.dataset.redline = "true";

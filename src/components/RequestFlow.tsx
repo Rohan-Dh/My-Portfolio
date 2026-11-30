@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ShipG } from "./Waves";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { loadMotionPath } from "@/lib/gsap-lazy";
 import { NODES, RAIL, bulletText, desktop, labelLines, mobile, note, stages, wrap, type Layout } from "./RequestFlow.data";
@@ -57,7 +58,11 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
     <svg viewBox={`0 0 ${L.w} ${L.h}`} role="group" aria-label="NestSMS request flow" className={`flow-svg ${className}`}>
       <path data-route d={L.route} fill="none" stroke="hsl(var(--input))" strokeWidth={2} strokeDasharray="4 4" />
       <path data-draw d={L.route} fill="none" stroke="hsl(var(--primary))" strokeWidth={2} pathLength={1} strokeDasharray={1} strokeDashoffset={0} />
-      <circle data-packet cx={0} cy={0} r={6} fill="hsl(var(--signal))" stroke="hsl(var(--signal))" strokeOpacity={0.25} strokeWidth={10} opacity={0} />
+      <g data-packet opacity={0}>
+        <g transform="scale(1.5)">
+          <ShipG />
+        </g>
+      </g>
       {L.ticks.map((d, i) => (
         <path key={d} d={d} fill="none" stroke={lit > i ? "hsl(var(--primary))" : "hsl(var(--input))"} strokeWidth={2} />
       ))}
