@@ -11,14 +11,14 @@ const jsonLd = JSON.stringify({
 
 const Faq = () => {
   return (
-    <Section id="faq" n="07" title="Most Frequently Asked">
+    <Section id="faq" n="07" title="Most Frequently Asked" eyebrow="Questions from the crew">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div data-reveal className="window mx-auto max-w-[900px]">
         <div className="window-bar" aria-hidden>
           <i />
           <i />
           <i />
-          <span className="ml-2">man rohan</span>
+          <span className="ml-2">captain's scrolls</span>
         </div>
         <div className="divide-y divide-border">
           {faq.map((f, i) => (

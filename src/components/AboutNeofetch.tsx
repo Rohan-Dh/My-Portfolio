@@ -37,7 +37,7 @@ const AboutNeofetch = () => {
   );
 
   return (
-    <Section id="about" n="01" title="About">
+    <Section id="about" n="01" title="About" eyebrow="Ship's manifest">
       <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div data-reveal className="max-w-[62ch] space-y-4 text-xl leading-relaxed">
@@ -56,7 +56,7 @@ const AboutNeofetch = () => {
               <i aria-hidden />
               <i aria-hidden />
               <i aria-hidden />
-              <span className="ml-2">rohan@arch: ~ neofetch</span>
+              <span className="ml-2">ship's manifest · neofetch</span>
             </div>
             <figure aria-label="System summary" className="flex h-[calc(100%-1.75rem)] flex-col p-5 font-mono text-[13px] leading-[1.7] md:text-sm">
               <div className="flex gap-6">

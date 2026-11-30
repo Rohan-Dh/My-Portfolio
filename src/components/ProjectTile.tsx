@@ -40,12 +40,13 @@ const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
         <i />
         <i />
         <i />
-        <span className="ml-2">project/{String(i + 1).padStart(2, "0")}</span>
+        <span className="ml-2">treasure map · {String(i + 1).padStart(2, "0")}</span>
         {hit && <span className="ml-auto text-foreground">uses {skill}</span>}
       </div>
       <div className="p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className={`font-semibold leading-tight ${p.featured ? "text-[1.75rem]" : "text-xl"}`}>{p.title}</h3>
+          {p.featured && <span className="chip chip-treasure">Treasure</span>}
           {p.badge && <span className="chip border-primary-strong text-foreground">{p.badge}</span>}
         </div>
         <p className="mt-3 max-w-[65ch] text-muted-foreground">{firstSentence(p.description)}</p>

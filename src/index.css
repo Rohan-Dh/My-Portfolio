@@ -12,6 +12,16 @@
   line-gap-override: 0%;
 }
 
+/* Metric-adjusted fallback for the display face (IM Fell English SC) so the swap barely moves anything. */
+@font-face {
+  font-family: "Fell Fallback";
+  src: local("Georgia");
+  size-adjust: 94%;
+  ascent-override: 105%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
 @property --a {
   syntax: "<angle>";
   inherits: false;
@@ -25,72 +35,81 @@
 
 @layer base {
   :root {
-    --background: 45 20% 96%;
-    --foreground: 223 14% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 223 14% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 223 14% 10%;
-    --primary: 174 83% 26%;
-    --primary-foreground: 0 0% 100%;
-    --primary-strong: 174 86% 22%;
-    --secondary: 43 18% 92%;
-    --secondary-foreground: 223 14% 10%;
-    --muted: 43 18% 92%;
-    --muted-foreground: 221 9% 39%;
-    --accent: 43 18% 92%;
-    --accent-foreground: 223 14% 10%;
-    --destructive: 0 72% 40%;
+    /* Light: "sea chart" parchment, sepia ink, ocean-blue primary, straw-hat red, gold highlights */
+    --background: 40 48% 89%;
+    --foreground: 26 45% 11%;
+    --card: 41 55% 93%;
+    --card-foreground: 26 45% 11%;
+    --popover: 41 55% 94%;
+    --popover-foreground: 26 45% 11%;
+    --primary: 205 86% 25%;
+    --primary-foreground: 41 60% 96%;
+    --primary-strong: 205 88% 21%;
+    --secondary: 38 38% 84%;
+    --secondary-foreground: 26 45% 11%;
+    --muted: 38 38% 84%;
+    --muted-foreground: 27 30% 28%;
+    --accent: 38 38% 84%;
+    --accent-foreground: 26 45% 11%;
+    --destructive: 4 72% 36%;
     --destructive-foreground: 0 0% 100%;
-    --border: 43 11% 88%;
-    --input: 40 6% 52%;
-    --ring: 174 83% 26%;
-    --signal: 33 92% 33%;
-    --cap: 0 0% 100%;
-    --cap-edge: 43 11% 80%;
-    --grid: 223 14% 10% / 0.07;
-    --grain: 0.035;
-    --ascii: 174 83% 26%;
+    --border: 34 30% 68%;
+    --input: 30 24% 40%;
+    --ring: 205 86% 25%;
+    --signal: 6 72% 36%;
+    --gold: 42 90% 52%;
+    --sea: 205 72% 40%;
+    --wood: 27 42% 20%;
+    --wood-edge: 25 48% 9%;
+    --brass: 42 78% 62%;
+    --cap: 40 52% 91%;
+    --cap-edge: 33 30% 58%;
+    --grid: 28 45% 25% / 0.09;
+    --grain: 0.05;
+    --ascii: 205 86% 25%;
     --radius: 0.625rem;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --win-shadow: 0 1px 0 hsl(43 11% 88%), 0 12px 32px -16px hsl(223 14% 10% / 0.18);
+    --win-shadow: 0 1px 0 hsl(34 30% 68%), 0 12px 32px -16px hsl(26 45% 11% / 0.28);
 
-    --tty-bg: 214 21% 7%;
-    --tty-fg: 216 11% 91%;
-    --tty-dim: 213 11% 64%;
-    --tty-accent: 172 66% 50%;
-    --tty-signal: 37 91% 55%;
-    --tty-cap: 216 18% 14%;
+    /* Ship's-log terminal stays dark in both themes */
+    --tty-bg: 216 42% 9%;
+    --tty-fg: 40 40% 90%;
+    --tty-dim: 38 22% 70%;
+    --tty-accent: 42 88% 62%;
+    --tty-signal: 8 85% 68%;
+    --tty-cap: 216 32% 16%;
   }
 
   .dark {
-    --background: 214 21% 6%;
-    --foreground: 216 11% 91%;
-    --card: 216 20% 10%;
-    --card-foreground: 216 11% 91%;
-    --popover: 216 20% 10%;
-    --popover-foreground: 216 11% 91%;
-    --primary: 172 66% 50%;
-    --primary-foreground: 214 21% 6%;
-    --primary-strong: 172 66% 50%;
-    --secondary: 217 20% 13%;
-    --secondary-foreground: 216 11% 91%;
-    --muted: 217 20% 13%;
-    --muted-foreground: 213 11% 64%;
-    --accent: 217 20% 13%;
-    --accent-foreground: 216 11% 91%;
-    --destructive: 0 70% 60%;
-    --destructive-foreground: 214 21% 6%;
-    --border: 216 17% 17%;
-    --input: 216 10% 44%;
-    --ring: 172 66% 50%;
-    --signal: 37 91% 55%;
-    --cap: 216 18% 14%;
-    --cap-edge: 216 17% 8%;
-    --grid: 216 11% 91% / 0.06;
-    --grain: 0.05;
-    --ascii: 172 66% 50%;
-    --win-shadow: 0 1px 0 hsl(216 17% 17%), 0 12px 32px -16px #000;
+    /* Dark: "night voyage" deep navy sea, lantern gold, red accent */
+    --background: 220 52% 7%;
+    --foreground: 40 34% 91%;
+    --card: 220 42% 11%;
+    --card-foreground: 40 34% 91%;
+    --popover: 220 42% 11%;
+    --popover-foreground: 40 34% 91%;
+    --primary: 42 92% 62%;
+    --primary-foreground: 220 52% 7%;
+    --primary-strong: 42 92% 62%;
+    --secondary: 219 36% 15%;
+    --secondary-foreground: 40 34% 91%;
+    --muted: 219 36% 15%;
+    --muted-foreground: 40 14% 70%;
+    --accent: 219 36% 15%;
+    --accent-foreground: 40 34% 91%;
+    --destructive: 4 80% 68%;
+    --destructive-foreground: 220 52% 7%;
+    --border: 219 30% 22%;
+    --input: 217 18% 50%;
+    --ring: 42 92% 62%;
+    --signal: 6 88% 70%;
+    --sea: 208 70% 46%;
+    --cap: 219 34% 16%;
+    --cap-edge: 220 52% 4%;
+    --grid: 40 34% 91% / 0.06;
+    --grain: 0.06;
+    --ascii: 42 92% 62%;
+    --win-shadow: 0 1px 0 hsl(219 30% 22%), 0 12px 32px -16px #000;
   }
 
   * {
@@ -103,6 +122,25 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    background-image: var(--sea-chart);
+    background-size: var(--sea-size);
+  }
+  /* Light: faint chart grid + rhumb lines on parchment. Dark: scattered stars. Both decorative and very low contrast. */
+  :root {
+    --sea-chart: radial-gradient(120% 80% at 50% 0%, transparent 55%, hsl(30 45% 40% / 0.12)),
+      linear-gradient(hsl(var(--grid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%);
+    --sea-size: 100% 100%, 64px 64px, 64px 64px, 320px 320px;
+  }
+  .dark {
+    --sea-chart: radial-gradient(1px 1px at 12% 18%, hsl(42 80% 85% / 0.7), transparent), radial-gradient(1px 1px at 67% 41%, hsl(0 0% 100% / 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 38% 77%, hsl(42 80% 85% / 0.55), transparent), radial-gradient(1px 1px at 88% 83%, hsl(0 0% 100% / 0.5), transparent),
+      radial-gradient(1px 1px at 52% 9%, hsl(0 0% 100% / 0.5), transparent), radial-gradient(70% 40% at 50% 0%, hsl(215 70% 30% / 0.18), transparent);
+    --sea-size: 360px 300px, 360px 300px, 360px 300px, 360px 300px, 360px 300px, 100% 100%;
+  }
+  h1,
+  h2 {
+    font-synthesis: none;
   }
 
   [data-magnetic] {
@@ -546,7 +584,7 @@ html.motion-off .h1-line::after {
   pointer-events: none;
   opacity: 0;
   transition: opacity 250ms;
-  background: radial-gradient(0.9em circle at var(--mx, 50%) 50%, hsl(var(--tty-accent) / 0.22), transparent 70%);
+  background: radial-gradient(0.9em circle at var(--mx, 50%) 50%, hsl(var(--brass) / 0.22), transparent 70%);
 }
 .cap {
   --wy: 0px;
@@ -559,20 +597,20 @@ html.motion-off .h1-line::after {
   width: 0.66em;
   height: 1.05em;
   border-radius: 12px;
-  background: hsl(var(--tty-cap));
-  color: hsl(var(--tty-fg));
+  background: hsl(var(--wood)); /* brass on wood */
+  color: hsl(var(--brass));
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 6px 0 hsl(214 21% 3%);
+  box-shadow: 0 6px 0 hsl(var(--wood-edge));
   transform-origin: 50% 100%;
   transform: translateY(calc(var(--wy) + var(--hy))) scale(var(--hs));
   transition: transform 150ms cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 150ms, background-color 100ms, color 100ms;
 }
 .cap:hover {
-  background: hsl(var(--tty-accent));
-  color: hsl(var(--tty-bg));
+  background: hsl(var(--brass));
+  color: hsl(var(--wood-edge));
   --hy: 6px;
-  box-shadow: 0 0 0 hsl(214 21% 3%);
+  box-shadow: 0 0 0 hsl(var(--wood-edge));
   transition-duration: 90ms;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -642,8 +680,9 @@ html.motion-off .h1-line::after {
 }
 
 .wipe {
-  height: 1px;
-  background: hsl(var(--border));
+  height: 4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(115deg, hsl(var(--input)) 0 5px, hsl(var(--border)) 5px 9px); /* rope */
   transform-origin: left;
 }
 .h2-mask {
@@ -746,10 +785,10 @@ html.motion-off .h1-line::after {
 }
 @keyframes h1-settle {
   from {
-    letter-spacing: -0.06em;
+    letter-spacing: -0.02em;
   }
   to {
-    letter-spacing: -0.04em;
+    letter-spacing: 0.01em;
   }
 }
 @keyframes wipe-in {
@@ -861,5 +900,200 @@ html.motion-off .h1-line::after {
 @keyframes gl-sun {
   50% {
     opacity: 0.7;
+  }
+}
+
+/* ======================= Grand Line theme (original art, CSS only) ======================= */
+@layer components {
+  .eyebrow {
+    @apply font-display text-[1.05rem] tracking-[0.06em] text-muted-foreground;
+  }
+  /* Rope-stitched buttons: dashed inner stitch drawn by a pseudo-element, so focus rings are untouched */
+  .btn-rope::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 2px dashed currentColor;
+    border-radius: 4px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* WANTED poster around the portrait */
+  .poster {
+    position: relative;
+    border: 3px double hsl(var(--input));
+    border-radius: 4px;
+    padding: 12px 12px 14px;
+    color: hsl(var(--card-foreground));
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))), radial-gradient(120% 90% at 50% 40%, transparent 60%, hsl(30 50% 40% / 0.18));
+    background-blend-mode: normal;
+    box-shadow: var(--win-shadow);
+  }
+  .poster-title {
+    text-align: center;
+    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    margin-bottom: 8px;
+  }
+  .poster .lens-box {
+    border: 2px solid hsl(var(--foreground));
+  }
+  .poster-foot {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* Ship's log terminal: brass frame, portholes instead of dots */
+  .window.tty-win {
+    border-color: hsl(var(--brass) / 0.55);
+  }
+  .window-bar i {
+    box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.4);
+  }
+
+  /* Voyage chart: dashed sea route, islands that light up gold */
+  .tl-track {
+    background: repeating-linear-gradient(to bottom, hsl(var(--input)) 0 6px, transparent 6px 11px);
+  }
+  .tl-fill {
+    background: repeating-linear-gradient(to bottom, hsl(var(--primary-strong)) 0 6px, transparent 6px 11px);
+  }
+  .tl-dot {
+    background: hsl(var(--gold));
+    border-color: hsl(var(--foreground));
+    border-radius: 9999px 9999px 3px 3px;
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.28);
+  }
+  .tl-anim .tl-dot:not([data-reached="true"]) {
+    box-shadow: none;
+  }
+  .tl-item .chip {
+    border-color: hsl(var(--primary-strong) / 0.4);
+  }
+
+  /* Treasure maps */
+  .tile {
+    border-radius: 6px 14px 6px 14px;
+  }
+  .tile .window-bar {
+    background: linear-gradient(hsl(var(--muted)), hsl(var(--border)));
+    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+  .chip-treasure {
+    @apply border-transparent font-medium text-foreground;
+    background: hsl(var(--gold) / 0.55);
+  }
+  /* Map-pin filter chips */
+  .chip.pin::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 9999px 9999px 9999px 0;
+    transform: rotate(-45deg);
+    background: hsl(var(--signal));
+    flex: none;
+  }
+  .chip.pin[aria-pressed="true"]::before {
+    background: hsl(var(--primary-foreground));
+  }
+
+  /* Rope-tied skill tags: a rope loop through a hole at the left */
+  .keycap.rope-tag {
+    border-radius: 4px 12px 12px 4px;
+    padding-left: 1.6rem;
+  }
+  .keycap.rope-tag::before {
+    content: "";
+    position: absolute;
+    left: 0.55rem;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    opacity: 0.6;
+  }
+
+  /* Rolled scrolls */
+  .faq-item {
+    border-inline: 6px double hsl(var(--input));
+  }
+  .faq-item[open] {
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  /* Status bar: rope-line sea with a ship, island markers */
+  .island {
+    display: block;
+    width: 10px;
+    height: 6px;
+    border-radius: 9999px 9999px 0 0;
+    border: 1.5px solid hsl(var(--input));
+    border-bottom-width: 2px;
+    background: transparent;
+    transition: all 150ms;
+  }
+  .group:hover .island {
+    border-color: hsl(var(--primary));
+    width: 14px;
+    height: 8px;
+  }
+  .island[data-active="true"] {
+    width: 14px;
+    height: 8px;
+    border-color: hsl(var(--foreground));
+    background: hsl(var(--gold));
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.3);
+  }
+  .sea-line {
+    background: repeating-linear-gradient(115deg, hsl(var(--primary-strong)) 0 5px, hsl(var(--sea)) 5px 9px);
+    transform-origin: left;
+  }
+
+}
+
+.gomu-go .gomu-line {
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .gomu-go .gomu-line {
+    animation: gomu 900ms ease-out both;
+  }
+  html:not(.motion-off) .sail-off {
+    animation: sail-off 28s linear infinite;
+  }
+  html:not(.motion-off) .sail-bob {
+    animation: gl-bob 3.2s ease-in-out infinite;
+  }
+}
+.sail-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes gomu {
+  30% {
+    transform: scale(0.97, 1.35);
+  }
+  55% {
+    transform: scale(0.99, 0.9);
+  }
+  75% {
+    transform: scale(0.98, 1.1);
+  }
+}
+@keyframes sail-off {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(900px);
   }
 }

@@ -61,6 +61,7 @@ export default {
       },
       fontFamily: {
         sans: ['Geist', '"Geist Fallback"', 'system-ui', 'sans-serif'],
+        display: ['"IM Fell English SC"', '"Fell Fallback"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {

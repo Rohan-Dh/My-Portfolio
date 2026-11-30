@@ -1,11 +1,7 @@
+import { wavePath as wave } from "./Waves";
+
 // Original hand-drawn SVG (no official One Piece artwork): a small ship with a straw-hat sail emblem on looping waves.
 // Animated purely with CSS (.gl-* in index.css); static under reduced motion / motion-off.
-const wave = (y: number, amp: number) => {
-  let d = `M0 ${y}`;
-  for (let x = 0; x < 1200; x += 100) d += ` q25 ${-amp} 50 0 t50 0`;
-  return `${d} V140 H0 Z`;
-};
-
 const GrandLine = () => (
   <svg viewBox="0 0 1000 140" preserveAspectRatio="xMidYMax slice" className="gl block h-32 w-full md:h-40" aria-hidden focusable="false">
     {/* sun */}
@@ -18,7 +14,7 @@ const GrandLine = () => (
     </g>
     {/* back wave */}
     <g className="gl-wave-back">
-      <path d={wave(104, 6)} fill="hsl(var(--primary) / 0.25)" />
+      <path d={wave(104, 6)} fill="hsl(var(--sea) / 0.25)" />
     </g>
     {/* ship */}
     <g transform="translate(200 0)">
@@ -41,7 +37,7 @@ const GrandLine = () => (
     </g>
     {/* front wave */}
     <g className="gl-wave-front">
-      <path d={wave(116, 8)} fill="hsl(var(--primary) / 0.55)" />
+      <path d={wave(116, 8)} fill="hsl(var(--sea) / 0.55)" />
     </g>
   </svg>
 );

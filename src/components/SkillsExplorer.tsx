@@ -13,7 +13,7 @@ const SkillsExplorer = () => {
   };
 
   return (
-    <Section id="skills" n="04" title="Skills">
+    <Section id="skills" n="04" title="Skills" eyebrow="Arsenal">
       <dl data-reveal className="space-y-6">
         {skills.map((g) => (
           <div key={g.group} className="grid gap-2 lg:grid-cols-[170px_1fr] lg:gap-6">
@@ -24,7 +24,7 @@ const SkillsExplorer = () => {
                   const n = evidenceFor(i).length;
                   return (
                     <li key={i}>
-                      <button type="button" className="keycap" aria-pressed={skill === i} onClick={() => select(skill === i ? "" : i)}>
+                      <button type="button" className="keycap rope-tag" aria-pressed={skill === i} onClick={() => select(skill === i ? "" : i)}>
                         {i}
                         {skill === i && n > 0 && (
                           <span aria-hidden className="absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1 text-[11px] text-background">

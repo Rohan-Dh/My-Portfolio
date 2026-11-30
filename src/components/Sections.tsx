@@ -12,15 +12,15 @@ export const Education = () => {
   const root = useRef<HTMLDivElement>(null);
   useTimeline(root);
   return (
-    <Section id="education" n="05" title="Education">
+    <Section id="education" n="05" title="Education" eyebrow="Training arc">
       <div ref={root} className="relative pl-6 md:pl-0">
-        <div aria-hidden className="absolute bottom-1 left-[7px] top-1 w-0.5 bg-border md:left-[176px]">
-          <div className="tl-fill h-full w-full bg-primary" />
+        <div aria-hidden className="absolute bottom-1 left-[7px] top-1 w-0.5 tl-track md:left-[176px]">
+          <div className="tl-fill h-full w-full" />
         </div>
         <div className="space-y-8">
           {education.map((e) => (
             <div key={e.title} data-reveal className="tl-item relative gap-x-8 md:grid md:grid-cols-[160px_1fr]">
-              <span aria-hidden className="tl-dot absolute -left-[22px] top-2 h-3 w-3 rounded-full border-2 border-primary bg-primary md:left-[171px]" />
+              <span aria-hidden className="tl-dot absolute -left-[22px] top-2 h-3 w-3 rounded-full border-2 md:left-[171px]" />
               <p className="mono-label pt-1">{e.dates}</p>
               <div className="md:pl-6">
                 <h3 className="text-xl font-semibold leading-tight">{e.title}</h3>
@@ -45,7 +45,7 @@ const field =
   "w-full rounded-md border border-input bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground min-h-[44px]";
 
 export const Contact = () => (
-  <Section id="contact" n="08" title="Contact">
+  <Section id="contact" n="08" title="Contact" eyebrow="Set sail">
     <div data-reveal className="grid gap-10 md:grid-cols-2">
       <div className="max-w-[65ch] space-y-4">
         <p className="text-2xl font-semibold tracking-[-0.02em]">Let's talk backend.</p>
