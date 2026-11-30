@@ -216,7 +216,7 @@ const RequestFlow = () => {
   const svgProps = { lit, sel, focus, onSelect: select, onMove: setFocus };
 
   return (
-    <div ref={root} className="window mb-12" data-reveal>
+    <div ref={root} className="window" data-reveal>
       <div className="window-bar" aria-hidden>
         <i />
         <i />

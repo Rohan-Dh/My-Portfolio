@@ -1,9 +1,23 @@
 import type { ReactNode } from "react";
 import { wrap } from "@/lib/layout";
 
-// `cv` skips layout/paint of off-screen sections (content-visibility). Off for a section that owns a fixed-position child.
-const Section = ({ id, title, eyebrow, children, cv = true }: { id: string; title: string; eyebrow: string; children: ReactNode; cv?: boolean }) => (
-  <section id={id} aria-labelledby={`${id}-h`} className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${cv ? " cv" : ""}`}>
+interface Props {
+  id: string;
+  title: string;
+  eyebrow: string;
+  children: ReactNode;
+  /** Skip layout/paint of the section while off-screen (content-visibility). Off for a section that owns a fixed-position child or overflows its box. */
+  cv?: boolean;
+  /** Always-dark harbour band with a wave edge. The `dark` class re-scopes the colour tokens inside the band in both themes. */
+  deck?: boolean;
+}
+
+const Section = ({ id, title, eyebrow, children, cv = true, deck = false }: Props) => (
+  <section
+    id={id}
+    aria-labelledby={`${id}-h`}
+    className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " dark deck wave-edge" : cv ? " cv" : ""}`}
+  >
     <div className={wrap}>
       <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
       <p className="eyebrow mb-3" aria-hidden>

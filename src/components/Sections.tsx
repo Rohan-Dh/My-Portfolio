@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { education, extras, profile } from "@/data/profile";
 import { useTimeline } from "@/hooks/use-timeline";
 import { copyEmail } from "@/lib/copy-email";
+import CompassRose from "./CompassRose";
 import Section from "./Section";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -13,13 +14,17 @@ export const Education = () => {
   useTimeline(root);
   return (
     <Section id="education" title="Education" eyebrow="Training arc">
-      <div ref={root} className="relative pl-6 md:pl-0">
+      <div data-reveal className="log-card lg:max-w-[66.667%]">
+        <span aria-hidden className="pennant">
+          Ongoing
+        </span>
+        <div ref={root} className="relative pl-6 md:pl-0">
         <div aria-hidden className="absolute bottom-1 left-[7px] top-1 w-0.5 tl-track md:left-[176px]">
           <div className="tl-fill h-full w-full" />
         </div>
         <div className="space-y-8">
           {education.map((e) => (
-            <div key={e.title} data-reveal className="tl-item relative gap-x-8 md:grid md:grid-cols-[160px_1fr]">
+            <div key={e.title} className="tl-item relative gap-x-8 md:grid md:grid-cols-[160px_1fr]">
               <span aria-hidden className="tl-dot absolute -left-[22px] top-2 h-3 w-3 rounded-full border-2 md:left-[171px]" />
               <p className="mono-label pt-1">{e.dates}</p>
               <div className="md:pl-6">
@@ -28,13 +33,14 @@ export const Education = () => {
               </div>
             </div>
           ))}
-          <ul data-reveal className="space-y-1.5 text-muted-foreground md:ml-[184px]">
+          <ul className="space-y-1.5 text-muted-foreground md:ml-[184px]">
             {extras.map((x) => (
               <li key={x} className="tl-bullet">
                 {x}
               </li>
             ))}
           </ul>
+        </div>
         </div>
       </div>
     </Section>
@@ -45,9 +51,11 @@ const field =
   "w-full rounded-md border border-input bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground min-h-[44px]";
 
 export const Contact = () => (
-  <Section id="contact" title="Contact" eyebrow="Set sail">
+  <Section id="contact" title="Contact" eyebrow="Set sail" deck>
     <div data-reveal className="grid gap-10 md:grid-cols-2">
-      <div className="max-w-[65ch] space-y-4">
+      <div className="relative max-w-[65ch] space-y-4 lg:pr-40">
+        <CompassRose className="h-[120px] w-[120px] text-primary-strong/70 md:hidden" />
+        <CompassRose className="absolute right-0 top-0 hidden h-32 w-32 text-primary-strong/70 lg:block" />
         <p className="text-2xl font-semibold tracking-[-0.02em]">Let's talk backend.</p>
         <p className="text-muted-foreground">
           Open to remote work and happy to talk backend architecture, distributed systems or a role. The fastest way to reach me
@@ -76,6 +84,7 @@ export const Contact = () => (
           </a>
         </div>
       </div>
+      <div className="parchment h-fit rounded-md border border-border bg-card p-5 text-card-foreground md:p-6">
       <form method="POST" action={profile.formAction} className="space-y-4">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
@@ -102,6 +111,7 @@ export const Contact = () => (
           Send message
         </button>
       </form>
+      </div>
     </div>
   </Section>
 );

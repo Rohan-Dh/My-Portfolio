@@ -1056,3 +1056,128 @@ html.motion-off .h1-line::after {
     transform: translateX(900px);
   }
 }
+
+/* ======================= Horizon sections: brass weights, chart table, shelves, pennant, harbour (original CSS art) ======================= */
+@layer components {
+  /* About: brass weights. Ink on brass is ~9:1 in both themes. */
+  .weight {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin-top: 14px;
+    padding: 1.15rem 1rem 0.95rem;
+    border-radius: 18px 18px 6px 6px / 26px 26px 6px 6px;
+    color: hsl(var(--wood-edge));
+    background: linear-gradient(180deg, hsl(42 82% 74%), hsl(var(--brass)) 40%, hsl(40 68% 48%));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), inset 0 -4px 0 hsl(32 60% 30% / 0.35), 0 8px 16px -10px hsl(26 45% 11% / 0.55);
+  }
+  .weight::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    border-radius: 9999px;
+    border: 5px solid hsl(40 62% 42%);
+  }
+  .weight dt {
+    color: inherit;
+  }
+
+  /* Experience: chart table with grid and rhumb lines */
+  .chart-table {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.75rem;
+    border: 3px double hsl(var(--input));
+    border-radius: 6px;
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(hsl(var(--grid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%), linear-gradient(-32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%);
+    background-size: 48px 48px, 48px 48px, 320px 320px, 320px 320px;
+    box-shadow: var(--win-shadow);
+  }
+  @media (min-width: 768px) {
+    .chart-table {
+      padding: 2rem 2rem 2.25rem;
+    }
+  }
+
+  /* Skills: a wooden shelf with a brass edge, a brass name plate and a plank under the tags */
+  .shelf {
+    position: relative;
+    padding: 1.1rem 1.1rem 2.1rem;
+    border: 1px solid hsl(var(--border));
+    border-top: 3px solid hsl(var(--brass));
+    border-radius: 6px 6px 0 0;
+    background: hsl(var(--card));
+  }
+  .shelf::after {
+    content: "";
+    position: absolute;
+    inset: auto -1px -1px -1px;
+    height: 14px;
+    pointer-events: none;
+    border-top: 2px solid hsl(var(--brass));
+    background: repeating-linear-gradient(90deg, hsl(var(--wood)) 0 46px, hsl(var(--wood-edge)) 46px 48px);
+  }
+  .shelf-plate {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 3px;
+    background: hsl(var(--brass));
+    color: hsl(var(--wood-edge));
+    box-shadow: inset 0 -2px 0 hsl(32 60% 30% / 0.3);
+  }
+
+  /* Education: training-log card with a stamped pennant */
+  .log-card {
+    position: relative;
+    padding: 1.5rem 4.5rem 1.5rem 1.25rem;
+    border: 3px double hsl(var(--input));
+    border-radius: 4px;
+    background: hsl(var(--card));
+    box-shadow: var(--win-shadow);
+  }
+  @media (min-width: 768px) {
+    .log-card {
+      padding: 2rem 5rem 2rem 2rem;
+    }
+  }
+  .pennant {
+    position: absolute;
+    top: -3px;
+    right: 1.1rem;
+    padding: 0.8rem 0.7rem 1.7rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    background: hsl(var(--signal));
+    color: hsl(var(--primary-foreground));
+    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  /* Contact: the harbour band is dark in both themes; the form sits on a parchment card that restores the light tokens */
+  .parchment {
+    --background: 40 48% 89%;
+    --foreground: 26 45% 11%;
+    --card: 41 55% 93%;
+    --card-foreground: 26 45% 11%;
+    --primary: 205 86% 25%;
+    --primary-foreground: 41 60% 96%;
+    --muted-foreground: 27 30% 28%;
+    --border: 34 30% 68%;
+    --input: 30 24% 40%;
+    --ring: 205 86% 25%;
+    color-scheme: light;
+  }
+}

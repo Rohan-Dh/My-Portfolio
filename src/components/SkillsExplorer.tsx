@@ -14,12 +14,12 @@ const SkillsExplorer = () => {
 
   return (
     <Section id="skills" title="Skills" eyebrow="Arsenal">
-      <dl data-reveal className="space-y-6">
+      <dl data-reveal className="grid gap-x-6 gap-y-8 md:grid-cols-2">
         {skills.map((g) => (
-          <div key={g.group} className="grid gap-2 lg:grid-cols-[170px_1fr] lg:gap-6">
-            <dt className="mono-label pt-3">{g.group}</dt>
+          <div key={g.group} className="shelf md:[&:last-child:nth-child(odd)]:col-span-2">
+            <dt className="shelf-plate mono-label">{g.group}</dt>
             <dd>
-              <ul className="flex flex-wrap gap-1.5 pb-1">
+              <ul className="flex flex-wrap gap-2 pb-1">
                 {g.items.map((i) => {
                   const n = evidenceFor(i).length;
                   return (

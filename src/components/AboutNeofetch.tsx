@@ -7,12 +7,13 @@ import Section from "./Section";
 
 const swatches = ["bg-destructive", "bg-signal", "bg-primary", "bg-tty-accent", "bg-primary-strong", "bg-foreground", "bg-muted-foreground", "bg-border"];
 
-const Stat = ({ value, suffix, label }: { value: ReactNode; suffix?: string; label: string }) => (
-  <div className="flex flex-col-reverse justify-end gap-1 px-3 first:pl-0 sm:px-5 sm:first:pl-0">
-    <dt className="mono-label text-[11px] sm:whitespace-nowrap tracking-[0.06em]">{label}</dt>
-    <dd className="font-mono text-2xl font-medium leading-none tracking-tight text-foreground">
+// A brass weight: the value sits above its label, as before. Graduated widths on wide screens read as a stack of weights.
+const Stat = ({ value, suffix, label, className = "" }: { value: ReactNode; suffix?: string; label: string; className?: string }) => (
+  <div className={`weight ${className}`}>
+    <dt className="mono-label text-[11px] tracking-[0.06em]">{label}</dt>
+    <dd className="font-mono text-2xl font-medium leading-none tracking-tight">
       {value}
-      {suffix && <span className="text-base text-muted-foreground">{suffix}</span>}
+      {suffix && <span className="text-base">{suffix}</span>}
     </dd>
   </div>
 );
@@ -38,53 +39,53 @@ const AboutNeofetch = () => {
 
   return (
     <Section id="about" title="About" eyebrow="Ship's manifest">
-      <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
+      <div className="grid items-start gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
           <div data-reveal className="max-w-[62ch] space-y-4 text-xl leading-relaxed">
             <p>{aboutIntro}</p>
             <p className="text-muted-foreground">{profile.about}</p>
           </div>
-          <dl data-reveal className="mt-8 grid grid-cols-3 divide-x divide-border border-t border-border pt-6">
-            <Stat value={<Odometer value={String(projects.length)} />} label="Featured projects" />
-            <Stat value={<Odometer value="69" />} suffix=" / 242" label="EMIS commits" />
-            <Stat value="Feb 2026" label="Joined Nest Nepal" />
-          </dl>
-        </div>
-        <div data-reveal className="lg:col-span-7">
-          <div ref={card} className="window tty-win tty tile h-full">
-            <div className="window-bar">
-              <i aria-hidden />
-              <i aria-hidden />
-              <i aria-hidden />
-              <span className="ml-2">ship's manifest · neofetch</span>
-            </div>
-            <figure aria-label="System summary" className="flex h-[calc(100%-1.75rem)] flex-col p-5 font-mono text-[13px] leading-[1.7] md:text-sm">
-              <div className="flex gap-6">
-                <pre aria-hidden className="hidden shrink-0 self-center text-[14px] leading-none text-tty-accent md:block">
-                  {neofetchLogo.join("\n")}
-                </pre>
-                <div className="min-w-0 flex-1">
-                  {neofetchHead.map((l) => (
-                    <div key={l} data-line className="text-tty-accent">
-                      {l}
-                    </div>
-                  ))}
-                  {neofetchRows.map(([k, v]) => (
-                    <div key={k} data-line className="grid grid-cols-[7ch_1fr] gap-x-2">
-                      <span className="text-tty-accent">{k}</span>
-                      <span className="min-w-0 break-words text-tty-fg">{v}</span>
-                    </div>
+          <div data-reveal className="mt-8">
+            <div ref={card} className="window tty-win tty tile">
+              <div className="window-bar">
+                <i aria-hidden />
+                <i aria-hidden />
+                <i aria-hidden />
+                <span className="ml-2">ship's manifest · neofetch</span>
+              </div>
+              <figure aria-label="System summary" className="flex flex-col p-5 font-mono text-[13px] leading-[1.7] md:text-sm">
+                <div className="flex gap-6">
+                  <pre aria-hidden className="hidden shrink-0 self-center text-[14px] leading-none text-tty-accent md:block">
+                    {neofetchLogo.join("\n")}
+                  </pre>
+                  <div className="min-w-0 flex-1">
+                    {neofetchHead.map((l) => (
+                      <div key={l} data-line className="text-tty-accent">
+                        {l}
+                      </div>
+                    ))}
+                    {neofetchRows.map(([k, v]) => (
+                      <div key={k} data-line className="grid grid-cols-[7ch_1fr] gap-x-2">
+                        <span className="text-tty-accent">{k}</span>
+                        <span className="min-w-0 break-words text-tty-fg">{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div aria-hidden className="flex gap-1.5 pt-5 md:pl-[calc(16ch+1.5rem)]">
+                  {swatches.map((c) => (
+                    <span key={c} className={`h-3 w-5 rounded-sm ${c}`} />
                   ))}
                 </div>
-              </div>
-              <div aria-hidden className="mt-auto flex gap-1.5 pt-5 md:pl-[calc(16ch+1.5rem)]">
-                {swatches.map((c) => (
-                  <span key={c} className={`h-3 w-5 rounded-sm ${c}`} />
-                ))}
-              </div>
-            </figure>
+              </figure>
+            </div>
           </div>
         </div>
+        <dl data-reveal className="grid grid-cols-2 gap-x-4 gap-y-6 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:gap-y-7 lg:pt-3">
+          <Stat value={<Odometer value={String(projects.length)} />} label="Featured projects" />
+          <Stat value={<Odometer value="69" />} suffix=" / 242" label="EMIS commits" className="lg:w-[88%]" />
+          <Stat value="Feb 2026" label="Joined Nest Nepal" className="col-span-2 lg:col-span-1 lg:w-[76%]" />
+        </dl>
       </div>
     </Section>
   );
