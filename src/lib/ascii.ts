@@ -64,10 +64,13 @@ export function createAscii(canvas: HTMLCanvasElement, img: HTMLImageElement): A
         if (m > max) max = m;
       }
     for (let i = 0; i < n; i++) edge[i] /= max;
-    if (paint) draw();
+    if (paint) void draw();
   };
 
-  const draw = () => {
+  let gen = 0;
+  // chunked: yield between density buckets so the first paint never becomes one long task; a newer draw cancels it.
+  const draw = async (chunked = false) => {
+    const mine = ++gen;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     const ctx = canvas.getContext("2d");
@@ -96,12 +99,16 @@ export function createAscii(canvas: HTMLCanvasElement, img: HTMLImageElement): A
         if (Math.min(BUCKETS - 1, Math.floor(dv * BUCKETS)) !== b) continue;
         ctx.fillText(RAMP[Math.round(dv * last)], (i % cols) * cw + cw / 2, Math.floor(i / cols) * ch);
       }
+      if (chunked && b < BUCKETS - 1) {
+        await new Promise((r) => setTimeout(r));
+        if (mine !== gen) return;
+      }
     }
   };
 
   // Sample and paint in separate tasks so neither one becomes a long task.
   rebuild(false);
-  setTimeout(draw, 0);
-  void document.fonts?.ready.then(draw);
-  return { draw, rebuild: () => rebuild() };
+  setTimeout(() => void draw(true), 0);
+  void document.fonts?.ready.then(() => void draw());
+  return { draw: () => void draw(), rebuild: () => rebuild() };
 }

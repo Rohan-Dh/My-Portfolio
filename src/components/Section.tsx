@@ -18,7 +18,7 @@ const Section = ({ id, title, eyebrow, children, cv = true, deck = false }: Prop
     aria-labelledby={`${id}-h`}
     className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " dark deck wave-edge" : cv ? " cv" : ""}`}
   >
-    <div className={wrap}>
+    <div className={deck ? `${wrap} cv` : wrap}>
       <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
       <p className="eyebrow mb-3" aria-hidden>
         <svg viewBox="0 0 20 12" className="mr-2 inline-block h-3 w-5 align-[-1px] text-primary-strong" fill="currentColor" aria-hidden focusable="false">
