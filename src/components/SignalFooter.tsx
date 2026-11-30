@@ -21,19 +21,41 @@ const Link = ({ children, ...p }: React.AnchorHTMLAttributes<HTMLAnchorElement>)
   </a>
 );
 
+// Rotates only while on screen and only when motion is allowed; otherwise it stays on the prerendered line.
+const StatusLine = () => {
+  const { motion } = useMotionPref();
+  const ref = useRef<HTMLLIElement>(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!motion || !el) return setI(0);
+    let id = 0;
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(id);
+      if (e.isIntersecting) id = window.setInterval(() => setI((n) => (n + 1) % statuses.length), 3500);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearInterval(id);
+    };
+  }, [motion]);
+  return (
+    <li ref={ref} className="min-h-[1.5rem] text-tty-dim">
+      currently: {statuses[i]}
+    </li>
+  );
+};
+
 const SignalFooter = () => {
   const root = useRef<HTMLElement>(null);
   const clock = useNepalClock();
   const { motion } = useMotionPref();
   const [copied, setCopied] = useState(false);
   const [typed, setTyped] = useState<number | null>(null);
-  const [status, setStatus] = useState(0);
+  const copyTimer = useRef(0);
 
-  useEffect(() => {
-    if (!motion) return setStatus(0);
-    const id = setInterval(() => setStatus((s) => (s + 1) % statuses.length), 3500);
-    return () => clearInterval(id);
-  }, [motion]);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
 
   // The copy key types its own address once when the footer scrolls into view.
   useEffect(() => {
@@ -86,7 +108,7 @@ const SignalFooter = () => {
     if (copied) return;
     await copyEmail(toast);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -183,16 +205,16 @@ const SignalFooter = () => {
                 {profile.status}
               </li>
               <li>Based in {profile.location}</li>
-              <li className="min-h-[1.5rem] text-tty-dim">currently: {statuses[status]}</li>
+              <StatusLine />
             </ul>
           </div>
         </div>
 
-        <p data-wordmark className="mt-16 select-none text-[clamp(3.25rem,12.5vw,12.5rem)] leading-none md:mt-24">
+        <p data-wordmark className="mt-16 select-none text-[clamp(3rem,12.5vw,12.5rem)] leading-none md:mt-24">
           <span className="sr-only">{profile.name}</span>
-          <span aria-hidden className="flex flex-col gap-3 pb-2 md:gap-5">
+          <span aria-hidden className="wordmark flex flex-col pb-2">
             {rows.map((w) => (
-              <span key={w} className="wordmark-row flex gap-1 md:gap-1.5">
+              <span key={w} className="wordmark-row">
                 {[...w].map((c, i) => (
                   <span key={i} data-cap className="cap">
                     <span data-glyph className="text-[0.8em]">

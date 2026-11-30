@@ -15,7 +15,7 @@ function magnetic(gsap: G) {
   let qx: (v: number) => void;
   let qy: (v: number) => void;
   const release = () => {
-    if (el) gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1,0.5)" });
+    if (el) gsap.to(el, { "--mx": 0, "--my": 0, duration: 0.5, ease: "elastic.out(1,0.5)" });
     el = null;
   };
   const clamp = (v: number) => Math.max(-10, Math.min(10, v));
@@ -27,8 +27,8 @@ function magnetic(gsap: G) {
       if (!next) return;
       el = next;
       rect = next.getBoundingClientRect();
-      qx = gsap.quickTo(next, "x", { duration: 0.3, ease: "power3.out" });
-      qy = gsap.quickTo(next, "y", { duration: 0.3, ease: "power3.out" });
+      qx = gsap.quickTo(next, "--mx", { duration: 0.3, ease: "power3.out" });
+      qy = gsap.quickTo(next, "--my", { duration: 0.3, ease: "power3.out" });
     }) as EventListener),
     on(document, "pointermove", ((e: PointerEvent) => {
       if (!el) return;
@@ -48,7 +48,11 @@ function scrambleLinks() {
   const go = (e: Event) => {
     const el = (e.target as Element).closest?.("[data-scramble]");
     const node = el?.firstChild;
-    if (node?.nodeType === 3 && el?.childNodes.length === 1) scramble(node as Text);
+    if (node?.nodeType === 3 && el?.childNodes.length === 1) {
+      // Keep the accessible name stable while the visible text scrambles.
+      if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", node.nodeValue ?? "");
+      scramble(node as Text);
+    }
   };
   const offs = [on(document, "pointerover", go), on(document, "focusin", go)];
   return () => offs.forEach((f) => f());

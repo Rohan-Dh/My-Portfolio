@@ -12,7 +12,7 @@ const PortraitLens = () => {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const img = useRef<HTMLImageElement>(null);
-  const api = useRef<{ open: () => void; close: () => void; stop: () => void }>();
+  const api = useRef<{ open: () => void; close: () => void; stop: () => void; reset: () => void }>();
   const [phase, setPhase] = useState<Phase>("static");
   const [go, setGo] = useState(false);
   const [photo, setPhoto] = useState(false);
@@ -35,7 +35,14 @@ const PortraitLens = () => {
       requestAnimationFrame(() => requestAnimationFrame(() => setGo(true)));
       const t = setTimeout(() => !dead && setPhase("lens"), 750);
       offs.push(() => clearTimeout(t));
-      const mo = new MutationObserver(ascii.draw);
+      let dark = document.documentElement.classList.contains("dark");
+      const mo = new MutationObserver(() => {
+        const now = document.documentElement.classList.contains("dark");
+        if (now !== dark) {
+          dark = now;
+          ascii.draw();
+        }
+      });
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       let rt = 0;
       const ro = new ResizeObserver(() => {
@@ -71,22 +78,31 @@ const PortraitLens = () => {
     let raf = 0;
     let rect: DOMRect | null = null;
     let used = false;
+    let hintTimer = 0;
     const paint = () => {
       b.style.setProperty("--x", `${cx}px`);
       b.style.setProperty("--y", `${cy}px`);
       b.style.setProperty("--r", `${cr}px`);
+      b.style.setProperty("--o", String(Math.min(1, cr / 30))); // ring and scanline fade with the radius, so nothing is left at rest
     };
     const tick = () => {
       cx += (tx - cx) * 0.18;
       cy += (ty - cy) * 0.18;
       cr += (tr - cr) * 0.2;
       paint();
-      raf = Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5 || Math.abs(tr - cr) > 0.5 ? requestAnimationFrame(tick) : 0;
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5 || Math.abs(tr - cr) > 0.5) raf = requestAnimationFrame(tick);
+      else {
+        raf = 0;
+        if (tr === 0) {
+          cr = 0; // exact rest state
+          paint();
+        }
+      }
     };
     const kick = () => (raf ||= requestAnimationFrame(tick));
     const radius = () => (b.clientWidth >= 300 ? 96 : 80);
     const diag = () => Math.hypot(b.clientWidth, b.clientHeight);
-    const offs: (() => void)[] = [() => cancelAnimationFrame(raf)];
+    const offs: (() => void)[] = [() => cancelAnimationFrame(raf), () => clearTimeout(hintTimer)];
 
     api.current = {
       open: () => {
@@ -98,6 +114,12 @@ const PortraitLens = () => {
       close: () => {
         tr = 0;
         kick();
+      },
+      reset: () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        tr = cr = 0;
+        paint();
       },
       stop: () => {
         cancelAnimationFrame(raf);
@@ -118,12 +140,13 @@ const PortraitLens = () => {
         if (!used) {
           used = true;
           setHint("decoded");
-          setTimeout(() => setHint("hover to decode"), 1500);
+          clearTimeout(hintTimer);
+          hintTimer = window.setTimeout(() => setHint("hover to decode"), 1500);
         }
         kick();
       };
       const move = (e: PointerEvent) => {
-        if (!rect) return;
+        rect ??= b.getBoundingClientRect();
         tx = e.clientX - rect.left;
         ty = e.clientY - rect.top;
         kick();
@@ -194,8 +217,9 @@ const PortraitLens = () => {
 
   const toggle = useCallback(() => {
     api.current?.stop();
-    setPhoto((p) => !p);
-  }, []);
+    if (photo) api.current?.reset(); // back to ASCII: the lens must start from rest
+    setPhoto(!photo);
+  }, [photo]);
 
   const cls = [
     "lens-box",

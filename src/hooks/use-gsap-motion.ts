@@ -15,18 +15,17 @@ export function useMotionEffect(setup: (g: Core, c: Cond) => void | (() => void)
     if (!motion) return;
     let dead = false;
     let revert = () => {};
-    void loadGsap().then((g) => {
+    loadGsap().then((g) => {
       if (dead) return;
       const mm = g.gsap.matchMedia();
-      mm.add(
-        { ok: "(prefers-reduced-motion: no-preference)", fine: "(hover: hover) and (pointer: fine)", coarse: "(pointer: coarse)" },
-        (ctx) => {
-          const { ok, fine, coarse } = ctx.conditions as Record<string, boolean>;
-          if (!ok) return;
-          return setup(g, { fine, coarse });
-        },
-      );
+      // Reduced motion is already handled by useMotionPref (OS setting + toggle), so only pointer conditions here.
+      mm.add({ fine: "(hover: hover) and (pointer: fine)", coarse: "(pointer: coarse)" }, (ctx) => {
+        const { fine, coarse } = ctx.conditions as Record<string, boolean>;
+        return setup(g, { fine, coarse });
+      });
       revert = () => mm.revert();
+    }).catch(() => {
+      /* animation is an enhancement: the static page stays as is */
     });
     return () => {
       dead = true;

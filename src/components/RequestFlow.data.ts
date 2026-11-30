@@ -2,22 +2,24 @@ import { experience } from "@/data/profile";
 
 const bullets = experience[0].bullets;
 
-export interface Stage {
+interface Stage {
   label: string;
+  /** Balanced label lines for the horizontal layout. */
+  lines: string[];
   caption: string;
   /** Index into experience[0].bullets, so the text has one source. */
   bullet: number;
 }
 
 export const stages: Stage[] = [
-  { label: "Client · API key", caption: "Requests arrive with an API key.", bullet: 1 },
-  { label: "Permissions · Tenant isolation · 2FA", caption: "Permissions, two-factor authentication and tenant isolation.", bullet: 1 },
-  { label: "REST API", caption: "Node.js, Express and TypeScript.", bullet: 0 },
-  { label: "Job on Redis + BullMQ", caption: "Work is queued as a job.", bullet: 2 },
-  { label: "Background worker", caption: "A worker sends SMS.", bullet: 2 },
-  { label: "Webhooks · Scheduled jobs", caption: "Webhook delivery and scheduled jobs.", bullet: 2 },
-  { label: "PostgreSQL · MySQL/MariaDB (Prisma)", caption: "Data layer with Prisma.", bullet: 3 },
-  { label: "Docker · Linux VPS", caption: "Deployments and production troubleshooting.", bullet: 4 },
+  { label: "Client · API key", lines: ["Client", "API key"], caption: "Requests arrive with an API key.", bullet: 1 },
+  { label: "Permissions · Tenant isolation · 2FA", lines: ["Permissions", "Tenant isolation", "2FA"], caption: "Permissions, two-factor authentication and tenant isolation.", bullet: 1 },
+  { label: "REST API", lines: ["REST API"], caption: "Node.js, Express and TypeScript.", bullet: 0 },
+  { label: "Job on Redis + BullMQ", lines: ["Job on", "Redis + BullMQ"], caption: "Work is queued as a job.", bullet: 2 },
+  { label: "Background worker", lines: ["Background", "worker"], caption: "A worker sends SMS.", bullet: 2 },
+  { label: "Webhooks · Scheduled jobs", lines: ["Webhooks", "Scheduled jobs"], caption: "Webhook delivery and scheduled jobs.", bullet: 2 },
+  { label: "PostgreSQL · MySQL/MariaDB (Prisma)", lines: ["PostgreSQL", "MySQL/MariaDB", "(Prisma)"], caption: "Data layer with Prisma.", bullet: 3 },
+  { label: "Docker · Linux VPS", lines: ["Docker · Linux VPS"], caption: "Deployments and production troubleshooting.", bullet: 4 },
 ];
 
 export const NODES = 7;
@@ -56,28 +58,29 @@ export interface Layout {
   vertical: boolean;
 }
 
-const dNode = (i: number): Box => ({ x: 20 + i * 170, y: 88, w: 140, h: 64 });
+const dNode = (i: number): Box => ({ x: 20 + i * 170, y: 16, w: 140, h: 64 });
 export const desktop: Layout = {
   key: "d",
   w: 1200,
-  h: 304,
+  h: 270,
   node: dNode,
-  route: `M90 120 L1110 120`,
+  route: `M90 48 L1110 48`,
   ticks: [],
-  rail: { x: 20, y: 258, w: 1160, h: 44 },
-  note: { x: 980, y: 210, w: 200, h: 42 },
+  rail: { x: 20, y: 214, w: 1160, h: 44 },
+  note: { x: 940, y: 154, w: 240, h: 46 },
   vertical: false,
 };
 
-const mNode = (i: number): Box => ({ x: 40, y: 30 + i * 118, w: 280, h: 92 });
+const mNode = (i: number): Box => ({ x: 40, y: 30 + i * 124, w: 280, h: 108 });
+const mMid = (i: number) => 30 + i * 124 + 54;
 export const mobile: Layout = {
   key: "m",
   w: 360,
-  h: 966,
+  h: 1016,
   node: mNode,
-  route: `M20 ${30 + 46} L20 ${30 + 6 * 118 + 46}`,
-  ticks: Array.from({ length: 7 }, (_, i) => `M20 ${30 + i * 118 + 46} H40`),
-  rail: { x: 40, y: 902, w: 280, h: 52 },
-  note: { x: 40, y: 842, w: 280, h: 44 },
+  route: `M20 ${mMid(0)} L20 ${mMid(6)}`,
+  ticks: Array.from({ length: 7 }, (_, i) => `M20 ${mMid(i)} H40`),
+  rail: { x: 40, y: 950, w: 280, h: 52 },
+  note: { x: 40, y: 894, w: 280, h: 44 },
   vertical: true,
 };

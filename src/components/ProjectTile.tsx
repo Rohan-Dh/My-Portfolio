@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
-import { matchesTech, projectId } from "@/lib/skill-evidence";
+import { isEvidence, projectId } from "@/lib/skill-evidence";
 import { useSkill } from "@/lib/skill-context";
 import type { Project } from "@/data/profile";
 import ChipList from "./ChipList";
 import SpotCard from "./SpotCard";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
+const firstSentence = (s: string) => {
+  const i = s.indexOf(". ");
+  return i < 0 ? s : s.slice(0, i + 1);
+};
 
 interface Props {
   p: Project;
@@ -21,7 +24,7 @@ interface Props {
 const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
   const [open, setOpen] = useState(false);
   const { skill } = useSkill();
-  const hit = matchesTech(skill, p.stack);
+  const hit = isEvidence(skill, projectId(i));
   const panel = `case-${i}`;
   return (
     <SpotCard

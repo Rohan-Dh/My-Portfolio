@@ -1,14 +1,24 @@
-import { useRef, type ElementType, type HTMLAttributes, type PointerEvent } from "react";
+import { useEffect, useRef, type ElementType, type HTMLAttributes, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 
 interface Props extends HTMLAttributes<HTMLElement> {
   as?: ElementType;
 }
 
-// Spotlight follows the pointer via CSS vars. The rect is read once on enter, not on every move.
+// Spotlight follows the pointer via CSS vars. The rect is cached on enter and re-read only after a scroll.
 const SpotCard = ({ as: Tag = "div", className, onPointerMove, onPointerEnter, ...props }: Props) => {
-  const rect = useRef<DOMRect>();
+  const rect = useRef<DOMRect | null>(null);
   const raf = useRef(0);
+
+  useEffect(() => {
+    const stale = () => (rect.current = null);
+    window.addEventListener("scroll", stale, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", stale);
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
   return (
     <Tag
       className={cn("spot", className)}
@@ -18,9 +28,10 @@ const SpotCard = ({ as: Tag = "div", className, onPointerMove, onPointerEnter, .
       }}
       onPointerMove={(e: PointerEvent<HTMLElement>) => {
         const el = e.currentTarget;
+        rect.current ??= el.getBoundingClientRect();
         const r = rect.current;
         const { clientX, clientY } = e;
-        if (r && !raf.current)
+        if (!raf.current)
           raf.current = requestAnimationFrame(() => {
             raf.current = 0;
             el.style.setProperty("--mx", `${clientX - r.left}px`);

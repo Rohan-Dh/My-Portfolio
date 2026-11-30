@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import AboutNeofetch from "@/components/AboutNeofetch";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import Experience from "@/components/Experience";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
@@ -77,9 +78,11 @@ const Page = () => {
       </main>
       <SignalFooter />
       {loaded && (
-        <Suspense fallback={null}>
-          <CommandPalette open={open} onOpenChange={setOpen} />
-        </Suspense>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <CommandPalette open={open} onOpenChange={setOpen} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </SkillProvider>
   );

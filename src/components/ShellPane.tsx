@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import ErrorBoundary from "./ErrorBoundary";
 import { COMMANDS } from "@/lib/shell-names";
 import { profile } from "@/data/profile";
 
@@ -46,9 +47,11 @@ const ShellPane = () => {
       </div>
       <div className="h-[280px] md:h-80">
         {live ? (
-          <Suspense fallback={<StaticShell />}>
-            <ShellLive />
-          </Suspense>
+          <ErrorBoundary fallback={<StaticShell />}>
+            <Suspense fallback={<StaticShell />}>
+              <ShellLive />
+            </Suspense>
+          </ErrorBoundary>
         ) : (
           <StaticShell />
         )}

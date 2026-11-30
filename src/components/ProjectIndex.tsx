@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Github } from "lucide-react";
 import { otherProjects } from "@/data/profile";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
+import { otherId } from "@/lib/skill-evidence";
+import { useMotionPref } from "@/hooks/use-motion-pref";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -10,6 +12,8 @@ const ProjectIndex = () => {
   const list = useRef<HTMLUListElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
+  const { motion, fine } = useMotionPref();
+  const card_on = motion && fine; // descriptions are clamped only while the floating card shows the full text
 
   useMotionEffect(({ gsap }, { fine }) => {
     const ul = list.current;
@@ -63,6 +67,7 @@ const ProjectIndex = () => {
           <li
             key={o.title}
             data-i={i}
+            id={otherId(i)}
             data-reveal
             className="row flex flex-col gap-1 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
           >
@@ -70,7 +75,7 @@ const ProjectIndex = () => {
               <p className="font-medium">
                 {o.title} {o.badge && <span className="chip ml-1 border-primary-strong text-foreground">{o.badge}</span>}
               </p>
-              <p className="text-sm text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:line-clamp-1">{o.description}</p>
+              <p className={`text-sm text-muted-foreground ${card_on ? "line-clamp-1" : ""}`}>{o.description}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-x-4">
               {o.links.map((l) => (
@@ -82,11 +87,12 @@ const ProjectIndex = () => {
           </li>
         ))}
       </ul>
+      {card_on && (
       <div
         ref={card}
         aria-hidden
         data-on={p !== null}
-        className="pointer-events-none fixed left-0 top-0 z-[55] hidden w-72 rounded-[10px] border border-border bg-card p-4 text-sm shadow-lg transition-[clip-path] duration-300 [clip-path:inset(0_100%_0_0)] data-[on=true]:[clip-path:inset(0)] [@media(hover:hover)_and_(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[55] w-72 rounded-[10px] border border-border bg-card p-4 text-sm shadow-lg transition-[clip-path] duration-300 [clip-path:inset(0_100%_0_0)] data-[on=true]:[clip-path:inset(0)] block"
       >
         {p && (
           <>
@@ -98,6 +104,7 @@ const ProjectIndex = () => {
           </>
         )}
       </div>
+      )}
     </>
   );
 };

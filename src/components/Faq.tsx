@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { SITE_URL, faq } from "@/data/profile";
 import Section from "./Section";
 
@@ -11,13 +10,6 @@ const jsonLd = JSON.stringify({
 }).replace(/</g, "\\u003c");
 
 const Faq = () => {
-  const first = useRef<HTMLDetailsElement>(null);
-
-  // First row opens on desktop after hydration only, so the prerendered heights stay stable.
-  useEffect(() => {
-    if (matchMedia("(min-width: 1024px)").matches && first.current) first.current.open = true;
-  }, []);
-
   return (
     <Section id="faq" n="07" title="Most Frequently Asked">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
@@ -30,7 +22,7 @@ const Faq = () => {
         </div>
         <div className="divide-y divide-border">
           {faq.map((f, i) => (
-            <details key={f.q} ref={i === 0 ? first : undefined} className="faq-item">
+            <details key={f.q} className="faq-item">
               <summary className="flex min-h-[56px] cursor-pointer items-center gap-4 px-4 py-3 hover:bg-muted md:px-6">
                 <span aria-hidden className="font-mono text-[12px] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}

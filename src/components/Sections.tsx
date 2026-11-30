@@ -28,9 +28,11 @@ export const Education = () => {
               </div>
             </div>
           ))}
-          <ul data-reveal className="list-disc space-y-1.5 pl-5 text-muted-foreground marker:text-primary md:ml-[184px]">
+          <ul data-reveal className="space-y-1.5 text-muted-foreground md:ml-[184px]">
             {extras.map((x) => (
-              <li key={x}>{x}</li>
+              <li key={x} className="tl-bullet">
+                {x}
+              </li>
             ))}
           </ul>
         </div>

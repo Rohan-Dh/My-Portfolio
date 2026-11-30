@@ -1,38 +1,33 @@
 import { useRef, type ReactNode } from "react";
 import { aboutIntro, profile, projects } from "@/data/profile";
-import { useMounted } from "@/hooks/use-mounted";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
-import { neofetchLines, neofetchLogo } from "@/lib/neofetch";
+import { neofetchHead, neofetchLogo, neofetchRows } from "@/lib/neofetch";
 import Odometer from "./Odometer";
 import Section from "./Section";
 
 const swatches = ["bg-destructive", "bg-signal", "bg-primary", "bg-tty-accent", "bg-primary-strong", "bg-foreground", "bg-muted-foreground", "bg-border"];
 
-// Months since Feb 2026, computed after mount so the prerender never depends on the date.
-const monthsAtNest = () => {
-  const d = new Date();
-  return Math.max(0, (d.getFullYear() - 2026) * 12 + d.getMonth() - 1);
-};
-
-const Stat = ({ value, label }: { value: ReactNode; label: string }) => (
-  <div className="flex flex-col-reverse justify-end">
-    <dt className="mono-label mt-1">{label}</dt>
-    <dd className="font-mono text-3xl font-medium tracking-tight text-foreground sm:text-4xl">{value}</dd>
+const Stat = ({ value, suffix, label }: { value: ReactNode; suffix?: string; label: string }) => (
+  <div className="flex flex-col-reverse justify-end gap-1 px-3 first:pl-0 sm:px-5 sm:first:pl-0">
+    <dt className="mono-label text-[11px] sm:whitespace-nowrap tracking-[0.06em]">{label}</dt>
+    <dd className="font-mono text-2xl font-medium leading-none tracking-tight text-foreground">
+      {value}
+      {suffix && <span className="text-base text-muted-foreground">{suffix}</span>}
+    </dd>
   </div>
 );
 
 const AboutNeofetch = () => {
-  const mounted = useMounted();
-  const pre = useRef<HTMLPreElement>(null);
+  const card = useRef<HTMLDivElement>(null);
 
   // Lines type in (opacity only, 25ms each) when the block scrolls into view. The prerender is the final text.
   useMotionEffect(
     ({ gsap, ScrollTrigger }) => {
-      const lines = pre.current?.querySelectorAll("[data-line]");
+      const lines = card.current?.querySelectorAll("[data-line]");
       if (!lines?.length) return;
       gsap.set(lines, { opacity: 0 });
       ScrollTrigger.create({
-        trigger: pre.current,
+        trigger: card.current,
         start: "top 85%",
         once: true,
         onEnter: () => gsap.to(lines, { opacity: 1, duration: 0.01, stagger: 0.025 }),
@@ -43,40 +38,46 @@ const AboutNeofetch = () => {
 
   return (
     <Section id="about" n="01" title="About">
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div data-reveal className="max-w-[62ch] space-y-4">
-            <p className="text-xl leading-normal">{aboutIntro}</p>
+      <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <div data-reveal className="max-w-[62ch] space-y-4 text-xl leading-relaxed">
+            <p>{aboutIntro}</p>
             <p className="text-muted-foreground">{profile.about}</p>
           </div>
-          <dl data-reveal className="mt-10 grid grid-cols-3 gap-4">
+          <dl data-reveal className="mt-8 grid grid-cols-3 divide-x divide-border border-t border-border pt-6">
             <Stat value={<Odometer value={String(projects.length)} />} label="Featured projects" />
-            <Stat value={<Odometer value="69" />} label="EMIS commits (of 242)" />
-            <Stat value={mounted ? <Odometer value={`${monthsAtNest()} mo`} /> : "Feb 2026"} label="At Nest Nepal (since Feb 2026)" />
+            <Stat value={<Odometer value="69" />} suffix=" / 242" label="EMIS commits" />
+            <Stat value="Feb 2026" label="Joined Nest Nepal" />
           </dl>
         </div>
-        <div data-reveal className="lg:col-span-5">
-          <div className="window tty-win tty">
+        <div data-reveal className="lg:col-span-7">
+          <div ref={card} className="window tty-win tty tile h-full">
             <div className="window-bar">
               <i aria-hidden />
               <i aria-hidden />
               <i aria-hidden />
-              <span className="ml-2">rohan@arch ~ neofetch</span>
+              <span className="ml-2">rohan@arch: ~ neofetch</span>
             </div>
-            <figure aria-label="System summary" className="p-4">
-              <pre ref={pre} tabIndex={0} className="flex gap-4 overflow-x-auto font-mono text-[13px] leading-[1.6]">
-                <code aria-hidden className="hidden text-tty-accent md:block">
+            <figure aria-label="System summary" className="flex h-[calc(100%-1.75rem)] flex-col p-5 font-mono text-[13px] leading-[1.7] md:text-sm">
+              <div className="flex gap-6">
+                <pre aria-hidden className="hidden shrink-0 self-center text-[14px] leading-none text-tty-accent md:block">
                   {neofetchLogo.join("\n")}
-                </code>
-                <code className="block whitespace-pre-wrap break-words md:whitespace-pre">
-                  {neofetchLines.map((l, i) => (
-                    <span key={l} data-line className={`block ${i < 2 ? "text-tty-accent" : "text-tty-fg"}`}>
+                </pre>
+                <div className="min-w-0 flex-1">
+                  {neofetchHead.map((l) => (
+                    <div key={l} data-line className="text-tty-accent">
                       {l}
-                    </span>
+                    </div>
                   ))}
-                </code>
-              </pre>
-              <div aria-hidden className="mt-4 flex gap-1.5">
+                  {neofetchRows.map(([k, v]) => (
+                    <div key={k} data-line className="grid grid-cols-[7ch_1fr] gap-x-2">
+                      <span className="text-tty-accent">{k}</span>
+                      <span className="min-w-0 break-words text-tty-fg">{v}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div aria-hidden className="mt-auto flex gap-1.5 pt-5 md:pl-[calc(16ch+1.5rem)]">
                 {swatches.map((c) => (
                   <span key={c} className={`h-3 w-5 rounded-sm ${c}`} />
                 ))}

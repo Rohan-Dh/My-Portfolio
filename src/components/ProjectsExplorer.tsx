@@ -15,7 +15,7 @@ const ProjectsExplorer = () => {
     setFilter(t);
     setTick((n) => n + 1);
   };
-  const chip = "chip aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground";
+  const chip = "chip chip-link aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground";
 
   return (
     <Section id="projects" n="03" title="Projects">

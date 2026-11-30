@@ -5,11 +5,12 @@ type Core = Awaited<ReturnType<typeof loadGsap>>;
 
 /** Footer effects: tachometer scrub, keycap flicker, row glow, tap/focus wave, idle wave. */
 export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
+  const ctx = gsap.context(() => {});
   const caps = Array.from(root.querySelectorAll<HTMLElement>("[data-cap]"));
   const offs: (() => void)[] = [];
 
   const wave = (dy: string, stagger: number) =>
-    gsap.fromTo(caps, { "--wy": "0px" }, { "--wy": dy, duration: 0.25, ease: "power2.out", stagger, yoyo: true, repeat: 1, overwrite: "auto" });
+    ctx.add(() => gsap.fromTo(caps, { "--wy": "0px" }, { "--wy": dy, duration: 0.25, ease: "power2.out", stagger, yoyo: true, repeat: 1, overwrite: "auto" }));
 
   const mark = root.querySelector<HTMLElement>("[data-wordmark]");
   if (mark) {
@@ -25,8 +26,12 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
   }
 
   if (fine) {
+    let last: Element | null = null; // flicker once per cap entry, not on every re-dispatched pointerover
     const over = (e: PointerEvent) => {
-      const g = (e.target as Element).closest("[data-cap]")?.querySelector("[data-glyph]")?.firstChild;
+      const cap = (e.target as Element).closest("[data-cap]");
+      if (cap === last) return;
+      last = cap;
+      const g = cap?.querySelector("[data-glyph]")?.firstChild;
       if (g?.nodeType === 3) flicker(g as Text);
     };
     root.addEventListener("pointerover", over);
@@ -58,7 +63,8 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
     const needle = root.querySelector<SVGElement>("[data-tach-needle]");
     const label = root.querySelector<HTMLElement>("[data-tach-label]");
     if (arc && needle && label) {
-      const tl = gsap.timeline({
+      ctx.add(() => {
+        const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: "top bottom",
@@ -73,8 +79,8 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
         { rotation: 135, ease: "none" },
         0,
       );
+      });
       label.dataset.redline = "false";
-      offs.push(() => tl.scrollTrigger?.kill());
     }
   }
 
@@ -92,6 +98,9 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
 
   return () => {
     offs.forEach((f) => f());
-    gsap.set(caps, { clearProps: "--wy" });
+    ctx.revert(); // reverts tweens and kills the ScrollTrigger; arc and needle return to their static, full state
+    caps.forEach((c) => c.style.removeProperty("--wy"));
+    const label = root.querySelector<HTMLElement>("[data-tach-label]");
+    if (label) label.dataset.redline = "true";
   };
 }

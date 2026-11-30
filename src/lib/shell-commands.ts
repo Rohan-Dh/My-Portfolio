@@ -70,7 +70,7 @@ export function run(input: string): Result {
     case "clear":
       return { lines: [], action: { type: "clear" } };
     case "neofetch":
-      return { lines: [...neofetchLogo.map((l, i) => `${l}  ${neofetchLines[i] ?? ""}`), ...neofetchLines.slice(neofetchLogo.length).map((l) => " ".repeat(20) + l)] };
+      return { lines: [...neofetchLogo.map((l, i) => `${l}  ${neofetchLines[i] ?? ""}`), ...neofetchLines.slice(neofetchLogo.length).map((l) => " ".repeat(18) + l)] };
     case "sudo":
       if (args[0] === "hire-rohan")
         return { lines: ["[sudo] password for recruiter: ********", "Permission granted.", `Email: ${profile.email}`, `LinkedIn: ${profile.linkedin}`, `Résumé: ${profile.resume}`] };

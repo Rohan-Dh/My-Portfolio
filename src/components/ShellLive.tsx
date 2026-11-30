@@ -7,6 +7,7 @@ import { profile } from "@/data/profile";
 interface Line {
   k: "in" | "out" | "ok";
   t: string;
+  boot?: boolean;
 }
 
 const CHIPS = ["help", "whoami", "experience", "projects", "skills", "stack", "contact", "resume", "faq", "neofetch"];
@@ -21,16 +22,17 @@ const ShellLive = () => {
   const history = useRef<string[]>([]);
   const cursor = useRef(-1);
   const lastTab = useRef("");
+  const push = (add: Line[]) => setLines((l) => [...l, ...add].slice(-300));
 
   // Boot log, once: 120ms per line with motion, instant otherwise.
   useEffect(() => {
     const boot: Line[] = [
-      { k: "ok", t: "loading profile.ts" },
-      { k: "ok", t: "mounting /experience" },
-      { k: "ok", t: "starting nestsms-worker.service (Redis + BullMQ)" },
-      { k: "ok", t: "connecting postgresql" },
-      { k: "ok", t: `theme: ${resolvedTheme === "dark" ? "dark" : "light"}` },
-      { k: "out", t: 'Welcome. Type "help" or tap a command below.' },
+      { k: "ok", boot: true, t: "loading profile.ts" },
+      { k: "ok", boot: true, t: "mounting /experience" },
+      { k: "ok", boot: true, t: "starting redis + bullmq queues" },
+      { k: "ok", boot: true, t: "connecting postgresql" },
+      { k: "ok", boot: true, t: `theme: ${resolvedTheme === "dark" ? "dark" : "light"}` },
+      { k: "out", boot: true, t: 'Welcome. Type "help" or tap a command below.' },
     ];
     if (!motion) return setLines(boot);
     let n = 0;
@@ -54,7 +56,7 @@ const ShellLive = () => {
     const res = run(cmd);
     const a = res.action;
     if (a?.type === "clear") return setLines([]);
-    setLines((l) => [...l, { k: "in", t: cmd }, ...res.lines.map((t) => ({ k: "out" as const, t }))]);
+    push([{ k: "in", t: cmd }, ...res.lines.map((t) => ({ k: "out" as const, t }))]);
     if (a?.type === "theme") setTheme(a.value);
     if (a?.type === "faq") document.getElementById("faq")?.scrollIntoView();
     if (a?.type === "resume") {
@@ -71,7 +73,7 @@ const ShellLive = () => {
       setValue("");
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       const h = history.current;
-      if (!h.length) return;
+      if (!h.length || (e.key === "ArrowDown" && cursor.current < 0)) return;
       e.preventDefault();
       cursor.current = e.key === "ArrowUp" ? (cursor.current < 0 ? h.length - 1 : Math.max(0, cursor.current - 1)) : cursor.current + 1;
       if (cursor.current >= h.length) {
@@ -88,13 +90,10 @@ const ShellLive = () => {
       } else if (lastTab.current !== v) {
         e.preventDefault(); // first Tab lists matches; a second Tab on the same input moves focus on
         lastTab.current = v;
-        setLines((l) => [...l, { k: "out", t: hits.join("  ") }]);
+        push([{ k: "out", t: hits.join("  ") }]);
       }
     } else if (e.key === "Escape") {
       e.currentTarget.blur();
-    } else if (e.key.toLowerCase() === "l" && e.ctrlKey) {
-      e.preventDefault();
-      setLines([]);
     }
   };
 
@@ -111,7 +110,7 @@ const ShellLive = () => {
         className="min-h-0 flex-1 overflow-y-auto px-4 pt-3"
       >
         {lines.map((l, i) => (
-          <div key={i} className="whitespace-pre-wrap break-words">
+          <div key={i} aria-hidden={l.boot || undefined} className="whitespace-pre-wrap break-words">
             {l.k === "ok" && (
               <>
                 <span className="text-tty-accent">[ ok ]</span>{" "}
@@ -133,7 +132,10 @@ const ShellLive = () => {
           ref={input}
           id="shell-input"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            lastTab.current = "";
+            setValue(e.target.value);
+          }}
           onKeyDown={onKey}
           autoComplete="off"
           autoCapitalize="off"

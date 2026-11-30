@@ -42,7 +42,7 @@ const SkillsExplorer = () => {
       </dl>
       <div role="status" className="mt-8 min-h-[3.5rem] rounded-md border border-border bg-card p-4">
         {!skill && <p className="text-muted-foreground">Select a skill to see where it shows up.</p>}
-        {skill && evidence.length === 0 && <p>No project listed for {skill} yet.</p>}
+        {skill && evidence.length === 0 && <p>{skill}: listed skill, not tagged on a featured project.</p>}
         {skill && evidence.length > 0 && (
           <p>
             <span className="mono-label mr-2">{skill} shows up in</span>

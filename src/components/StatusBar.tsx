@@ -90,7 +90,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
         <p aria-hidden className="hidden font-mono text-[12px] text-muted-foreground md:block">
           rohan@arch:~
         </p>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 md:gap-1.5">
           <p className="hidden min-w-[9ch] font-mono text-[12px] text-muted-foreground md:block" suppressHydrationWarning>
             NPT {clock ?? "--:--"}
           </p>

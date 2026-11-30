@@ -12,7 +12,7 @@ const ChipList = ({ items, link = false }: { items: string[]; link?: boolean }) 
           {link && mounted ? (
             <button
               type="button"
-              className="chip"
+              className="chip chip-link"
               aria-pressed={skill === t}
               onClick={() => {
                 select(t);
@@ -22,7 +22,7 @@ const ChipList = ({ items, link = false }: { items: string[]; link?: boolean }) 
               {t}
             </button>
           ) : (
-            <span className="chip">{t}</span>
+            <span className={link ? "chip chip-link" : "chip"}>{t}</span>
           )}
         </li>
       ))}

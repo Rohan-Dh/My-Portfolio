@@ -41,7 +41,8 @@ const StackMarquee = () => {
     >
       <div className="marquee-track">
         <List />
-        {motion && <List dup />}
+        {/* Each half is 4 lists (~5000px+), wider than any screen up to 4K, so translateX(-50%) loops without a visible seam. */}
+        {motion && Array.from({ length: 7 }, (_, i) => <List key={i} dup />)}
       </div>
     </div>
   );

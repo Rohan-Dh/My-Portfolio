@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Github } from "lucide-react";
 import { experience } from "@/data/profile";
 import { useTimeline } from "@/hooks/use-timeline";
-import { experienceId, matchesTech } from "@/lib/skill-evidence";
+import { experienceId, isEvidence } from "@/lib/skill-evidence";
 import { useSkill } from "@/lib/skill-context";
 import ChipList from "./ChipList";
 
@@ -26,7 +26,7 @@ const RouteTimeline = () => {
             key={e.role + e.dates}
             id={experienceId(i)}
             data-reveal
-            data-hit={matchesTech(skill, e.tech)}
+            data-hit={isEvidence(skill, experienceId(i))}
             className="row tl-item relative scroll-mt-14 gap-x-8 rounded-[10px] data-[hit=true]:ring-2 data-[hit=true]:ring-primary data-[hit=true]:ring-offset-8 data-[hit=true]:ring-offset-background md:grid md:grid-cols-[160px_1fr]"
           >
             <span aria-hidden className="tl-dot absolute -left-[22px] top-2 h-3 w-3 rounded-full border-2 border-primary bg-primary md:left-[171px]" />
@@ -37,9 +37,11 @@ const RouteTimeline = () => {
               </h3>
               {e.place && <p className="mono-label mt-1">{e.place}</p>}
               {e.summary && <p className="mt-3 max-w-[65ch] text-muted-foreground">{e.summary}</p>}
-              <ul className="mt-3 max-w-[65ch] list-disc space-y-1.5 pl-5 marker:text-primary">
+              <ul className="mt-3 max-w-[65ch] space-y-1.5">
                 {e.bullets.map((b) => (
-                  <li key={b}>{b}</li>
+                  <li key={b} className="tl-bullet">
+                    {b}
+                  </li>
                 ))}
               </ul>
               {e.tech && <ChipList items={e.tech} link />}

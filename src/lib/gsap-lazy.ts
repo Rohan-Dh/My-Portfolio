@@ -18,7 +18,10 @@ export function loadGsap(): Promise<Core> {
     gsap.registerPlugin(ScrollTrigger);
     void document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return { gsap, ScrollTrigger };
-  })();
+  })().catch((e) => {
+    core = undefined; // a failed chunk can be retried
+    throw e;
+  });
   return core;
 }
 

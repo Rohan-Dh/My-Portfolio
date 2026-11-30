@@ -47,7 +47,7 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
       data-lit={lit > i}
       onClick={() => onSelect(i)}
       onKeyDown={keys(i)}
-      onFocus={() => onMove(i)}
+      onFocus={() => (sel === i ? onMove(i) : onSelect(i))}
     >
       {children}
     </g>
@@ -57,23 +57,24 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
     <svg viewBox={`0 0 ${L.w} ${L.h}`} role="group" aria-label="NestSMS request flow" className={`flow-svg ${className}`}>
       <path data-route d={L.route} fill="none" stroke="hsl(var(--input))" strokeWidth={2} strokeDasharray="4 4" />
       <path data-draw d={L.route} fill="none" stroke="hsl(var(--primary))" strokeWidth={2} pathLength={1} strokeDasharray={1} strokeDashoffset={0} />
-      {L.ticks.map((d) => (
-        <path key={d} d={d} fill="none" stroke="hsl(var(--input))" strokeWidth={2} />
+      <circle data-packet cx={0} cy={0} r={6} fill="hsl(var(--signal))" stroke="hsl(var(--signal))" strokeOpacity={0.25} strokeWidth={10} opacity={0} />
+      {L.ticks.map((d, i) => (
+        <path key={d} d={d} fill="none" stroke={lit > i ? "hsl(var(--primary))" : "hsl(var(--input))"} strokeWidth={2} />
       ))}
       {stages.slice(0, NODES).map((s, i) => {
         const b = L.node(i);
-        const labels = labelLines(s.label, L.vertical ? 32 : 16);
-        const caps = wrap(s.caption, L.vertical ? 34 : 19);
+        const labels = L.vertical ? labelLines(s.label, 30) : s.lines;
+        const caps = wrap(s.caption, L.vertical ? 30 : 16);
         const cx = b.x + b.w / 2;
         const content = L.vertical ? (
           <>
             {labels.map((t, k) => (
-              <text key={t} x={b.x + 14} y={b.y + 24 + k * 16} fontSize={13} fontWeight={600}>
+              <text key={t} x={b.x + 14} y={b.y + 26 + k * 17} fontSize={14} fontWeight={600}>
                 {t}
               </text>
             ))}
             {caps.map((t, k) => (
-              <text key={t} className="flow-cap" x={b.x + 14} y={b.y + 24 + labels.length * 16 + 6 + k * 15} fontSize={12} fontFamily="JetBrains Mono, monospace">
+              <text key={t} className="flow-cap" x={b.x + 14} y={b.y + 26 + labels.length * 17 + 8 + k * 17} fontSize={13.5} fontFamily="JetBrains Mono, monospace">
                 {t}
               </text>
             ))}
@@ -86,7 +87,7 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
               </text>
             ))}
             {caps.map((t, k) => (
-              <text key={t} className="flow-cap" x={cx} y={b.y + b.h + 24 + k * 15} textAnchor="middle" fontSize={12} fontFamily="JetBrains Mono, monospace">
+              <text key={t} className="flow-cap" x={cx} y={b.y + b.h + 24 + k * 18} textAnchor="middle" fontSize={14} fontFamily="JetBrains Mono, monospace">
                 {t}
               </text>
             ))}
@@ -98,10 +99,10 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
             <rect className="flow-node" x={b.x} y={b.y} width={b.w} height={b.h} rx={10} />
             {content}
             {i === NODES - 1 && (
-              <g className="flow-extra" opacity={lit >= ALL - 1 ? 1 : 0.35} style={{ transition: "opacity 400ms" }}>
-                <rect x={L.note.x} y={L.note.y} width={L.note.w} height={L.note.h} rx={8} fill="none" stroke="hsl(var(--input))" strokeDasharray="4 3" />
+              <g className="flow-extra">
+                <rect x={L.note.x} y={L.note.y} width={L.note.w} height={L.note.h} rx={8} fill="hsl(var(--muted))" stroke="hsl(var(--input))" strokeDasharray="4 3" />
                 {note.map((t, k) => (
-                  <text key={t} className="flow-cap" x={L.note.x + L.note.w / 2} y={L.note.y + 18 + k * 15} textAnchor="middle" fontSize={12}>
+                  <text key={t} className="flow-note" x={L.note.x + L.note.w / 2} y={L.note.y + 19 + k * 17} textAnchor="middle" fontSize={13}>
                     {t}
                   </text>
                 ))}
@@ -119,7 +120,6 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
           </text>
         </>,
       )}
-      <circle data-packet cx={0} cy={0} r={6} fill="hsl(var(--signal))" stroke="hsl(var(--signal))" strokeOpacity={0.25} strokeWidth={10} opacity={0} />
     </svg>
   );
 };
@@ -128,7 +128,6 @@ const RequestFlow = () => {
   const root = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(ALL);
   const [sel, setSel] = useState<number | null>(null);
-  const [auto, setAuto] = useState<number | null>(null);
   const [focus, setFocus] = useState(0);
   const selRef = useRef<number | null>(null);
   const kill = useRef<() => void>();
@@ -165,13 +164,12 @@ const RequestFlow = () => {
           delay = gsap.delayedCall(1.5, () => (plays < 3 && selRef.current === null ? play() : setLit(ALL)));
         },
       });
-      tl.fromTo(draw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 0)
+      tl.fromTo(draw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 4.2, ease: "none" }, 0.5)
         .set(packet, { opacity: 1 }, 0.5)
         .to(packet, { motionPath: { path: route as SVGPathElement, align: route as SVGPathElement, alignOrigin: [0.5, 0.5] }, duration: 4.2, ease: "none" }, 0.5);
       for (let i = 0; i < NODES; i++) tl.call(() => setLit(i + 1), [], 0.5 + i * 0.7);
       tl.to(packet, { opacity: 0, duration: 0.2 }, 4.9)
         .call(() => setLit(ALL), [], 4.9)
-        .call(() => selRef.current === null && setAuto(3), [], 5.4)
         .to({}, { duration: 0.1 }, 5.4);
     };
 
@@ -185,14 +183,17 @@ const RequestFlow = () => {
     const prefetch = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       prefetch.disconnect();
-      void loadMotionPath();
+      loadMotionPath().catch(() => {});
     }, { rootMargin: "100% 0px" });
     const watch = new IntersectionObserver(([e]) => {
       if (!started && e.isIntersecting && selRef.current === null) {
         started = true;
-        void loadMotionPath().then(() => !dead && play());
+        loadMotionPath()
+          .then(() => !dead && play())
+          .catch(() => setLit(ALL));
       }
       tl?.paused(!e.isIntersecting);
+      delay?.paused(!e.isIntersecting);
     }, { threshold: 0.35 });
     prefetch.observe(el);
     watch.observe(el);
@@ -207,7 +208,6 @@ const RequestFlow = () => {
     };
   }, []);
 
-  const shown = sel ?? auto;
   const svgProps = { lit, sel, focus, onSelect: select, onMove: setFocus };
 
   return (
@@ -218,20 +218,22 @@ const RequestFlow = () => {
         <i />
         <span className="ml-2">request.flow</span>
       </div>
-      <div className="p-4 md:p-6">
-        <FlowSvg layout={desktop} className="hidden w-full lg:block" {...svgProps} />
-        <FlowSvg layout={mobile} className="mx-auto block w-full max-w-[440px] lg:hidden" {...svgProps} />
-        <div role="status" className="mt-4 min-h-[5.5rem] rounded-md border border-border bg-muted p-4">
-          {shown === null ? (
-            <p className="text-muted-foreground">Select a stage to read the matching line from my experience.</p>
-          ) : (
-            <>
-              <p className="mono-label">
-                Stage {shown + 1}: {stages[shown].label}
-              </p>
-              <p className="mt-1">{bulletText(shown)}</p>
-            </>
-          )}
+      <div className="px-2 py-4 md:p-6">
+        <FlowSvg layout={desktop} className="hidden w-full xl:block" {...svgProps} />
+        <FlowSvg layout={mobile} className="mx-auto block w-full max-w-[440px] xl:hidden" {...svgProps} />
+        <div className="mt-4 min-h-[5.5rem] rounded-md border border-border bg-muted p-4">
+          {sel === null && <p className="text-muted-foreground">Select a stage to see what it covers.</p>}
+          {/* Announced only when the visitor picks a stage, never during the autoplay */}
+          <div role="status">
+            {sel !== null && (
+              <>
+                <p className="mono-label">
+                  Stage {sel + 1}: {stages[sel].label}
+                </p>
+                <p className="mt-1">{bulletText(sel)}</p>
+              </>
+            )}
+          </div>
         </div>
         <ol className="flow-list mt-4 space-y-2 text-sm">
           {stages.map((s, i) => (

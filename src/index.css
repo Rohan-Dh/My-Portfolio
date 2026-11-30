@@ -105,6 +105,10 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 
+  [data-magnetic] {
+    translate: calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px);
+  }
+
   #root {
     position: relative;
     z-index: 1;
@@ -150,11 +154,12 @@
   .chip {
     @apply inline-flex items-center rounded-[6px] border border-border bg-muted px-2 py-0.5 font-mono text-[12px] text-muted-foreground transition-colors duration-150;
   }
-  button.chip {
-    @apply min-h-[44px] cursor-pointer border-input px-3 hover:border-primary hover:text-foreground md:min-h-[28px] md:px-2;
+  /* Same box for the prerendered span and the hydrated button, so nothing shifts */
+  .chip-link {
+    @apply min-h-[44px] px-3 md:min-h-[28px] md:px-2;
   }
-  .card-surface {
-    @apply relative rounded-[10px] border border-border bg-card;
+  button.chip-link {
+    @apply cursor-pointer border-input hover:border-primary hover:text-foreground;
   }
   .link-icon {
     @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-1 text-sm font-medium text-primary underline-offset-4 hover:underline;
@@ -305,35 +310,61 @@
   .stage {
     cursor: pointer;
   }
-  .stage .flow-cap {
-    opacity: 0.6;
-    transition: opacity 300ms;
-  }
-  .stage[data-lit="true"] .flow-cap {
-    opacity: 1;
-  }
   .flow-svg text {
     fill: hsl(var(--foreground));
   }
   .flow-svg .flow-cap {
     fill: hsl(var(--muted-foreground));
   }
+  .flow-svg [data-draw] {
+    filter: drop-shadow(0 0 3px hsl(var(--primary) / 0.55));
+  }
   .js .flow-list {
     @apply sr-only;
   }
 
   /* Experience timeline: the line is drawn by scroll when JS animates it */
+  .tl-fill {
+    transform-origin: top;
+  }
+  /* Bullets: teal by default (no JS / reduced motion = final state); muted until the scrolled line reaches them. */
+  .tl-bullet {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .tl-bullet::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    transition: background-color 220ms, transform 220ms;
+  }
+  .tl-item .chip {
+    border-color: hsl(var(--primary) / 0.4);
+  }
   .tl-anim .tl-fill {
     transform: scaleY(0);
   }
+  .tl-anim .tl-bullet:not([data-reached="true"])::before {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
   .tl-anim .tl-dot {
+    transition: background-color 220ms, border-color 220ms;
+  }
+  .tl-anim .tl-dot:not([data-reached="true"]) {
     background: hsl(var(--card));
+    border-color: hsl(var(--muted-foreground) / 0.5);
   }
-  .tl-anim .tl-item.is-on .tl-dot {
-    background: hsl(var(--primary));
+  .tl-anim .tl-item .chip:not([data-reached="true"]) {
+    border-color: hsl(var(--border));
   }
-  .tl-fill {
-    transform-origin: top;
+  .tl-anim .tl-bullet[data-reached="true"]::before,
+  .tl-anim .tl-dot[data-reached="true"] {
+    animation: tl-pop 240ms var(--ease-out);
   }
 }
 
@@ -355,29 +386,36 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.04em;
-  height: 0.05em;
+  bottom: -0.3em; /* below the descender of the "g", never crossing glyphs */
+  height: 2px;
   background: hsl(var(--primary));
   transform-origin: left;
 }
 
 /* ---------- Marquee ---------- */
+/* Without JS or with reduced motion: a static wrapping list. */
 .marquee-track {
   display: flex;
-  width: max-content;
+  width: 100%;
 }
 .marquee-list {
   display: flex;
-  flex-shrink: 0;
-  align-items: center;
-}
-.marquee[data-live="false"] .marquee-track {
-  width: 100%;
-}
-.marquee[data-live="false"] .marquee-list {
   flex-wrap: wrap;
   width: 100%;
+  align-items: center;
   justify-content: center;
+}
+/* With JS and motion: single row from first paint (the .js class is set in <head>), so hydration never reflows it. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.motion-off) .marquee-track {
+    width: max-content;
+  }
+  html.js:not(.motion-off) .marquee-list {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    width: auto;
+    justify-content: flex-start;
+  }
 }
 
 /* ---------- ASCII portrait lens ---------- */
@@ -450,6 +488,7 @@
   z-index: 3;
   pointer-events: none;
   opacity: 0;
+  --o: 0;
 }
 .lens-ring {
   left: var(--x);
@@ -470,10 +509,31 @@
 }
 .lens-box.is-lens:not(.is-photo) .lens-ring,
 .lens-box.is-lens:not(.is-photo) .lens-scan {
-  opacity: 1;
+  opacity: var(--o);
 }
 
 /* ---------- Footer keycap wordmark ---------- */
+.wordmark {
+  gap: clamp(8px, 0.07em, 16px);
+}
+.wordmark-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: fit-content;
+  gap: clamp(8px, 0.07em, 16px);
+}
+/* Glow belongs to the hovered row only, centred on the pointer and clipped to the row's own box */
+.wordmark-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms;
+  background: radial-gradient(0.9em circle at var(--mx, 50%) 50%, hsl(var(--tty-accent) / 0.22), transparent 70%);
+}
 .cap {
   --wy: 0px;
   --hy: 0px;
@@ -482,7 +542,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 0.7em;
+  width: 0.66em;
   height: 1.05em;
   border-radius: 12px;
   background: hsl(var(--tty-cap));
@@ -490,8 +550,9 @@
   font-weight: 700;
   line-height: 1;
   box-shadow: 0 6px 0 hsl(214 21% 3%);
+  transform-origin: 50% 100%;
   transform: translateY(calc(var(--wy) + var(--hy))) scale(var(--hs));
-  transition: transform 220ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 220ms, background-color 100ms, color 100ms;
+  transition: transform 150ms cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 150ms, background-color 100ms, color 100ms;
 }
 .cap:hover {
   background: hsl(var(--tty-accent));
@@ -500,19 +561,25 @@
   box-shadow: 0 0 0 hsl(214 21% 3%);
   transition-duration: 90ms;
 }
-.wordmark-row {
-  background: radial-gradient(420px circle at var(--mx, 50%) 50%, hsl(var(--tty-accent) / 0.16), transparent 70%) no-repeat;
-}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .wordmark-row:hover::before {
+    opacity: 1;
+  }
+  /* Dock falloff by lift only (plus a scale small enough to stay inside the gap), so keycaps never overlap */
   html:not(.motion-off) .cap:hover + .cap,
   html:not(.motion-off) .cap:has(+ .cap:hover) {
-    --hs: 1.14;
-    --hy: -6px;
+    --hs: 1.04;
+    --hy: -10px;
     transition-duration: 140ms;
   }
   html:not(.motion-off) .cap:hover + .cap + .cap,
   html:not(.motion-off) .cap:has(+ .cap + .cap:hover) {
-    --hs: 1.06;
+    --hs: 1.02;
+    --hy: -6px;
+    transition-duration: 140ms;
+  }
+  html:not(.motion-off) .cap:hover + .cap + .cap + .cap,
+  html:not(.motion-off) .cap:has(+ .cap + .cap + .cap:hover) {
     --hy: -3px;
     transition-duration: 140ms;
   }
@@ -609,10 +676,13 @@
     animation: h1-settle 600ms var(--ease-out) both;
   }
   html:not(.motion-off) .h1-line::after {
-    animation: wipe-in 800ms var(--ease-out) 200ms both;
+    animation: wipe-in 600ms var(--ease-out) 200ms both;
+  }
+  html:not(.motion-off) .h1-line:hover::after {
+    animation: wipe-in 600ms var(--ease-out);
   }
   html:not(.motion-off) .marquee[data-live="true"] .marquee-track {
-    animation: marquee 40s linear infinite;
+    animation: marquee 160s linear infinite; /* 4 lists per half: same px/s as one list in 40s */
   }
   html:not(.motion-off) .marquee[data-live="true"]:hover .marquee-track,
   html:not(.motion-off) .marquee[data-live="true"]:focus-within .marquee-track,
@@ -656,6 +726,11 @@
   }
 }
 
+@keyframes tl-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
