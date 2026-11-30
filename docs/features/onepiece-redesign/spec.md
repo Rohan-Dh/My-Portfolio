@@ -163,7 +163,7 @@ New:
 AC-19 Given `docs/features/onepiece-redesign/design.md`, When reviewed, Then it has a `## Component sources` table listing every
       library component (name, source registry + exact install id, installed file path, section, theme job, deps added, license,
       reduced-motion behaviour, touch behaviour, SSR strategy), with ≤ 8 rows, and every listed file exists in the repo.
-AC-20 Given `git diff <onepiece-start>..HEAD -- package.json`, Then runtime deps added ⊆ {`ogl`}; none of `three`, `@react-three/*`,
+AC-20 Given `git diff 3385ca1..HEAD -- package.json`, Then runtime deps added ⊆ {`ogl`}; none of `three`, `@react-three/*`,
       `lenis`, `motion`, `framer-motion`, `matter-js` present.
 AC-21 Given JS disabled (or `dist/index.html` text), Then the exact h1 text "Rohan Dhungana", every h2 word, the pitch, role title,
       all 12 FAQ Q&As, all project titles and all experience bullets appear as plain readable text; no animated-text component leaves
@@ -183,7 +183,7 @@ AC-26 Given the theme toggle, When switching light↔dark with library component
 AC-27 Given keyboard only, When tabbing through every element enhanced by a library component (tilt, spotlight, magnet, click spark,
       nav), Then each has a visible :focus-visible state and its action works with Enter/Space; links still navigate on first click
       (ClickSpark/Magnet never swallow the click).
-AC-28 Given `git diff --name-only <onepiece-start>..HEAD`, Then no new raster/video files (png/jpg/jpeg/webp/gif/avif/mp4) and no new
+AC-28 Given `git diff --name-only 3385ca1..HEAD`, Then no new raster/video files (png/jpg/jpeg/webp/gif/avif/mp4) and no new
       font files; visual review confirms none of the forbidden One Piece motifs (design-onepiece.md hard rules).
 AC-29 Given Lighthouse on the preview (mobile + desktop), Then scores and CWV meet the Budgets section; LCP element is the h1 or the
       portrait `<img>`; initial JS gzip and lazy chunk sizes are reported against the recorded baseline and within limits.
