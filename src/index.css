@@ -389,7 +389,21 @@
   bottom: -0.3em; /* below the descender of the "g", never crossing glyphs */
   height: 2px;
   background: hsl(var(--primary));
+  transform: scaleX(0); /* hover-only accent: hidden at rest, retracts on leave */
+  transform-origin: right;
+  transition: transform 450ms var(--ease-out);
+}
+.h1-line:hover::after {
+  transform: scaleX(1);
   transform-origin: left;
+}
+html.motion-off .h1-line::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h1-line::after {
+    transition: none;
+  }
 }
 
 /* ---------- Marquee ---------- */
@@ -674,12 +688,6 @@
   }
   html:not(.motion-off) .h1-line {
     animation: h1-settle 600ms var(--ease-out) both;
-  }
-  html:not(.motion-off) .h1-line::after {
-    animation: wipe-in 600ms var(--ease-out) 200ms both;
-  }
-  html:not(.motion-off) .h1-line:hover::after {
-    animation: wipe-in 600ms var(--ease-out);
   }
   html:not(.motion-off) .marquee[data-live="true"] .marquee-track {
     animation: marquee 160s linear infinite; /* 4 lists per half: same px/s as one list in 40s */
