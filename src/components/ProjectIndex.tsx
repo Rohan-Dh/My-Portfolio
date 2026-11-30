@@ -13,7 +13,7 @@ const ProjectIndex = () => {
   const card = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const { motion, fine } = useMotionPref();
-  const card_on = motion && fine; // descriptions are clamped only while the floating card shows the full text
+  const card_on = motion && fine;
 
   useMotionEffect(({ gsap }, { fine }) => {
     const ul = list.current;
@@ -75,7 +75,7 @@ const ProjectIndex = () => {
               <p className="font-medium">
                 {o.title} {o.badge && <span className="chip ml-1 border-primary-strong text-foreground">{o.badge}</span>}
               </p>
-              <p className={`text-sm text-muted-foreground ${card_on ? "line-clamp-1" : ""}`}>{o.description}</p>
+              <p className="idx-desc text-sm text-muted-foreground">{o.description}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-x-4">
               {o.links.map((l) => (
