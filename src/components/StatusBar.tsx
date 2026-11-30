@@ -4,6 +4,7 @@ import { profile, sections } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { setMotion, useMotionPref } from "@/hooks/use-motion-pref";
 import { useNepalClock } from "@/hooks/use-nepal-clock";
+import { ShipG } from "./Waves";
 import ThemeToggle from "./ThemeToggle";
 import CommandHint from "./CommandHint";
 
@@ -30,7 +31,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(ids);
   const clock = useNepalClock();
-  const bar = useRef<HTMLDivElement>(null);
+  const sea = useRef<HTMLDivElement>(null);
 
   // Scroll progress: one passive listener writing a transform, no state and no layout reads.
   useEffect(() => {
@@ -38,7 +39,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
     const update = () => {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.current?.style.setProperty("transform", `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`);
+      sea.current?.style.setProperty("--sp", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
     };
     const onScroll = () => (raf ||= requestAnimationFrame(update));
     update();
@@ -51,11 +52,12 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-11 border-b border-border bg-background/85 backdrop-blur">
-      <div
-        ref={bar}
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-primary motion-reduce:hidden [.motion-off_&]:hidden"
-      />
+      <div ref={sea} aria-hidden style={{ "--sp": 0 } as React.CSSProperties} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 motion-reduce:hidden [.motion-off_&]:hidden">
+        <div className="sea-line h-[3px]" style={{ transform: "scaleX(var(--sp))" }} />
+        <svg viewBox="-12 -14 24 24" className="absolute bottom-[1px] h-5 w-5" style={{ left: "calc(var(--sp) * (100% - 20px))" }} focusable="false">
+          <ShipG />
+        </svg>
+      </div>
       <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-4 md:px-8 xl:px-12">
         <nav aria-label="Sections" className="hidden md:block">
           <ul className="flex items-center">
@@ -67,12 +69,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                   aria-current={active === s.id ? "location" : undefined}
                   className="group flex h-11 w-9 items-center justify-center rounded-md"
                 >
-                  <span
-                    aria-hidden
-                    className={`block rounded-full border transition-all duration-150 ${
-                      active === s.id ? "h-3 w-3 border-primary bg-primary" : "h-2 w-2 border-input bg-transparent group-hover:h-3 group-hover:w-3 group-hover:border-primary"
-                    }`}
-                  />
+                  <span aria-hidden className="island" data-active={active === s.id} />
                   <span
                     aria-hidden
                     className="pointer-events-none absolute left-1/2 top-[44px] z-10 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 font-mono text-[11px] text-background opacity-0 transition-opacity group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"

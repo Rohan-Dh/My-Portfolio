@@ -2,7 +2,7 @@ import { aboutIntro, education, experience, extras, faq, otherProjects, profile,
 import { neofetchLines, neofetchLogo } from "./neofetch";
 import { COMMANDS } from "./shell-names";
 
-export type Action = { type: "clear" } | { type: "resume" } | { type: "faq" } | { type: "theme"; value: string };
+export type Action = { type: "clear" } | { type: "resume" } | { type: "faq" } | { type: "theme"; value: string } | { type: "gomu" };
 export interface Result {
   lines: string[];
   action?: Action;
@@ -95,6 +95,18 @@ export function run(input: string): Result {
         ],
       };
     }
+    case "gomu":
+      // Easter egg (not in help): the output stretches like rubber (ShellLive plays it when motion is allowed).
+      return { lines: ["Stretching... boing!"], action: { type: "gomu" } };
+    case "set-sail":
+      // Easter egg (not in help): the experience entries as a voyage route, oldest first.
+      return {
+        lines: [
+          "Setting course...",
+          ...[...experience].reverse().map((e, i) => `${i + 1}. ${e.dates}  ${e.role} @ ${e.company}`),
+          "Log Pose is locked on. Fair winds!",
+        ],
+      };
     case "sudo":
       if (args[0] === "hire-rohan")
         return { lines: ["[sudo] password for recruiter: ********", "Permission granted.", `Email: ${profile.email}`, `LinkedIn: ${profile.linkedin}`, `Résumé: ${profile.resume}`] };

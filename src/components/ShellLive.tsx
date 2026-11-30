@@ -16,6 +16,7 @@ const ShellLive = () => {
   const { setTheme, resolvedTheme } = useTheme();
   const { motion, fine } = useMotionPref();
   const [lines, setLines] = useState<Line[]>([]);
+  const [gomu, setGomu] = useState(false);
   const [value, setValue] = useState("");
   const out = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -58,6 +59,10 @@ const ShellLive = () => {
     if (a?.type === "clear") return setLines([]);
     push([{ k: "in", t: cmd }, ...res.lines.map((t) => ({ k: "out" as const, t }))]);
     if (a?.type === "theme") setTheme(a.value);
+    if (a?.type === "gomu") {
+      setGomu(true);
+      window.setTimeout(() => setGomu(false), 1000);
+    }
     if (a?.type === "faq") document.getElementById("faq")?.scrollIntoView();
     if (a?.type === "resume") {
       const link = document.createElement("a");
@@ -107,10 +112,10 @@ const ShellLive = () => {
         aria-label="Terminal output"
         tabIndex={0}
         onClick={() => fine && !getSelection()?.toString() && input.current?.focus({ preventScroll: true })}
-        className="min-h-0 flex-1 overflow-y-auto px-4 pt-3"
+        className={`min-h-0 flex-1 overflow-y-auto px-4 pt-3 ${gomu ? "gomu-go" : ""}`}
       >
         {lines.map((l, i) => (
-          <div key={i} aria-hidden={l.boot || undefined} className="whitespace-pre-wrap break-words">
+          <div key={i} aria-hidden={l.boot || undefined} className="gomu-line whitespace-pre-wrap break-words">
             {l.k === "ok" && (
               <>
                 <span className="text-tty-accent">[ ok ]</span>{" "}

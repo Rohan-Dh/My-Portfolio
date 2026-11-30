@@ -43,7 +43,7 @@ const ShellPane = () => {
         <i aria-hidden />
         <i aria-hidden />
         <i aria-hidden />
-        <span className="ml-2">rohan@arch: ~</span>
+        <span className="ml-2">ship's log · rohan@arch: ~</span>
       </div>
       <div className="h-[280px] md:h-80">
         {live ? (

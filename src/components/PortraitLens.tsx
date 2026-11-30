@@ -233,13 +233,10 @@ const PortraitLens = () => {
 
   return (
     <figure className="mx-auto w-full max-w-[320px] md:max-w-[280px] lg:max-w-[300px] xl:max-w-[420px]">
-      <div className="window">
-        <div className="window-bar" aria-hidden>
-          <i />
-          <i />
-          <i />
-          <span className="ml-2">rohan.portrait</span>
-        </div>
+      <div className="poster">
+        <p aria-hidden className="poster-title">
+          Wanted
+        </p>
         <div
           ref={box}
           data-cursor="decode"
@@ -276,6 +273,12 @@ const PortraitLens = () => {
               className="absolute inset-0 z-[4] min-h-[44px] min-w-[44px] focus-visible:ring-inset focus-visible:ring-offset-0"
             />
           )}
+        </div>
+        <div aria-hidden className="poster-foot">
+          <p className="font-display text-2xl leading-none md:text-3xl">Rohan Dhungana</p>
+          <p className="mt-1 text-[13px]">Backend Developer</p>
+          <p className="mt-2 font-display text-lg leading-tight">Bounty: one merged PR at a time</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em]">Online or offline</p>
         </div>
       </div>
       <figcaption className="mono-label mt-2 min-h-[1.5rem] text-center normal-case tracking-normal" aria-hidden>
