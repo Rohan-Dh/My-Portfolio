@@ -123,6 +123,7 @@ const SignalFooter = () => {
               <path d="M21.7 78.3 A40 40 0 1 1 78.3 78.3" fill="none" stroke="hsl(var(--tty-cap))" strokeWidth={6} strokeLinecap="round" />
               <path data-tach-arc d="M21.7 78.3 A40 40 0 1 1 78.3 78.3" fill="none" stroke="hsl(var(--tty-accent))" strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={0} />
               <line data-tach-needle x1={50} y1={50} x2={50} y2={20} stroke="hsl(var(--tty-signal))" strokeWidth={3} strokeLinecap="round" transform="rotate(135 50 50)" />
+              <circle cx={50} cy={50} r={4} fill="hsl(var(--tty-signal))" />
             </svg>
             <p data-tach-label data-redline="true" className="-mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-tty-dim data-[redline=true]:text-tty-signal">
               redline

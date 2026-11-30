@@ -73,10 +73,10 @@ export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
           onUpdate: (self) => (label.dataset.redline = String(self.progress > 0.98)),
         },
       });
-      tl.fromTo(arc, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none" }, 0).fromTo(
+      tl.fromTo(arc, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, ease: "none" }, 0).fromTo(
         needle,
-        { rotation: -135, transformOrigin: "50% 50%" },
-        { rotation: 135, ease: "none" },
+        { rotation: -135, svgOrigin: "50 50" },
+        { rotation: 135, svgOrigin: "50 50", ease: "none" },
         0,
       );
       });
