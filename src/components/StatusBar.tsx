@@ -54,7 +54,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
     <header className="fixed inset-x-0 top-0 z-40 h-11 border-b border-border bg-background/85 backdrop-blur">
       <div ref={sea} aria-hidden style={{ "--sp": 0 } as React.CSSProperties} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 motion-reduce:hidden [.motion-off_&]:hidden">
         <div className="sea-line h-[3px]" style={{ transform: "scaleX(var(--sp))" }} />
-        <svg viewBox="-12 -14 24 24" className="absolute bottom-[1px] h-5 w-5" style={{ left: "calc(var(--sp) * (100% - 20px))" }} focusable="false">
+        <svg viewBox="-12 -14 24 24" className="absolute bottom-[1px] hidden h-4 w-4 md:block" style={{ left: "calc(var(--sp) * (100% - 16px))" }} focusable="false">
           <ShipG />
         </svg>
       </div>
