@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          strong: "hsl(var(--primary-strong))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -48,9 +49,18 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         signal: "hsl(var(--signal))",
+        cap: { DEFAULT: "hsl(var(--cap))", edge: "hsl(var(--cap-edge))" },
+        tty: {
+          bg: "hsl(var(--tty-bg))",
+          fg: "hsl(var(--tty-fg))",
+          dim: "hsl(var(--tty-dim))",
+          accent: "hsl(var(--tty-accent))",
+          signal: "hsl(var(--tty-signal))",
+          cap: "hsl(var(--tty-cap))",
+        },
       },
       fontFamily: {
-        sans: ['Geist', 'system-ui', 'sans-serif'],
+        sans: ['Geist', '"Geist Fallback"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {

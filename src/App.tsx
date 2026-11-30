@@ -1,9 +1,20 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
-import Header from "@/components/Header";
-import { About, Beyond, Contact, Education, Experience, Footer, Projects, Skills } from "@/components/Sections";
+import AboutNeofetch from "@/components/AboutNeofetch";
+import Experience from "@/components/Experience";
+import Faq from "@/components/Faq";
+import Hero from "@/components/Hero";
+import KeycapBeyond from "@/components/KeycapBeyond";
+import ProjectsExplorer from "@/components/ProjectsExplorer";
+import { Contact, Education } from "@/components/Sections";
+import SignalFooter from "@/components/SignalFooter";
+import SkillsExplorer from "@/components/SkillsExplorer";
+import StackMarquee from "@/components/StackMarquee";
+import StatusBar from "@/components/StatusBar";
+import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { useReveal } from "@/hooks/use-reveal";
+import SkillProvider from "@/components/SkillProvider";
 
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 
@@ -15,6 +26,20 @@ const Page = () => {
     setOpen(true);
   }, []);
   useReveal();
+
+  // Magnetic pull, text scramble and the cursor ring: fine pointers with motion allowed only.
+  useMotionEffect((g, { fine }) => {
+    if (!fine) return;
+    let off = () => {};
+    let dead = false;
+    void import("@/effects").then((m) => {
+      if (!dead) off = m.initEffects(g.gsap);
+    });
+    return () => {
+      dead = true;
+      off();
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -30,34 +55,33 @@ const Page = () => {
   }, [openPalette]);
 
   return (
-    <>
+    <SkillProvider>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
-      <div className="mx-auto max-w-[1100px] px-4 sm:px-8 lg:grid lg:grid-cols-[340px_1fr] lg:gap-16 lg:px-12">
-        <Header onOpenPalette={openPalette} />
-        <div className="lg:py-20">
-          <main id="main" tabIndex={-1} className="pt-8 outline-none lg:pt-0">
-            <About />
-            <Experience />
-            <Projects />
-            <Skills />
-            <Education />
-            <Beyond />
-            <Contact />
-          </main>
-          <Footer />
-        </div>
-      </div>
+      <StatusBar onOpenPalette={openPalette} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero />
+        <StackMarquee />
+        <AboutNeofetch />
+        <Experience />
+        <ProjectsExplorer />
+        <SkillsExplorer />
+        <Education />
+        <KeycapBeyond />
+        <Faq />
+        <Contact />
+      </main>
+      <SignalFooter />
       {loaded && (
         <Suspense fallback={null}>
           <CommandPalette open={open} onOpenChange={setOpen} />
         </Suspense>
       )}
-    </>
+    </SkillProvider>
   );
 };
 

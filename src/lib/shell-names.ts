@@ -1,0 +1,16 @@
+export const COMMANDS = [
+  "help",
+  "whoami",
+  "about",
+  "experience",
+  "projects",
+  "skills",
+  "stack",
+  "education",
+  "contact",
+  "resume",
+  "faq",
+  "theme",
+  "clear",
+  "neofetch",
+];

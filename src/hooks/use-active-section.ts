@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>(ids[0]);
+  const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(

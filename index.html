@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rohan Dhungana — Backend Developer (Node.js, TypeScript)</title>
-    <meta name="description" content="Rohan Dhungana is a backend developer in Bhaktapur, Nepal, building multi-tenant SMS infrastructure with Node.js, TypeScript, PostgreSQL, Redis and BullMQ." />
+    <meta name="description" content="Rohan Dhungana, backend developer in Bhaktapur, Nepal. Builds APIs, queues and workers with Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Open to remote work." />
     <meta name="author" content="Rohan Dhungana" />
     <link rel="canonical" href="https://www.rohandhungana.com.np/" />
     <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
@@ -13,28 +13,30 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script>
+      document.documentElement.classList.add("js");
       (function () {
         try {
           var t = localStorage.getItem("theme");
           var dark = t === "dark" || ((!t || t === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
           document.documentElement.classList.toggle("dark", dark);
           document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          document.documentElement.classList.toggle("motion-off", localStorage.getItem("motion") === "off");
         } catch (e) {}
       })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
 
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://www.rohandhungana.com.np/" />
     <meta property="og:site_name" content="Rohan Dhungana" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Rohan Dhungana — Backend Developer" />
-    <meta property="og:description" content="Backend developer building multi-tenant SMS infrastructure with Node.js, TypeScript, PostgreSQL, Redis and BullMQ." />
+    <meta property="og:description" content="Backend developer in Bhaktapur, Nepal, building APIs, queues and background workers with Node.js, TypeScript, PostgreSQL, Redis and BullMQ. Open to remote work." />
     <meta property="og:image" content="https://www.rohandhungana.com.np/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -42,7 +44,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rohan Dhungana — Backend Developer" />
-    <meta name="twitter:description" content="Backend developer building multi-tenant SMS infrastructure with Node.js, TypeScript, PostgreSQL, Redis and BullMQ." />
+    <meta name="twitter:description" content="Backend developer in Bhaktapur, Nepal, building APIs, queues and background workers with Node.js, TypeScript, PostgreSQL, Redis and BullMQ. Open to remote work." />
     <meta name="twitter:image" content="https://www.rohandhungana.com.np/og-image.png" />
     <meta name="twitter:image:alt" content="Rohan Dhungana, Backend Developer — Node.js, TypeScript, PostgreSQL, Redis, BullMQ" />
 
@@ -62,7 +64,7 @@
             "image": "https://www.rohandhungana.com.np/images/rohan-portrait-960.webp",
             "alumniOf": { "@type": "CollegeOrUniversity", "name": "New Summit College" },
             "sameAs": ["https://github.com/Rohan-Dh", "https://www.linkedin.com/in/rohan-dhungana"],
-            "knowsAbout": ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Docker", "Linux", "REST APIs", "NestJS", "Django"]
+            "knowsAbout": ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Docker", "Linux", "REST APIs", "NestJS", "Django", "TypeORM", "MySQL/MariaDB", "Django REST Framework"]
           },
           {
             "@type": "WebSite",

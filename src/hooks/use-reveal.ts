@@ -1,9 +1,13 @@
 import { useEffect } from "react";
 
-// Fade-in on scroll, once. Content visible on screen at mount is never hidden.
+// Fade-in on scroll, once. Anything on screen at mount is never hidden, and nothing is hidden before JS runs.
 export function useReveal() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    els.forEach((el) => {
+      const sibs = Array.from(el.parentElement?.children ?? []).filter((c) => c.hasAttribute("data-reveal"));
+      el.style.setProperty("--i", String(Math.min(sibs.indexOf(el), 6)));
+    });
     const vh = window.innerHeight;
     const pending = els.filter((el) => {
       if (el.getBoundingClientRect().top < vh) {

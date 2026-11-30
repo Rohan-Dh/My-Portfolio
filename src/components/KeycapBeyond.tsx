@@ -1,0 +1,28 @@
+import { Bike, Github, Keyboard, Sparkles, Terminal } from "lucide-react";
+import { beyond } from "@/data/profile";
+import Section from "./Section";
+
+const icons = { terminal: Terminal, github: Github, keyboard: Keyboard, bike: Bike, sparkles: Sparkles };
+
+const KeycapBeyond = () => (
+  <Section id="beyond" n="06" title="Beyond code">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      {beyond.map((b, i) => {
+        const Icon = icons[b.icon];
+        return (
+          <article
+            key={b.title}
+            data-reveal
+            className={`group relative rounded-[12px] border border-input bg-cap p-5 shadow-[0_3px_0_hsl(var(--cap-edge))] transition-[transform,box-shadow] duration-100 hover:translate-y-[3px] hover:shadow-none focus-within:translate-y-[3px] focus-within:shadow-none active:translate-y-[3px] active:shadow-none ${i === 0 ? "md:col-span-2" : ""} ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+          >
+            <Icon className="h-5 w-5 text-muted-foreground transition-colors duration-100 group-hover:text-primary-strong group-active:text-primary-strong" aria-hidden />
+            <h3 className="mt-3 font-semibold">{b.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{b.text}</p>
+          </article>
+        );
+      })}
+    </div>
+  </Section>
+);
+
+export default KeycapBeyond;

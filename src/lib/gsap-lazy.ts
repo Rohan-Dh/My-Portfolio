@@ -1,0 +1,30 @@
+// GSAP is loaded on demand so it never sits in the initial bundle.
+type Core = { gsap: typeof import("gsap").gsap; ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger };
+
+let core: Promise<Core> | undefined;
+
+// Wait for window load plus an idle slot so GSAP never competes with first paint or hydration.
+const afterIdle = () =>
+  new Promise<void>((res) => {
+    const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => res(), { timeout: 2000 }) : setTimeout(res, 200));
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+  });
+
+export function loadGsap(): Promise<Core> {
+  core ??= (async () => {
+    await afterIdle();
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+    gsap.registerPlugin(ScrollTrigger);
+    void document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return { gsap, ScrollTrigger };
+  })();
+  return core;
+}
+
+export async function loadMotionPath(): Promise<Core> {
+  const c = await loadGsap();
+  const { MotionPathPlugin } = await import("gsap/MotionPathPlugin");
+  c.gsap.registerPlugin(MotionPathPlugin);
+  return c;
+}

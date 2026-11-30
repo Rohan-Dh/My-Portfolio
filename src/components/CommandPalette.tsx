@@ -1,5 +1,5 @@
 import { useTheme } from "next-themes";
-import { Download, Github, Laptop, Linkedin, Mail, Moon, Sun, Hash } from "lucide-react";
+import { Download, Github, Laptop, Linkedin, Mail, Moon, SquareTerminal, Sun, Hash } from "lucide-react";
 import { toast } from "sonner";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -28,6 +28,9 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
               <Hash className="mr-2" aria-hidden /> {s.label}
             </CommandItem>
           ))}
+          <CommandItem onSelect={go("shell")}>
+            <SquareTerminal className="mr-2" aria-hidden /> Terminal
+          </CommandItem>
         </CommandGroup>
         <CommandGroup heading="Theme">
           <CommandItem onSelect={run(() => setTheme("light"))}>
