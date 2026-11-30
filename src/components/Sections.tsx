@@ -12,7 +12,7 @@ export const Education = () => {
   const root = useRef<HTMLDivElement>(null);
   useTimeline(root);
   return (
-    <Section id="education" n="05" title="Education" eyebrow="Training arc">
+    <Section id="education" title="Education" eyebrow="Training arc">
       <div ref={root} className="relative pl-6 md:pl-0">
         <div aria-hidden className="absolute bottom-1 left-[7px] top-1 w-0.5 tl-track md:left-[176px]">
           <div className="tl-fill h-full w-full" />
@@ -45,7 +45,7 @@ const field =
   "w-full rounded-md border border-input bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground min-h-[44px]";
 
 export const Contact = () => (
-  <Section id="contact" n="08" title="Contact" eyebrow="Set sail">
+  <Section id="contact" title="Contact" eyebrow="Set sail">
     <div data-reveal className="grid gap-10 md:grid-cols-2">
       <div className="max-w-[65ch] space-y-4">
         <p className="text-2xl font-semibold tracking-[-0.02em]">Let's talk backend.</p>
@@ -59,7 +59,6 @@ export const Contact = () => (
             onClick={() => void copyEmail(toast)}
             aria-label={`Copy email address ${profile.email}`}
             title="Copy email address"
-            data-cursor="copy"
             className="inline-flex min-h-[44px] max-w-full items-center gap-2 break-all rounded-md border border-input px-3 font-mono text-sm hover:border-primary"
           >
             <Copy className="h-4 w-4 shrink-0" aria-hidden /> {profile.email}
@@ -98,7 +97,6 @@ export const Contact = () => (
         </div>
         <button
           type="submit"
-          data-magnetic
           className="inline-flex min-h-[44px] items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
           Send message

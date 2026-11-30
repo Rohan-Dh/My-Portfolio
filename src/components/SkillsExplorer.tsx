@@ -13,7 +13,7 @@ const SkillsExplorer = () => {
   };
 
   return (
-    <Section id="skills" n="04" title="Skills" eyebrow="Arsenal">
+    <Section id="skills" title="Skills" eyebrow="Arsenal">
       <dl data-reveal className="space-y-6">
         {skills.map((g) => (
           <div key={g.group} className="grid gap-2 lg:grid-cols-[170px_1fr] lg:gap-6">

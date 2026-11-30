@@ -11,7 +11,8 @@ import ProjectsExplorer from "@/components/ProjectsExplorer";
 import { Contact, Education } from "@/components/Sections";
 import SignalFooter from "@/components/SignalFooter";
 import SkillsExplorer from "@/components/SkillsExplorer";
-import StackMarquee from "@/components/StackMarquee";
+import SparkOverlay from "@/components/SparkOverlay";
+import StackLoop from "@/components/StackLoop";
 import StatusBar from "@/components/StatusBar";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { useReveal } from "@/hooks/use-reveal";
@@ -28,13 +29,13 @@ const Page = () => {
   }, []);
   useReveal();
 
-  // Magnetic pull, text scramble and the cursor ring: fine pointers with motion allowed only.
-  useMotionEffect((g, { fine }) => {
+  // Text scramble on links: fine pointers with motion allowed only.
+  useMotionEffect((_, { fine }) => {
     if (!fine) return;
     let off = () => {};
     let dead = false;
     void import("@/effects").then((m) => {
-      if (!dead) off = m.initEffects(g.gsap);
+      if (!dead) off = m.initEffects();
     });
     return () => {
       dead = true;
@@ -66,7 +67,7 @@ const Page = () => {
       <StatusBar onOpenPalette={openPalette} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <StackMarquee />
+        <StackLoop />
         <AboutNeofetch />
         <Experience />
         <ProjectsExplorer />
@@ -77,6 +78,7 @@ const Page = () => {
         <Contact />
       </main>
       <SignalFooter />
+      <SparkOverlay />
       {loaded && (
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>

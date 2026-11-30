@@ -4,14 +4,18 @@ import { toast } from "sonner";
 import { profile, sections } from "@/data/profile";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { useMotionPref } from "@/hooks/use-motion-pref";
+import { useTokens } from "@/hooks/use-tokens";
 import { useNepalClock } from "@/hooks/use-nepal-clock";
 import { copyEmail } from "@/lib/copy-email";
 import { wrap } from "@/lib/layout";
+import CtaLink from "./CtaLink";
+import ShinyText from "./bits/ShinyText";
 import { ShipG, Waves } from "./Waves";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const statuses = ["building at Nest Nepal", "customizing Omarchy", "exploring developer tools"];
 const rows = ["ROHAN", "DHUNGANA"];
+const SHINE = { "tty-fg": "hsl(40 40% 90%)", "tty-accent": "hsl(42 88% 62%)" };
 
 const col = "font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-tty-dim";
 const link = "link-u inline-flex min-h-[44px] min-w-[44px] items-center rounded-md font-mono text-sm text-tty-fg hover:text-tty-accent md:min-h-[32px]";
@@ -52,6 +56,7 @@ const SignalFooter = () => {
   const root = useRef<HTMLElement>(null);
   const clock = useNepalClock();
   const { motion } = useMotionPref();
+  const shine = useTokens(SHINE);
   const [copied, setCopied] = useState(false);
   const [typed, setTyped] = useState<number | null>(null);
   const copyTimer = useRef(0);
@@ -117,7 +122,8 @@ const SignalFooter = () => {
       <div className={`${wrap} pb-8 pt-16 md:pt-24`}>
         <div className="flex items-end justify-between gap-6">
           <p className="max-w-[18ch] text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            Looking for a crew member? Let's set sail.
+            Looking for a crew member?{" "}
+            <ShinyText text="Let's set sail." color={shine["tty-fg"]} shineColor={shine["tty-accent"]} speed={3} shineWidth={40} trigger="view" disabled={!motion} />
           </p>
           <div aria-hidden className="hidden shrink-0 text-center md:block [@media(pointer:coarse)]:hidden">
             <svg viewBox="0 0 100 100" className="h-28 w-28">
@@ -139,8 +145,6 @@ const SignalFooter = () => {
           <button
             type="button"
             onClick={() => void copy()}
-            data-magnetic
-            data-cursor="copy"
             aria-label={`Copy email address ${profile.email}`}
             className="inline-flex min-h-[48px] max-w-full items-center gap-2 btn-rope relative rounded-[8px] border border-tty-dim/60 bg-tty-cap px-4 font-mono text-sm shadow-[0_3px_0_hsl(var(--wood-edge))] hover:border-tty-accent active:translate-y-[3px] active:shadow-none"
           >
@@ -152,13 +156,14 @@ const SignalFooter = () => {
           <span role="status" className="sr-only">
             {copied ? "Email copied" : ""}
           </span>
-          <a
+          <CtaLink
+            tone="accent"
+            radius={8}
             href={`mailto:${profile.email}`}
-            data-magnetic
-            className="btn-rope relative inline-flex min-h-[48px] items-center gap-2 rounded-[8px] bg-tty-accent px-5 font-medium text-tty-bg hover:opacity-90"
+            className="btn-rope relative inline-flex min-h-[48px] items-center gap-2 rounded-[8px] px-5 font-medium hover:opacity-90"
           >
             Send email <span aria-hidden>→</span>
-          </a>
+          </CtaLink>
         </div>
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">

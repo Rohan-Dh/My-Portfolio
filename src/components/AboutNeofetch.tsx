@@ -37,7 +37,7 @@ const AboutNeofetch = () => {
   );
 
   return (
-    <Section id="about" n="01" title="About" eyebrow="Ship's manifest">
+    <Section id="about" title="About" eyebrow="Ship's manifest">
       <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div data-reveal className="max-w-[62ch] space-y-4 text-xl leading-relaxed">

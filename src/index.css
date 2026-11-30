@@ -59,6 +59,9 @@
     --signal: 6 72% 36%;
     --gold: 42 90% 52%;
     --sea: 205 72% 40%;
+    --sea-accent: 42 90% 46%;
+    --scrim: 40 48% 89%;
+    --deck: 216 42% 9%;
     --wood: 27 42% 20%;
     --wood-edge: 25 48% 9%;
     --brass: 42 78% 62%;
@@ -104,6 +107,8 @@
     --ring: 42 92% 62%;
     --signal: 6 88% 70%;
     --sea: 208 70% 46%;
+    --sea-accent: 42 92% 62%;
+    --scrim: 220 52% 7%;
     --cap: 219 34% 16%;
     --cap-edge: 220 52% 4%;
     --grid: 40 34% 91% / 0.06;
@@ -141,10 +146,6 @@
   h1,
   h2 {
     font-synthesis: none;
-  }
-
-  [data-magnetic] {
-    translate: calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px);
   }
 
   #root {
@@ -444,29 +445,52 @@ html.motion-off .h1-line::after {
   }
 }
 
-/* ---------- Marquee ---------- */
-/* Without JS or with reduced motion: a static wrapping list. */
-.marquee-track {
-  display: flex;
-  width: 100%;
+/* ---------- Hero sea, below-deck band, wave edges ---------- */
+/* Flat project cards without pointer or motion: hide the library's decorative light layers. */
+.spot-off > span[aria-hidden] {
+  display: none;
 }
-.marquee-list {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
+
+.sea-static {
+  background: repeating-linear-gradient(180deg, hsl(var(--sea) / 0.16) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent, #000 70%);
 }
-/* With JS and motion: single row from first paint (the .js class is set in <head>), so hydration never reflows it. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(.motion-off) .marquee-track {
-    width: max-content;
+.hero-scrim {
+  background: radial-gradient(70% 80% at 25% 45%, hsl(var(--scrim) / 0.78), transparent 75%);
+}
+.hero-static .gl-wave-front,
+.hero-static .gl-wave-back {
+  animation: none !important;
+}
+.deck {
+  position: relative;
+  background: hsl(var(--deck));
+  color: hsl(var(--tty-fg));
+}
+.wave-edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -19px;
+  height: 20px;
+  background: inherit;
+  pointer-events: none;
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'><path d='M0 20V12Q15 2 30 12T60 12T90 12T120 12V20Z'/></svg>");
+  -webkit-mask: var(--wave) 0 0 / 160px 100% repeat-x;
+  mask: var(--wave) 0 0 / 160px 100% repeat-x;
+}
+
+/* Poster pinned slightly askew on wide screens; straight while the pointer or keyboard is on it so the lens stays exact. */
+@media (min-width: 1024px) {
+  html:not(.motion-off) .poster-tilt {
+    rotate: -1.5deg;
+    transition: rotate 200ms var(--ease-out);
   }
-  html.js:not(.motion-off) .marquee-list {
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-    width: auto;
-    justify-content: flex-start;
+  html:not(.motion-off) .poster-tilt:hover,
+  html:not(.motion-off) .poster-tilt:focus-within {
+    rotate: 0deg;
   }
 }
 
@@ -637,47 +661,6 @@ html.motion-off .h1-line::after {
   }
 }
 
-/* ---------- Cursor follower (created by JS, fine pointers only) ---------- */
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 60;
-  display: flex;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid hsl(var(--primary));
-  border-radius: 9999px;
-  box-shadow: 0 0 0 1px hsl(var(--background));
-  font: 500 10px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.04em;
-  color: hsl(var(--primary-strong));
-  pointer-events: none;
-  opacity: 0;
-  transition: width 180ms var(--ease-out), height 180ms var(--ease-out), margin 180ms var(--ease-out), opacity 150ms,
-    background-color 150ms;
-}
-.cursor-ring[data-on="true"] {
-  opacity: 1;
-}
-.cursor-ring[data-state="open"],
-.cursor-ring[data-state="copy"] {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  background: hsl(var(--background) / 0.85);
-}
-.cursor-ring[data-state="type"] {
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-}
-.cursor-ring[data-state="decode"] {
-  opacity: 0;
-}
 
 .wipe {
   height: 4px;
@@ -695,23 +678,6 @@ html.motion-off .h1-line::after {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off) .spot {
-    isolation: isolate;
-  }
-  html:not(.motion-off) .spot::before {
-    z-index: -1;
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 250ms;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.12), transparent 70%);
-  }
-  html:not(.motion-off) .spot:hover::before {
-    opacity: 1;
-  }
   html:not(.motion-off) .tile:hover::after {
     opacity: 1;
     animation: spin-a 3s linear infinite;
@@ -727,14 +693,6 @@ html.motion-off .h1-line::after {
   }
   html:not(.motion-off) .h1-line {
     animation: h1-settle 600ms var(--ease-out) both;
-  }
-  html:not(.motion-off) .marquee[data-live="true"] .marquee-track {
-    animation: marquee 160s linear infinite; /* 4 lists per half: same px/s as one list in 40s */
-  }
-  html:not(.motion-off) .marquee[data-live="true"]:hover .marquee-track,
-  html:not(.motion-off) .marquee[data-live="true"]:focus-within .marquee-track,
-  html:not(.motion-off) .marquee[data-paused="true"] .marquee-track {
-    animation-play-state: paused;
   }
   html:not(.motion-off) .tile-a {
     animation: tile-in-a 200ms var(--ease-out) both;
@@ -797,11 +755,6 @@ html.motion-off .h1-line::after {
   }
   to {
     transform: scaleX(1);
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 @keyframes spin-a {

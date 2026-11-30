@@ -34,7 +34,6 @@ const ShellPane = () => {
     <div
       ref={ref}
       id="shell"
-      data-cursor="type"
       onPointerDown={() => setLive(true)}
       onFocusCapture={() => setLive(true)}
       className="window tty-win tty -mx-4 rounded-none border-x-0 md:mx-0 md:rounded-[10px] md:border-x"

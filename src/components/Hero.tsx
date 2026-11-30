@@ -4,12 +4,16 @@ import { wrap } from "@/lib/layout";
 import PortraitLens from "./PortraitLens";
 import RoleCycler from "./RoleCycler";
 import ShellPane from "./ShellPane";
+import CtaLink from "./CtaLink";
+import SeaBackdrop from "./SeaBackdrop";
 import { Waves } from "./Waves";
 
 const cta = "relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-[opacity,transform] active:scale-[0.98] md:min-h-[44px]";
 
 const Hero = () => (
-  <section id="top" aria-labelledby="top-h" className="relative">
+  <section id="top" aria-labelledby="top-h">
+    <div className="hero-static relative">
+    <SeaBackdrop />
     <Waves className="absolute inset-x-0 bottom-0 h-10 md:h-14" />
     <div className={`${wrap} relative pb-14 pt-20 md:pb-[72px] lg:pb-24 lg:pt-28`}>
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 lg:min-h-[min(calc(100svh-12rem),720px)]">
@@ -34,22 +38,28 @@ const Hero = () => (
             </li>
           </ul>
           <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-            <a href={profile.resume} download data-magnetic className={`${cta} btn-rope bg-primary text-primary-foreground hover:opacity-90 md:flex-1 lg:flex-none`}>
+            <CtaLink tone="primary" href={profile.resume} download className={`${cta} btn-rope hover:opacity-90 md:flex-1 lg:flex-none`}>
               <Download className="h-4 w-4" aria-hidden /> Download résumé
-            </a>
-            <a href={`mailto:${profile.email}`} data-magnetic className={`${cta} btn-rope border-2 border-input hover:border-primary md:flex-1 lg:flex-none`}>
+            </CtaLink>
+            <a href={`mailto:${profile.email}`} className={`${cta} btn-rope border-2 border-input hover:border-primary md:flex-1 lg:flex-none`}>
               <Mail className="h-4 w-4" aria-hidden /> Email
             </a>
-            <a href="#projects" data-magnetic className={`${cta} group hover:text-primary-strong md:w-full lg:w-auto`}>
+            <a href="#projects" className={`${cta} group hover:text-primary-strong md:w-full lg:w-auto`}>
               Explore work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </a>
           </div>
         </div>
-        <div className="lg:col-span-5">
+        <div className="poster-tilt lg:col-span-5">
           <PortraitLens />
         </div>
       </div>
-      <div className="mt-10 lg:mt-14">
+    </div>
+    </div>
+    <div className="deck wave-edge pb-14 pt-10 md:pb-[72px]">
+      <div className={wrap}>
+        <p className="mono-label mb-4 text-tty-dim" aria-hidden>
+          Below deck · ship's log
+        </p>
         <ShellPane />
       </div>
     </div>

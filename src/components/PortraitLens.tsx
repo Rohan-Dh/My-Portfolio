@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMotionPref } from "@/hooks/use-motion-pref";
+import { useTokens } from "@/hooks/use-tokens";
+import ShinyText from "./bits/ShinyText";
+
+const INK = { "card-foreground": "hsl(26 45% 11%)", "sea-accent": "hsl(42 90% 46%)" };
 
 type Phase = "static" | "decoding" | "lens";
 
@@ -9,6 +13,7 @@ const idle = () => new Promise<void>((res) => ("requestIdleCallback" in window ?
 // over it; a lens reveals the real photo. Reduced motion keeps the photo only.
 const PortraitLens = () => {
   const { motion, fine } = useMotionPref();
+  const ink = useTokens(INK);
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const img = useRef<HTMLImageElement>(null);
@@ -239,7 +244,6 @@ const PortraitLens = () => {
         </p>
         <div
           ref={box}
-          data-cursor="decode"
           className={`${cls} bg-[radial-gradient(circle_at_50%_30%,hsl(var(--primary)/0.22),transparent_70%)] bg-card`}
         >
           <picture>
@@ -277,7 +281,9 @@ const PortraitLens = () => {
         <div aria-hidden className="poster-foot">
           <p className="font-display text-2xl leading-none md:text-3xl">Rohan Dhungana</p>
           <p className="mt-1 text-[13px]">Backend Developer</p>
-          <p className="mt-2 font-display text-lg leading-tight">Bounty: one merged PR at a time</p>
+          <p className="mt-2 font-display text-lg leading-tight">
+            <ShinyText text="Bounty: one merged PR at a time" color={ink["card-foreground"]} shineColor={ink["sea-accent"]} speed={3} shineWidth={40} trigger="view" disabled={!motion} />
+          </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.1em]">Online or offline</p>
         </div>
       </div>

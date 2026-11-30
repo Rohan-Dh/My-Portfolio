@@ -6,7 +6,7 @@ import Section from "./Section";
 const icons = { terminal: Terminal, github: Github, keyboard: Keyboard, bike: Bike, sparkles: Sparkles, ship: Ship };
 
 const KeycapBeyond = () => (
-  <Section id="beyond" n="06" title="Beyond code" eyebrow="Shore leave">
+  <Section id="beyond" title="Beyond code" eyebrow="Shore leave">
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
       {beyond.map((b, i) => {
         const Icon = icons[b.icon];

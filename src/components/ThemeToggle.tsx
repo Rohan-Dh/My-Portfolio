@@ -8,7 +8,6 @@ const ThemeToggle = () => {
     <button
       type="button"
       aria-label="Toggle light/dark theme"
-      data-magnetic
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="group inline-flex h-11 w-11 items-center justify-center rounded-md border border-input text-foreground hover:border-primary"
     >
