@@ -10,13 +10,13 @@ const cta = "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-
 const Hero = () => (
   <section id="top" aria-labelledby="top-h" className="relative">
     <div className="grid-dots absolute inset-0" aria-hidden />
-    <div className={`${wrap} relative pb-14 pt-20 md:pb-[72px] lg:pb-24 lg:pt-24`}>
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 lg:min-h-[calc(100svh-10rem)]">
-        <div className="lg:col-span-7">
+    <div className={`${wrap} relative pb-14 pt-20 md:pb-[72px] lg:pb-24 lg:pt-28`}>
+      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 lg:min-h-[min(calc(100svh-12rem),720px)]">
+        <div className="min-w-0 [container-type:inline-size] lg:col-span-7">
           <p className="mb-4 font-mono text-sm text-muted-foreground" aria-hidden>
             <span className="text-primary-strong">rohan@arch</span>:~$ whoami<span className="caret" />
           </p>
-          <h1 id="top-h" className="text-[clamp(2.75rem,9vw+0.5rem,8.5rem)] font-bold leading-[0.95] tracking-[-0.04em] lg:whitespace-nowrap lg:text-[clamp(3.5rem,5.6vw,8.5rem)]">
+          <h1 id="top-h" className="text-[clamp(2.75rem,9vw+0.5rem,8.5rem)] font-bold leading-[0.95] tracking-[-0.04em] lg:whitespace-nowrap lg:text-[clamp(3rem,12.5cqi,8.5rem)]">
             <span className="h1-line">
               <span className="block lg:inline">Rohan</span> <span className="block lg:inline">Dhungana</span>
             </span>
