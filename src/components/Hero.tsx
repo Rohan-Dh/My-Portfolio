@@ -12,7 +12,7 @@ const cta = "relative inline-flex min-h-[48px] items-center justify-center gap-2
 
 const Hero = () => (
   <section id="top" aria-labelledby="top-h">
-    <div className="hero-static relative">
+    <div className="hero-static relative overflow-x-clip">
     <SeaBackdrop />
     <Waves className="absolute inset-x-0 bottom-0 h-10 md:h-14" />
     <div className={`${wrap} relative pb-14 pt-20 md:pb-[72px] lg:pb-24 lg:pt-28`}>
