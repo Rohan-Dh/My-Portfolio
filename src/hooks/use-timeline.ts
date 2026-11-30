@@ -34,10 +34,13 @@ export function useTimeline(root: RefObject<HTMLElement>) {
         }
       }
     };
+    // onUpdate can fire inside gsap.to() (trigger already past start), before `tween` is assigned: read progress from `this`.
     const tween = gsap.to(fill, {
       scaleY: 1,
       ease: "none",
-      onUpdate: () => apply(tween.progress()),
+      onUpdate() {
+        apply(this.progress());
+      },
       scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 60%", scrub: 0.3 },
     });
     const measure = () => {
