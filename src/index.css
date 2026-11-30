@@ -180,7 +180,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.motion-off) {
+    html:not(.motion-off):not(.jump-instant) {
       scroll-behavior: smooth;
     }
   }

@@ -14,7 +14,8 @@
 
     <script>
       document.documentElement.classList.add("js");
-      if (location.hash) document.documentElement.classList.add("cv-off");
+      // Deep link: instant initial jump so scroll anchoring absorbs post-hydration height changes (smooth returns on first interaction).
+      if (location.hash) document.documentElement.classList.add("cv-off", "jump-instant");
       (function () {
         try {
           var t = localStorage.getItem("theme");
