@@ -1,5 +1,12 @@
 import type { ReactNode } from "react";
 import { wrap } from "@/lib/layout";
+import SandField from "./SandField";
+
+const DECK_SEEDS = [
+  [0.22, 0.7, 0.9, 0.003, -0.003],
+  [0.8, 0.3, 0.8, -0.004, 0.002],
+  [0.5, 0.12, 0.6, 0, 0.003],
+];
 
 interface Props {
   id: string;
@@ -8,18 +15,27 @@ interface Props {
   children: ReactNode;
   /** Skip layout/paint of the section while off-screen (content-visibility). Off for a section that owns a fixed-position child or overflows its box. */
   cv?: boolean;
-  /** Always-dark harbour band with a wave edge. The `dark` class re-scopes the colour tokens inside the band in both themes. */
+  /** Harbour band with a wave edge: deeper parchment by day, navy by night (follows the theme). */
   deck?: boolean;
+  /** Right-hand column (lg+) that starts level with the heading instead of below it; stacks under the content on smaller screens. */
+  aside?: ReactNode;
 }
 
-const Section = ({ id, title, eyebrow, children, cv = true, deck = false }: Props) => (
+const Section = ({ id, title, eyebrow, children, cv = true, deck = false, aside }: Props) => (
   <section
     id={id}
     aria-labelledby={`${id}-h`}
-    className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " dark deck wave-edge" : cv ? " cv" : ""}`}
+    className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " deck wave-edge select-none" : cv ? " cv" : ""}`}
   >
-    <div className={deck ? `${wrap} cv` : wrap}>
+    {deck && (
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <SandField seeds={DECK_SEEDS} />
+      </div>
+    )}
+    <div className={deck ? `${wrap} cv relative` : wrap}>
       <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
+      <div className={aside ? "grid gap-10 lg:grid-cols-2" : undefined}>
+        <div>
       <p className="eyebrow mb-3" aria-hidden>
         <svg viewBox="0 0 20 12" className="mr-2 inline-block h-3 w-5 align-[-1px] text-primary-strong" fill="currentColor" aria-hidden focusable="false">
           <path d="M1 11 Q6 1 11 7 Q14 3 19 11 Z" />
@@ -36,6 +52,9 @@ const Section = ({ id, title, eyebrow, children, cv = true, deck = false }: Prop
         </span>
       </h2>
       {children}
+        </div>
+        {aside}
+      </div>
     </div>
   </section>
 );

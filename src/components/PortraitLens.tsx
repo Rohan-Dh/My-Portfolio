@@ -280,14 +280,14 @@ const PortraitLens = () => {
         </div>
         <div aria-hidden className="poster-foot">
           <p className="font-display text-2xl leading-none md:text-3xl">Rohan Dhungana</p>
-          <p className="mt-1 text-[13px]">Backend Developer</p>
+          <p className="mt-1 italic text-[15px]">Backend Developer</p>
           <p className="mt-2 font-display text-lg leading-tight">
             <ShinyText text="Bounty: one merged PR at a time" color={ink["card-foreground"]} shineColor={ink["sea-accent"]} speed={3} shineWidth={40} trigger="view" disabled={!motion} />
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em]">Online or offline</p>
+          <p className="font-display text-[13px] tracking-[0.08em]">Online or offline</p>
         </div>
       </div>
-      <figcaption className="mono-label mt-2 min-h-[1.5rem] text-center normal-case tracking-normal" aria-hidden>
+      <figcaption className="mono-label mt-2 min-h-[1.5rem] text-center tracking-normal" aria-hidden>
         {phase === "lens" ? hint : ""}
       </figcaption>
     </figure>

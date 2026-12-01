@@ -23,7 +23,7 @@ const strongDevice = () => {
   return !n.connection?.saveData && (n.hardwareConcurrency ?? 8) >= 4 && (n.deviceMemory ?? 8) >= 4;
 };
 
-/** ui: pointer/visual extras (fine pointer, motion on, >=768px, after idle). webgl: ui plus a capable, non-saving device. False on the server. */
+/** ui: pointer/visual extras (fine pointer, motion on, >=768px, after idle). rich: ui plus a capable, non-saving device. False on the server. */
 export function useEnhance() {
   const { motion, fine } = useMotionPref();
   const wide = useSyncExternalStore(subscribeWide, () => matchMedia(wideQ).matches, () => false);
@@ -41,5 +41,5 @@ export function useEnhance() {
     };
   }, []);
   const ui = ready && motion && fine && wide;
-  return { ui, webgl: ui && capable };
+  return { ui, rich: ui && capable };
 }

@@ -28,11 +28,11 @@ const Faq = () => {
               {items.map((f, j) => (
                 <details key={f.q} className="faq-item">
                   <summary className="flex min-h-[56px] cursor-pointer items-center gap-4 px-4 py-3 hover:bg-muted md:px-6">
-                    <span aria-hidden className="font-mono text-[12px] text-muted-foreground">
+                    <span aria-hidden className="font-display text-[15px] text-muted-foreground">
                       {String(col * half + j + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 font-medium">{f.q}</span>
-                    <span aria-hidden className="plus font-mono text-xl text-primary-strong">
+                    <span className="flex-1 font-display text-[1.15rem] font-normal leading-snug tracking-[0.01em]">{f.q}</span>
+                    <span aria-hidden className="plus font-display text-2xl text-primary-strong">
                       +
                     </span>
                   </summary>

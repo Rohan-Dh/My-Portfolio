@@ -32,7 +32,7 @@ const RouteTimeline = () => {
             <span aria-hidden className="tl-dot absolute -left-[22px] top-2 h-3 w-3 rounded-full border-2 md:left-[171px]" />
             <p className="mono-label pt-1">{e.dates}</p>
             <div className="md:pl-6">
-              <h3 className="text-xl font-semibold leading-tight">
+              <h3 className="font-display text-[1.5rem] font-normal leading-tight tracking-[0.02em]">
                 {e.role} · {e.company}
               </h3>
               {e.place && <p className="mono-label mt-1">{e.place}</p>}

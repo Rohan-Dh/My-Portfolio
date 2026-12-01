@@ -1,37 +1,60 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { stackMarquee } from "@/data/profile";
-import { useEnhance } from "@/hooks/use-enhance";
+import { useMotionPref } from "@/hooks/use-motion-pref";
+import { wrap } from "@/lib/layout";
 
-const LogoLoop = lazy(() => import("./bits/LogoLoop"));
-const logos = stackMarquee.map((name) => ({ node: <span className="font-mono text-sm">{name}</span> }));
+const StackWheel = lazy(() => import("./StackWheel"));
 
 const Rail = () => (
-  <ul
-    tabIndex={0}
-    aria-label="Core stack"
-    className="flex h-full snap-x items-center gap-8 overflow-x-auto px-4 font-mono text-sm md:justify-center md:px-8"
-  >
+  <ul aria-label="Core stack" className="flex h-full flex-wrap content-center items-center justify-center gap-x-8 gap-y-3 px-4 font-display text-base tracking-[0.04em] text-muted-foreground">
     {stackMarquee.map((t) => (
-      <li key={t} className="shrink-0 snap-start whitespace-nowrap">
+      <li key={t} className="whitespace-nowrap">
         {t}
       </li>
     ))}
   </ul>
 );
 
-/** Static scroll rail on the server, without JS, with reduced motion and on touch; a wave-layout loop on desktop after idle. Same fixed height either way. */
+/**
+ * "Cargo hold": the core stack, its own section under the ship's log. Server / no JS: the names as text. After load:
+ * the stack wheel (the chunk with the brand glyphs is lazy). Same fixed height throughout, so nothing shifts.
+ */
 const StackLoop = () => {
-  const { ui } = useEnhance();
+  const { motion } = useMotionPref(); // turns on its own unless reduced motion / motion-off
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const go = () => setReady(true);
+    if (document.readyState === "complete") go();
+    else addEventListener("load", go, { once: true });
+    return () => removeEventListener("load", go);
+  }, []);
   return (
-    <div className="h-20 border-b border-border md:h-24">
-      {ui ? (
-        <Suspense fallback={<Rail />}>
-          <LogoLoop logos={logos} layout="wave" bend={0.35} speed={60} gap={40} fadeOut intro={false} draggable={false} labels="none" ariaLabel="Core stack" className="h-full" />
-        </Suspense>
-      ) : (
-        <Rail />
-      )}
-    </div>
+    <section aria-label="Tech stack" className="stack-sea wave-edge relative">
+      <div className={`${wrap} relative z-10 flex items-baseline justify-between gap-4 pt-8 md:pt-10`}>
+        <p className="mono-label text-muted-foreground" aria-hidden>
+          Cargo hold · the stack
+        </p>
+        <p className="hidden font-display text-[13px] tracking-[0.06em] text-muted-foreground md:block" aria-hidden>
+          drag the icons · tap one
+        </p>
+      </div>
+      <div className="wheel-well relative h-[28rem] overflow-hidden md:h-[34rem]">
+        {ready ? (
+          <>
+            <ul aria-label="Core stack" className="sr-only">
+              {stackMarquee.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <Suspense fallback={<Rail />}>
+              <StackWheel motion={motion} />
+            </Suspense>
+          </>
+        ) : (
+          <Rail />
+        )}
+      </div>
+    </section>
   );
 };
 

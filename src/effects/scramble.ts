@@ -1,4 +1,4 @@
-const GLYPHS = "01<>/{}";
+export const GLYPHS = "01<>/{}";
 const running = new WeakMap<Text, () => void>();
 
 const noise = (s: string) => [...s].map((c) => (c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
@@ -23,21 +23,4 @@ export function scramble(node: Text, ms = 400) {
   };
   running.set(node, stop);
   raf = requestAnimationFrame(tick);
-}
-
-/** Three random glyph frames at 40ms, then the real letter (footer keycaps). */
-export function flicker(node: Text) {
-  running.get(node)?.();
-  const final = node.nodeValue ?? "";
-  let n = 0;
-  const id = window.setInterval(() => {
-    node.nodeValue = n++ < 3 ? noise(final) : final;
-    if (n > 3) stop();
-  }, 40);
-  const stop = () => {
-    clearInterval(id);
-    node.nodeValue = final;
-    running.delete(node);
-  };
-  running.set(node, stop);
 }

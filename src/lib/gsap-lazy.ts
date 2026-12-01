@@ -3,6 +3,9 @@ type Core = { gsap: typeof import("gsap").gsap; ScrollTrigger: typeof import("gs
 
 let core: Promise<Core> | undefined;
 
+// Desktop boot screen up: load and set up GSAP behind it (see lib/boot). Phones keep the scroll-triggered load.
+const warmBoot = () => document.documentElement.classList.contains("booting") && matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 // Wait for window load plus an idle slot so GSAP never competes with first paint or hydration.
 const afterIdle = () =>
   new Promise<void>((res) => {
@@ -17,7 +20,8 @@ const afterIdle = () =>
 const nearEffects = () =>
   new Promise<void>((res) => {
     const about = document.getElementById("about");
-    if (!about || !("IntersectionObserver" in window)) return res();
+    // Behind the boot screen there is nothing to compete with: load now so effects are ready when it lifts.
+    if (!about || !("IntersectionObserver" in window) || warmBoot()) return res();
     const done = () => {
       io.disconnect();
       removeEventListener("scroll", done);
@@ -30,7 +34,8 @@ const nearEffects = () =>
 
 export function loadGsap(): Promise<Core> {
   core ??= (async () => {
-    await afterIdle();
+    // Behind the boot screen nothing competes with first paint, so skip the idle wait and load straight away.
+    if (!warmBoot()) await afterIdle();
     await nearEffects();
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
     gsap.registerPlugin(ScrollTrigger);

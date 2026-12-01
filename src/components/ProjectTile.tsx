@@ -13,6 +13,7 @@ const firstSentence = (s: string) => {
   const i = s.indexOf(". ");
   return i < 0 ? s : s.slice(0, i + 1);
 };
+const afterFirst = (s: string) => s.slice(firstSentence(s).length).trim();
 
 interface Props {
   p: Project;
@@ -55,7 +56,7 @@ const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
         </div>
         <div className="flex flex-1 flex-col p-5 md:p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className={`font-semibold leading-tight ${p.featured ? "text-[1.75rem]" : "text-xl"}`}>{p.title}</h3>
+            <h3 className={`font-display font-normal leading-tight tracking-[0.02em] ${p.featured ? "text-[2rem]" : "text-[1.5rem]"}`}>{p.title}</h3>
             {p.featured && <span className="chip chip-treasure">Treasure</span>}
             {p.badge && <span className="chip border-primary-strong text-foreground">{p.badge}</span>}
           </div>
@@ -68,23 +69,38 @@ const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
                 {l.label}
               </a>
             ))}
+            {!p.featured && (
             <button
               type="button"
-              className="js-only min-h-[44px] items-center rounded-md px-1 font-mono text-[13px] text-primary-strong underline-offset-4 hover:underline"
+              className="js-only min-h-[44px] items-center rounded-md px-1 font-display text-[15px] tracking-[0.03em] text-primary-strong underline-offset-4 hover:underline"
               aria-expanded={open}
               aria-controls={panel}
               onClick={() => setOpen((v) => !v)}
             >
               {open ? "Close case study" : "Open case study"}
             </button>
+            )}
           </div>
           {p.featured && (
-            <svg aria-hidden focusable="false" viewBox="0 0 400 120" className="mt-auto hidden w-full pt-8 text-primary-strong lg:block" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M10 100 C70 100 60 40 120 50 S190 105 250 70 S330 20 372 52" strokeDasharray="2 9" opacity="0.6" />
-              <circle cx="10" cy="100" r="5" fill="currentColor" stroke="none" opacity="0.6" />
-              <path d="M362 42 l20 20 M382 42 l-20 20" strokeWidth="4" stroke="hsl(var(--signal))" />
-            </svg>
+            // The treasure-map motif with a job: the rest of the write-up as a dashed trail of X-marked finds.
+            <div className="mt-6">
+              <p className="mono-label">What I built</p>
+              <ol className="map-trail mt-3 space-y-3">
+                {afterFirst(p.description)
+                  .split(/,\s+(?:and\s+)?/)
+                  .map((t) => (
+                    <li key={t} className="relative pl-8">
+                      <svg aria-hidden focusable="false" viewBox="0 0 20 20" className="absolute left-0 top-[0.2em] h-4 w-4 text-signal" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+                        <path d="M4 4l12 12M16 4L4 16" />
+                      </svg>
+                      {t.replace(/\.$/, "")}
+                    </li>
+                  ))}
+              </ol>
+            </div>
           )}
+          {/* The featured card shows its whole write-up above, so only the others keep the toggle */}
+          {!p.featured && (
           <div id={panel} className="cs-panel" data-open={open}>
             <div>
               <div className="mt-4 border-t border-border pt-4">
@@ -93,6 +109,7 @@ const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
               </div>
             </div>
           </div>
+          )}
         </div>
       </article>
     </SpotlightCard>

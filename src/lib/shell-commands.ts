@@ -1,8 +1,20 @@
-import { aboutIntro, education, experience, extras, faq, otherProjects, profile, projects, skills, stackMarquee } from "@/data/profile";
+import { aboutIntro, education, experience, extras, faq, otherProjects, profile, projects, sections, skills, stackMarquee } from "@/data/profile";
+import { TERM } from "./term-colors";
 import { neofetchLines, neofetchLogo } from "./neofetch";
 import { COMMANDS } from "./shell-names";
 
-export type Action = { type: "clear" } | { type: "resume" } | { type: "faq" } | { type: "theme"; value: string } | { type: "gomu" };
+export type Action =
+  | { type: "clear" }
+  | { type: "resume" }
+  | { type: "faq" }
+  | { type: "theme"; value: string }
+  | { type: "gomu" }
+  | { type: "goto"; id: string }
+  | { type: "open"; href: string }
+  | { type: "copy" }
+  | { type: "term"; id: string }
+  | { type: "motion"; on: boolean }
+  | { type: "history" };
 export interface Result {
   lines: string[];
   action?: Action;
@@ -23,8 +35,29 @@ const helpText: Record<string, string> = {
   resume: "download my résumé",
   faq: "common questions",
   theme: "theme <light|dark|system>",
+  color: "terminal colour: color <name>",
+  motion: "motion <on|off>",
+  ls: "list the site's sections",
+  cd: "jump to a section: cd <section>",
+  open: "open <github|linkedin|resume|source>",
+  copy: "copy email",
+  date: "time in Bhaktapur (NPT)",
+  history: "commands you've run",
+  echo: "echo <text>",
   clear: "clear the screen",
   neofetch: "system summary",
+};
+
+const links: Record<string, string> = { github: profile.github, linkedin: profile.linkedin, resume: profile.resume, source: profile.sourceRepo };
+
+/** Arguments Tab can complete, per command. */
+export const ARGS: Record<string, readonly string[]> = {
+  cd: ["~", ...sections.map((s) => s.id)],
+  open: Object.keys(links),
+  color: TERM.map((t) => t.id),
+  theme: ["light", "dark", "system"],
+  motion: ["on", "off"],
+  copy: ["email"],
 };
 
 const contact = () => [`Email: ${profile.email}`, `GitHub: ${profile.github}`, `LinkedIn: ${profile.linkedin}`, `Résumé: ${profile.resume}`];
@@ -67,6 +100,42 @@ export function run(input: string): Result {
       if (v === "light" || v === "dark" || v === "system") return { lines: [`theme set to ${v}`], action: { type: "theme", value: v } };
       return { lines: ["usage: theme <light|dark|system>"] };
     }
+    case "color": {
+      const t = TERM.find((x) => x.id === args[0]?.toLowerCase());
+      if (t) return { lines: [`terminal colour: ${t.label}`], action: { type: "term", id: t.id } };
+      return { lines: [`usage: color <${TERM.map((x) => x.id).join("|")}>`] };
+    }
+    case "motion": {
+      const v = args[0]?.toLowerCase();
+      if (v === "on" || v === "off") return { lines: [`animations ${v}`], action: { type: "motion", on: v === "on" } };
+      return { lines: ["usage: motion <on|off>"] };
+    }
+    case "ls":
+      return { lines: [["~", ...sections.map((s) => s.id)].map((d) => `${d}/`).join("  ")] };
+    case "cd": {
+      const d = (args[0] ?? "~").toLowerCase().replace(/\/$/, "");
+      if (d === "~" || d === "/" || d === "..") return { lines: [], action: { type: "goto", id: "top" } };
+      const s = sections.find((x) => x.id === d);
+      if (s) return { lines: [], action: { type: "goto", id: s.id } };
+      return { lines: [`cd: no such section: ${args[0]}. Try "ls".`] };
+    }
+    case "open": {
+      const href = links[args[0]?.toLowerCase() ?? ""];
+      if (href) return { lines: [`opening ${href}`], action: { type: "open", href } };
+      return { lines: [`usage: open <${Object.keys(links).join("|")}>`] };
+    }
+    case "copy":
+      if (args[0]?.toLowerCase() === "email") return { lines: [`copying ${profile.email}`], action: { type: "copy" } };
+      return { lines: ["usage: copy email"] };
+    case "date": {
+      // Bhaktapur keeps UTC+5:45 all year (no DST): shift UTC by 345 minutes and relabel.
+      const npt = new Date(Date.now() + 345 * 60_000).toUTCString().replace("GMT", "NPT (UTC+5:45)");
+      return { lines: [`${npt} · Bhaktapur, Nepal`] };
+    }
+    case "history":
+      return { lines: [], action: { type: "history" } };
+    case "echo":
+      return { lines: [args.join(" ")] };
     case "clear":
       return { lines: [], action: { type: "clear" } };
     case "neofetch":

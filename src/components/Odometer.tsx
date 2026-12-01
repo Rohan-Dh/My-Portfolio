@@ -27,20 +27,20 @@ const Odometer = ({ value }: { value: string }) => {
       <span aria-hidden className="inline-flex">
         {[...value].map((c, i) =>
           /\d/.test(c) ? (
-            <span key={i} className="inline-block h-[1.1em] overflow-hidden leading-[1.1]">
+            <span key={i} className="inline-block h-[1.25em] overflow-hidden leading-[1.25]">
               <span
                 className="block transition-transform duration-1000"
                 style={{ transform: go ? `translateY(-${Number(c) * 10}%)` : "none", transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}
               >
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
-                  <span key={d} className="block h-[1.1em]">
+                  <span key={d} className="block h-[1.25em]">
                     {d}
                   </span>
                 ))}
               </span>
             </span>
           ) : (
-            <span key={i} className="leading-[1.1]">
+            <span key={i} className="leading-[1.25]">
               {c}
             </span>
           ),

@@ -4,16 +4,16 @@ import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { neofetchHead, neofetchLogo, neofetchRows } from "@/lib/neofetch";
 import Odometer from "./Odometer";
 import Section from "./Section";
+import TermColors from "./TermColors";
 
-const swatches = ["bg-destructive", "bg-signal", "bg-primary", "bg-tty-accent", "bg-primary-strong", "bg-foreground", "bg-muted-foreground", "bg-border"];
 
 // A brass weight: the value sits above its label, as before. Graduated widths on wide screens read as a stack of weights.
 const Stat = ({ value, suffix, label, className = "" }: { value: ReactNode; suffix?: string; label: string; className?: string }) => (
   <div className={`weight ${className}`}>
-    <dt className="mono-label text-[11px] tracking-[0.06em]">{label}</dt>
-    <dd className="font-mono text-2xl font-medium leading-none tracking-tight">
+    <dt className="mono-label text-[13px] tracking-[0.05em]">{label}</dt>
+    <dd className="font-display text-[1.75rem] font-normal leading-none tracking-[0.02em]">
       {value}
-      {suffix && <span className="text-base">{suffix}</span>}
+      {suffix && <span className="text-lg">{suffix}</span>}
     </dd>
   </div>
 );
@@ -72,11 +72,8 @@ const AboutNeofetch = () => {
                     ))}
                   </div>
                 </div>
-                <div aria-hidden className="flex gap-1.5 pt-5 md:pl-[calc(16ch+1.5rem)]">
-                  {swatches.map((c) => (
-                    <span key={c} className={`h-3 w-5 rounded-sm ${c}`} />
-                  ))}
-                </div>
+                {/* neofetch's colour strip, made useful: picks the colour of every terminal on the site */}
+                <TermColors className="-ml-2.5 pt-3 md:pl-[calc(16ch+1.5rem)]" />
               </figure>
             </div>
           </div>

@@ -12,11 +12,11 @@ writeFileSync(indexPath, template.replace(marker, render()));
 
 // GitHub Pages serves 404.html for unknown paths: same head/styles/theme script, no app bundle, no homepage SEO tags.
 const notFoundBody = `<main class="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6">
-      <p class="font-mono text-sm text-muted-foreground"><span class="text-primary">Captain's log</span> · off the chart</p>
+      <p class="font-display text-base tracking-[0.04em] text-muted-foreground"><span class="text-primary">Captain's log</span> · off the chart</p>
       <h1 class="mt-4 text-[clamp(2.25rem,5vw+1rem,3.5rem)] font-display font-normal leading-[1.05] tracking-[0.01em]">Page not found</h1>
       <p class="mt-2 font-display text-2xl">Lost at sea</p>
       <p class="mt-4 text-muted-foreground">The page you're looking for doesn't exist or has moved. The Log Pose points back to port.</p>
-      <p class="mt-8"><a href="/" class="inline-flex min-h-[44px] items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90">Back to home</a></p>
+      <p class="mt-8"><a href="/" class="inline-flex min-h-[44px] items-center rounded-md bg-primary px-5 font-display text-[15px] font-normal tracking-[0.04em] text-primary-foreground hover:opacity-90">Back to home</a></p>
       ${renderLostAtSea()}
     </main>`;
 const notFound = template

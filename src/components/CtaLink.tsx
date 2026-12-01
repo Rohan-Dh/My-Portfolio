@@ -9,11 +9,14 @@ const DEFAULTS = {
   "tty-accent": "hsl(42 88% 62%)",
   "tty-bg": "hsl(216 42% 9%)",
   "sea-accent": "hsl(42 90% 46%)",
+  "footer-accent": "hsl(42 90% 60%)",
+  "footer-bg": "hsl(215 48% 10%)",
 };
 
 const TONE = {
   primary: { cls: "bg-primary text-primary-foreground", bg: "primary", fg: "primary-foreground" },
   accent: { cls: "bg-tty-accent text-tty-bg", bg: "tty-accent", fg: "tty-bg" },
+  harbour: { cls: "bg-[hsl(var(--footer-accent))] text-[hsl(var(--footer-bg))]", bg: "footer-accent", fg: "footer-bg" },
 } as const;
 
 interface Props extends AnchorHTMLAttributes<HTMLAnchorElement> {

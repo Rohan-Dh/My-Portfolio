@@ -41,7 +41,7 @@ const ProjectsExplorer = () => {
             i={i}
             hidden={!match(p.stack)}
             anim={filter ? (tick % 2 ? "tile-a" : "tile-b") : ""}
-            className={p.featured ? "md:col-span-12 lg:col-span-7 lg:row-span-2" : "md:col-span-12 lg:col-span-5"}
+            className={p.featured ? "md:col-span-12" : "md:col-span-12 lg:col-span-6"}
           />
         ))}
       </div>

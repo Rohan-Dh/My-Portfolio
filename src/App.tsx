@@ -12,6 +12,7 @@ import { Contact, Education } from "@/components/Sections";
 import SignalFooter from "@/components/SignalFooter";
 import SkillsExplorer from "@/components/SkillsExplorer";
 import SparkOverlay from "@/components/SparkOverlay";
+import ShipLog from "@/components/ShipLog";
 import StackLoop from "@/components/StackLoop";
 import StatusBar from "@/components/StatusBar";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
@@ -67,6 +68,7 @@ const Page = () => {
       <StatusBar onOpenPalette={openPalette} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <ShipLog />
         <StackLoop />
         <AboutNeofetch />
         <Experience />

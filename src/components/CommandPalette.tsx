@@ -14,6 +14,7 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
   };
   const go = (id: string) => run(() => document.getElementById(id)?.scrollIntoView());
   const ext = (href: string) => run(() => window.open(href, "_blank", "noopener,noreferrer"));
+  const grp = "[&_[cmdk-group-heading]]:font-display [&_[cmdk-group-heading]]:text-[13px] [&_[cmdk-group-heading]]:font-normal [&_[cmdk-group-heading]]:tracking-[0.05em]";
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
@@ -22,7 +23,7 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
       <CommandInput aria-label="Search commands" placeholder="Type a command…" />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
-        <CommandGroup heading="Go to">
+        <CommandGroup heading="Go to" className={grp}>
           {sections.map((s) => (
             <CommandItem key={s.id} onSelect={go(s.id)}>
               <Hash className="mr-2" aria-hidden /> {s.label}
@@ -32,7 +33,7 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
             <SquareTerminal className="mr-2" aria-hidden /> Terminal
           </CommandItem>
         </CommandGroup>
-        <CommandGroup heading="Theme">
+        <CommandGroup heading="Theme" className={grp}>
           <CommandItem onSelect={run(() => setTheme("light"))}>
             <Sun className="mr-2" aria-hidden /> Light
           </CommandItem>
@@ -43,7 +44,7 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
             <Laptop className="mr-2" aria-hidden /> System
           </CommandItem>
         </CommandGroup>
-        <CommandGroup heading="Links">
+        <CommandGroup heading="Links" className={grp}>
           <CommandItem onSelect={run(() => void copyEmail(toast))}>
             <Mail className="mr-2" aria-hidden /> Copy email
           </CommandItem>

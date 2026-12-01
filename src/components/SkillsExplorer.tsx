@@ -27,7 +27,7 @@ const SkillsExplorer = () => {
                       <button type="button" className="keycap rope-tag" aria-pressed={skill === i} onClick={() => select(skill === i ? "" : i)}>
                         {i}
                         {skill === i && n > 0 && (
-                          <span aria-hidden className="absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1 text-[11px] text-background">
+                          <span aria-hidden className="absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1 font-display text-[12px] text-background">
                             {n}
                           </span>
                         )}
@@ -49,7 +49,7 @@ const SkillsExplorer = () => {
             {evidence.map((e, i) => (
               <span key={e.id}>
                 {i > 0 && ", "}
-                <a href={`#${e.id}`} onClick={go(e.id)} className="link-u font-medium text-primary-strong">
+                <a href={`#${e.id}`} onClick={go(e.id)} className="link-u font-display font-normal tracking-[0.02em] text-primary-strong">
                   {e.label}
                 </a>
               </span>

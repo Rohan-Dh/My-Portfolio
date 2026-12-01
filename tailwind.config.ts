@@ -60,7 +60,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Geist', '"Geist Fallback"', 'system-ui', 'sans-serif'],
+        sans: ['"IM Fell English"', '"Fell Body Fallback"', 'Georgia', 'serif'],
         display: ['"IM Fell English SC"', '"Fell Fallback"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

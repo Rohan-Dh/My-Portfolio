@@ -72,10 +72,10 @@ const ProjectIndex = () => {
             className="row flex flex-col gap-1 p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
           >
             <div className="max-w-[65ch]">
-              <p className="font-medium">
+              <p className="font-display text-lg font-normal tracking-[0.02em]">
                 {o.title} {o.badge && <span className="chip ml-1 border-primary-strong text-foreground">{o.badge}</span>}
               </p>
-              <p className="idx-desc text-sm text-muted-foreground">{o.description}</p>
+              <p className="idx-desc text-[15px] text-muted-foreground">{o.description}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-x-4">
               {o.links.map((l) => (
@@ -92,11 +92,11 @@ const ProjectIndex = () => {
         ref={card}
         aria-hidden
         data-on={p !== null}
-        className="pointer-events-none fixed left-0 top-0 z-[55] w-72 rounded-[10px] border border-border bg-card p-4 text-sm shadow-lg transition-[clip-path] duration-300 [clip-path:inset(0_100%_0_0)] data-[on=true]:[clip-path:inset(0)] block"
+        className="pointer-events-none fixed left-0 top-0 z-[55] w-72 rounded-[10px] border border-border bg-card p-4 text-[15px] shadow-lg transition-[clip-path] duration-300 [clip-path:inset(0_100%_0_0)] data-[on=true]:[clip-path:inset(0)] block"
       >
         {p && (
           <>
-            <p className="font-medium">
+            <p className="font-display text-lg font-normal tracking-[0.02em]">
               {p.title}
               {p.badge ? ` (${p.badge})` : ""}
             </p>

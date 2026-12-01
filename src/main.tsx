@@ -13,3 +13,6 @@ const showAll = () => {
   document.documentElement.classList.remove("jump-instant");
 };
 for (const ev of ["pointerdown", "keydown", "hashchange"]) window.addEventListener(ev, showAll, { once: true, capture: true });
+
+// Boot screen up: preload fonts, images and lazy chunks behind it (see lib/boot).
+void import("@/lib/boot").then((m) => m.warmUp());

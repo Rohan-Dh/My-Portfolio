@@ -303,7 +303,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       const drawRing = (ctx: CanvasRenderingContext2D, burst: Burst, elapsed: number) => {
         const s = burst.settings;
         const life = reduced ? REDUCED_MS : s.duration * 0.8;
-        const p = elapsed / life;
+        const p = Math.max(0, elapsed / life); // a double-click's second burst can start a frame "early" (negative elapsed)
         if (p >= 1) return false;
         const radius = 2 + s.radius * 0.6 * (reduced ? 0.6 : EASINGS['ease-out'](p));
         ctx.globalAlpha = Math.pow(1 - p, 2) * 0.7;

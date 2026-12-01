@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useTheme } from "next-themes";
 import { useMotionPref } from "@/hooks/use-motion-pref";
-import { COMMANDS, run } from "@/lib/shell-commands";
+import { ARGS, COMMANDS, run } from "@/lib/shell-commands";
+import { setMotion } from "@/hooks/use-motion-pref";
+import { copyEmail } from "@/lib/copy-email";
+import { toast } from "sonner";
+import { applyTerm } from "@/lib/term-colors";
 import { profile } from "@/data/profile";
 
 interface Line {
@@ -10,7 +14,7 @@ interface Line {
   boot?: boolean;
 }
 
-const CHIPS = ["help", "whoami", "experience", "projects", "skills", "stack", "contact", "resume", "faq", "neofetch"];
+const CHIPS = ["help", "whoami", "ls", "experience", "projects", "skills", "stack", "contact", "resume", "color", "faq", "neofetch"];
 
 const ShellLive = () => {
   const { setTheme, resolvedTheme } = useTheme();
@@ -57,7 +61,16 @@ const ShellLive = () => {
     const res = run(cmd);
     const a = res.action;
     if (a?.type === "clear") return setLines([]);
-    push([{ k: "in", t: cmd }, ...res.lines.map((t) => ({ k: "out" as const, t }))]);
+    const lines = a?.type === "history" ? history.current.map((h, i) => `${String(i + 1).padStart(3)}  ${h}`) : res.lines;
+    push([{ k: "in", t: cmd }, ...lines.map((t) => ({ k: "out" as const, t }))]);
+    if (a?.type === "goto") {
+      if (a.id === "top") window.scrollTo({ top: 0 });
+      else document.getElementById(a.id)?.scrollIntoView();
+    }
+    if (a?.type === "open") window.open(a.href, "_blank", "noopener,noreferrer");
+    if (a?.type === "copy") void copyEmail(toast);
+    if (a?.type === "term") applyTerm(a.id);
+    if (a?.type === "motion") setMotion(a.on);
     if (a?.type === "theme") setTheme(a.value);
     if (a?.type === "gomu") {
       setGomu(true);
@@ -86,12 +99,14 @@ const ShellLive = () => {
         setValue("");
       } else setValue(h[cursor.current]);
     } else if (e.key === "Tab") {
-      const v = value.trim().toLowerCase();
-      const hits = v ? COMMANDS.filter((c) => c.startsWith(v)) : [];
+      const v = value.trimStart().toLowerCase();
+      // "cd pro" -> "cd projects": complete the argument when the command takes known ones, else the command itself
+      const [c0, a0] = v.split(/\s+/, 2);
+      const hits = a0 !== undefined && ARGS[c0] ? ARGS[c0].filter((o) => o.startsWith(a0)).map((o) => `${c0} ${o}`) : v ? COMMANDS.filter((c) => c.startsWith(v)) : [];
       if (!hits.length || (hits.length === 1 && hits[0] === v)) return; // nothing to complete: let focus move on
       if (hits.length === 1) {
         e.preventDefault();
-        setValue(hits[0] + (hits[0] === "theme" ? " " : ""));
+        setValue(hits[0] + (ARGS[hits[0]] ? " " : ""));
       } else if (lastTab.current !== v) {
         e.preventDefault(); // first Tab lists matches; a second Tab on the same input moves focus on
         lastTab.current = v;
@@ -126,7 +141,7 @@ const ShellLive = () => {
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-2 px-4 py-1">
+      <div className="shell-row flex items-center gap-2 px-4 py-1">
         <span aria-hidden className="shrink-0 text-tty-accent">
           rohan@arch:~$
         </span>

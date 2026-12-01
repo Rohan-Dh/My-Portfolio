@@ -19,7 +19,7 @@ const MotionToggle = ({ className = "" }: { className?: string }) => {
       aria-label={system ? "Motion (off: your system prefers reduced motion)" : "Motion"}
       aria-disabled={system}
       onClick={() => !system && setMotion(!motion)}
-      className={`inline-flex h-11 items-center gap-1.5 rounded-md border border-input px-3 font-mono text-[12px] hover:border-primary ${className}`}
+      className={`inline-flex h-11 items-center gap-1.5 rounded-md border border-input px-3 font-display text-[14px] tracking-[0.04em] hover:border-primary ${className}`}
     >
       <span aria-hidden className={`h-2 w-2 rounded-full ${motion ? "bg-primary" : "bg-muted-foreground"}`} />
       motion {motion ? "on" : "off"}
@@ -51,7 +51,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-11 border-b border-border bg-background/85 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-40 h-11 border-b border-border/60 bg-background/55 backdrop-blur-md backdrop-saturate-150">
       <div ref={sea} aria-hidden style={{ "--sp": 0 } as React.CSSProperties} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 motion-reduce:hidden [.motion-off_&]:hidden">
         <div className="sea-line h-[3px]" style={{ transform: "scaleX(var(--sp))" }} />
         <svg viewBox="-12 -14 24 24" className="absolute bottom-[1px] hidden h-4 w-4 md:block" style={{ left: "calc(var(--sp) * (100% - 16px))" }} focusable="false">
@@ -72,7 +72,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                   <span aria-hidden className="island" data-active={active === s.id} />
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute left-1/2 top-[44px] z-10 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 font-mono text-[11px] text-background opacity-0 transition-opacity group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
+                    className="pointer-events-none absolute left-1/2 top-[44px] z-10 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 font-display text-[13px] tracking-[0.04em] text-background opacity-0 transition-opacity group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
                   >
                     {s.label}
                   </span>
@@ -81,14 +81,14 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
             ))}
           </ul>
         </nav>
-        <a href="#top" className="inline-flex min-h-[44px] items-center font-mono text-[13px] font-medium md:hidden">
+        <a href="#top" className="inline-flex min-h-[44px] items-center font-display text-[15px] font-normal tracking-[0.04em] md:hidden">
           rohan@arch:~
         </a>
-        <p aria-hidden className="hidden font-mono text-[12px] text-muted-foreground md:block">
+        <p aria-hidden className="hidden font-display text-[14px] tracking-[0.04em] text-muted-foreground md:block">
           rohan@arch:~
         </p>
         <div className="flex items-center gap-1 md:gap-1.5">
-          <p className="hidden min-w-[9ch] font-mono text-[12px] text-muted-foreground md:block" suppressHydrationWarning>
+          <p className="hidden min-w-[9ch] font-display text-[14px] tracking-[0.04em] text-muted-foreground md:block" suppressHydrationWarning>
             NPT {clock ?? "--:--"}
           </p>
           <CommandHint onClick={onOpenPalette} />
@@ -114,14 +114,14 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                 <a
                   href={`#${s.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[44px] items-center font-mono text-sm uppercase tracking-[0.08em] text-muted-foreground hover:text-primary"
+                  className="flex min-h-[44px] items-center font-display text-base tracking-[0.05em] text-muted-foreground hover:text-primary"
                 >
                   {s.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={profile.resume} download className="flex min-h-[44px] items-center font-mono text-sm uppercase tracking-[0.08em] text-muted-foreground hover:text-primary">
+              <a href={profile.resume} download className="flex min-h-[44px] items-center font-display text-base tracking-[0.05em] text-muted-foreground hover:text-primary">
                 Résumé
               </a>
             </li>

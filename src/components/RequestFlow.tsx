@@ -58,7 +58,8 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
     <svg viewBox={`0 0 ${L.w} ${L.h}`} role="group" aria-label="NestSMS request flow" className={`flow-svg ${className}`}>
       <path data-route d={L.route} fill="none" stroke="hsl(var(--input))" strokeWidth={2} strokeDasharray="4 4" />
       <path data-draw d={L.route} fill="none" stroke="hsl(var(--primary))" strokeWidth={2} pathLength={1} strokeDasharray={1} strokeDashoffset={0} />
-      <g data-packet opacity={0}>
+      {/* Drawn before the cards on purpose: the ship sails through each card, behind it, and out the other side */}
+      <g data-packet opacity={0} pointerEvents="none">
         <g transform="scale(1.5)">
           <ShipG />
         </g>
@@ -74,12 +75,12 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
         const content = L.vertical ? (
           <>
             {labels.map((t, k) => (
-              <text key={t} x={b.x + 14} y={b.y + 26 + k * 17} fontSize={14} fontWeight={600}>
+              <text key={t} x={b.x + 14} y={b.y + 26 + k * 17} fontSize={14} fontFamily='"IM Fell English SC", "Fell Fallback", Georgia, serif'>
                 {t}
               </text>
             ))}
             {caps.map((t, k) => (
-              <text key={t} className="flow-cap" x={b.x + 14} y={b.y + 26 + labels.length * 17 + 8 + k * 17} fontSize={13.5} fontFamily="JetBrains Mono, monospace">
+              <text key={t} className="flow-cap" x={b.x + 14} y={b.y + 26 + labels.length * 17 + 8 + k * 17} fontSize={14} fontFamily='"IM Fell English", "Fell Body Fallback", Georgia, serif'>
                 {t}
               </text>
             ))}
@@ -87,12 +88,12 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
         ) : (
           <>
             {labels.map((t, k) => (
-              <text key={t} x={cx} y={b.y + b.h / 2 + 5 - ((labels.length - 1) * 16) / 2 + k * 16} textAnchor="middle" fontSize={14} fontWeight={600}>
+              <text key={t} x={cx} y={b.y + b.h / 2 + 5 - ((labels.length - 1) * 16) / 2 + k * 16} textAnchor="middle" fontSize={14} fontFamily='"IM Fell English SC", "Fell Fallback", Georgia, serif'>
                 {t}
               </text>
             ))}
             {caps.map((t, k) => (
-              <text key={t} className="flow-cap" x={cx} y={b.y + b.h + 24 + k * 18} textAnchor="middle" fontSize={14} fontFamily="JetBrains Mono, monospace">
+              <text key={t} className="flow-cap" x={cx} y={b.y + b.h + 24 + k * 18} textAnchor="middle" fontSize={14} fontFamily='"IM Fell English", "Fell Body Fallback", Georgia, serif'>
                 {t}
               </text>
             ))}
@@ -107,7 +108,7 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
               <g className="flow-extra">
                 <rect x={L.note.x} y={L.note.y} width={L.note.w} height={L.note.h} rx={8} fill="hsl(var(--muted))" stroke="hsl(var(--input))" strokeDasharray="4 3" />
                 {note.map((t, k) => (
-                  <text key={t} className="flow-note" x={L.note.x + L.note.w / 2} y={L.note.y + 19 + k * 17} textAnchor="middle" fontSize={13}>
+                  <text key={t} className="flow-note" x={L.note.x + L.note.w / 2} y={L.note.y + 19 + k * 17} textAnchor="middle" fontSize={13.5}>
                     {t}
                   </text>
                 ))}
@@ -120,7 +121,7 @@ const FlowSvg = ({ layout: L, lit, sel, focus, onSelect, onMove, className }: Sv
         RAIL,
         <>
           <rect className="flow-node" x={L.rail.x} y={L.rail.y} width={L.rail.w} height={L.rail.h} rx={14} />
-          <text x={L.rail.x + L.rail.w / 2} y={L.rail.y + L.rail.h / 2 + 5} textAnchor="middle" fontSize={13} fontWeight={600}>
+          <text x={L.rail.x + L.rail.w / 2} y={L.rail.y + L.rail.h / 2 + 5} textAnchor="middle" fontSize={14} fontFamily='"IM Fell English SC", "Fell Fallback", Georgia, serif'>
             {stages[RAIL].label}
           </text>
         </>,
@@ -164,15 +165,50 @@ const RequestFlow = () => {
       if (!route || !draw || !packet) return setLit(ALL);
       plays++;
       setLit(0);
+      // Where along the route each card's front edge sits (0..1). The ship lights a card as its bow reaches it, so the
+      // highlight never runs ahead of or behind the ship (the cards are not evenly spaced along the route).
+      const path = route as SVGPathElement;
+      const vertical = svg!.getBoundingClientRect().height > svg!.getBoundingClientRect().width; // mobile layout runs top-down
+      const total = path.getTotalLength();
+      const marks = Array.from(svg!.querySelectorAll<SVGRectElement>(".stage .flow-node"))
+        .slice(0, NODES)
+        .map((r) => {
+          const b = r.getBBox();
+          const [fx, fy] = vertical ? [b.x + b.width / 2, b.y] : [b.x, b.y + b.height / 2]; // the edge the ship arrives at
+          let best = 0;
+          let bestD = Infinity;
+          for (let k = 0; k <= 200; k++) {
+            const pt = path.getPointAtLength((total * k) / 200);
+            const d = Math.hypot(pt.x - fx, pt.y - fy);
+            if (d < bestD) [bestD, best] = [d, k / 200];
+          }
+          return best;
+        });
+      let shown = 0;
+      // The gold trail follows the ship exactly: driven from the ship's own progress, as an SVG attribute (a CSS
+      // stroke-dashoffset tween is ignored for a unitless pathLength value, so the line only appeared at the end).
+      draw.setAttribute("stroke-dashoffset", "1");
       tl = gsap.timeline({
         onComplete: () => {
           delay = gsap.delayedCall(1.5, () => (plays < 3 && selRef.current === null ? play() : setLit(ALL)));
         },
       });
-      tl.fromTo(draw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 4.2, ease: "none" }, 0.5)
-        .set(packet, { opacity: 1 }, 0.5)
-        .to(packet, { motionPath: { path: route as SVGPathElement, align: route as SVGPathElement, alignOrigin: [0.5, 0.5] }, duration: 4.2, ease: "none" }, 0.5);
-      for (let i = 0; i < NODES; i++) tl.call(() => setLit(i + 1), [], 0.5 + i * 0.7);
+      tl.set(packet, { opacity: 1 }, 0.5)
+        .to(
+          packet,
+          {
+            motionPath: { path, align: path, alignOrigin: [0.5, 0.5] },
+            duration: 4.2,
+            ease: "none",
+            onUpdate() {
+              const p = this.progress();
+              draw.setAttribute("stroke-dashoffset", String(1 - p));
+              const n = marks.filter((m) => p >= m - 0.005).length;
+              if (n !== shown) setLit((shown = n));
+            },
+          },
+          0.5,
+        );
       tl.to(packet, { opacity: 0, duration: 0.2 }, 4.9)
         .call(() => setLit(ALL), [], 4.9)
         .to({}, { duration: 0.1 }, 5.4);
@@ -182,7 +218,7 @@ const RequestFlow = () => {
       tl?.kill();
       delay?.kill();
       gsap.set(el.querySelectorAll("[data-packet]"), { opacity: 0 });
-      gsap.set(el.querySelectorAll("[data-draw]"), { strokeDashoffset: 0 });
+      el.querySelectorAll("[data-draw]").forEach((d) => d.setAttribute("stroke-dashoffset", "0"));
     };
 
     const prefetch = new IntersectionObserver(([e]) => {
