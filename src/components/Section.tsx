@@ -32,7 +32,8 @@ const Section = ({ id, title, eyebrow, children, cv = true, deck = false, aside 
         <SandField seeds={DECK_SEEDS} />
       </div>
     )}
-    <div className={deck ? `${wrap} cv relative` : wrap}>
+    {/* sec-body: scroll-linked rise/fade between sections (CSS only, see .sec-body). No transform when the section owns a fixed child (cv off). */}
+    <div className={`${deck ? `${wrap} cv relative` : wrap} sec-body${cv ? "" : " sec-fade"}`}>
       <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
       <div className={aside ? "grid gap-10 lg:grid-cols-2" : undefined}>
         <div>
