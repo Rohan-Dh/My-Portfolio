@@ -7,7 +7,7 @@ const ShellLive = lazy(() => import("./ShellLive"));
 
 // What search engines, no-JS visitors and the first paint see. Same height as the live pane, so no layout shift.
 const StaticShell = () => (
-  <figure aria-label="Terminal output" className="h-full overflow-auto p-4 font-mono text-[13px] leading-[1.6] md:text-sm">
+  <figure aria-label="Terminal output" className="h-full overflow-auto p-4 font-mono text-sm leading-[1.65] md:text-[15px]">
     <pre className="whitespace-pre-wrap break-words">
       <span className="text-tty-accent">rohan@arch:~$</span> whoami{"\n"}
       {`${profile.name}, ${profile.title} at Nest Nepal (NestSMS) since Feb 2026.\n${profile.location}. ${profile.status}.\n`}
@@ -44,7 +44,7 @@ const ShellPane = () => {
         <i aria-hidden />
         <span className="ml-2">ship's log · rohan@arch: ~</span>
       </div>
-      <div className="h-[280px] md:h-80">
+      <div className="h-[360px] md:h-[460px]">
         {live ? (
           <ErrorBoundary fallback={<StaticShell />}>
             <Suspense fallback={<StaticShell />}>

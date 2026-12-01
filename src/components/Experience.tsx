@@ -4,7 +4,7 @@ import RouteTimeline from "./RouteTimeline";
 import Section from "./Section";
 import { wrap } from "@/lib/layout";
 
-// Chart table with the dashed route, then the NestSMS request flow as a harbour strip on the dark deck.
+// Chart table with the dashed route, then the NestSMS request flow as a harbour strip on the deck (parchment by day, navy by night).
 const Experience = () => (
   <>
     <Section id="experience" title="Experience" eyebrow="Voyage chart">
@@ -13,7 +13,7 @@ const Experience = () => (
         <RouteTimeline />
       </div>
     </Section>
-    <section aria-label="Request flow" className="dark deck wave-edge pb-14 pt-12 md:pb-[72px]">
+    <section aria-label="Request flow" className="deck wave-edge pb-14 pt-12 md:pb-[72px]">
       <div className={`${wrap} cv`}>
         <RequestFlow />
       </div>

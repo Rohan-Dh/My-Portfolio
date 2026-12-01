@@ -9,6 +9,7 @@ import { useNepalClock } from "@/hooks/use-nepal-clock";
 import { copyEmail } from "@/lib/copy-email";
 import { wrap } from "@/lib/layout";
 import CtaLink from "./CtaLink";
+import MoonSky from "./MoonSky";
 import LiquidSea from "./LiquidSea";
 import ShinyText from "./bits/ShinyText";
 
@@ -314,7 +315,7 @@ const SignalFooter = () => {
         </div>
 
         {/* Sized to its own width (cqi) so "ROHAN DHUNGANA" fits on a single line across viewports */}
-        <div className="mt-12 [container-type:inline-size] md:mt-16">
+        <div className="mt-20 [container-type:inline-size] md:mt-28">
           <p ref={nameRef} className="glyph-name relative select-none whitespace-nowrap font-display text-[clamp(1.75rem,9.2cqi,7.2rem)] uppercase leading-[0.95]">
             <span className="sr-only">{profile.name}</span>
             <span aria-hidden data-name-text className="flex flex-col">
@@ -329,8 +330,12 @@ const SignalFooter = () => {
         </div>
       </div>
 
-      {/* Interactive Liquid ASCII ocean + wave-coupled Going Merry caravel */}
-      <LiquidSea />
+      {/* Interactive Liquid ASCII ocean + wave-coupled brig */}
+      {/* Moonlit sky sits outside the sea's clipping box, so its halo and clouds are never cut off */}
+      <div className="relative">
+        <MoonSky />
+        <LiquidSea />
+      </div>
 
       <div className="border-t border-[hsl(var(--footer-border))] bg-[hsl(var(--footer-bg-deep))]">
         <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-2 text-[15px] text-tty-dim`}>

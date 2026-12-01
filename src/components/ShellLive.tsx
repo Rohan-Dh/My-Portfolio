@@ -118,7 +118,7 @@ const ShellLive = () => {
   };
 
   return (
-    <div className="flex h-full flex-col font-mono text-[13px] leading-[1.6] md:text-sm">
+    <div className="flex h-full flex-col font-mono text-sm leading-[1.65] md:text-[15px]">
       <div
         ref={out}
         role="log"

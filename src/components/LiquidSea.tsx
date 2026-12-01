@@ -3,7 +3,7 @@ import { useMotionPref } from "@/hooks/use-motion-pref";
 import GoingMerry from "./GoingMerry";
 
 /**
- * Full-bleed interactive Liquid ASCII ocean with the Going Merry caravel dynamically
+ * Full-bleed interactive Liquid ASCII ocean with the Going Merry dynamically
  * heaving and pitching to match the real-time fluid wave surface.
  * SSR/no-JS safe: renders fixed-height ocean backdrop + static ship pose with zero layout shift.
  */
@@ -66,7 +66,7 @@ const LiquidSea = () => {
       {/* Background & body Liquid ASCII sea */}
       <canvas ref={seaRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      {/* Going Merry caravel riding the sampled wave surface */}
+      {/* The Going Merry riding the sampled wave surface */}
       <div
         ref={shipRef}
         className="pointer-events-none absolute left-0 top-0 z-10 will-change-transform"

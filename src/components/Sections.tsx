@@ -48,11 +48,11 @@ export const Education = () => {
 };
 
 const field =
-  "w-full select-text rounded-md border border-input bg-background/70 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground min-h-[44px] hover:border-muted-foreground";
+  "w-full select-text rounded-md border border-input bg-background/35 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground min-h-[44px] hover:border-muted-foreground";
 
 // Dark like the band it sits in (the band is dark in both themes), so it never flashes a light block.
 const ContactForm = () => (
-  <div data-reveal className="h-fit rounded-[10px] border border-border bg-card/80 p-5 text-card-foreground shadow-[var(--win-shadow)] backdrop-blur-sm md:p-6">
+  <div data-reveal className="glass h-fit rounded-[10px] border p-5 text-card-foreground md:p-6">
   <form method="POST" action={profile.formAction} className="space-y-4">
     <div>
       <label htmlFor="name" className="mb-1.5 block font-display text-[15px] font-normal tracking-[0.04em]">

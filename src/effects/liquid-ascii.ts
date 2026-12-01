@@ -4,7 +4,7 @@
  * Implements an interactive fluid tank rendered as density- and velocity-mapped ASCII glyphs
  * (modeled after React Bits Pro's Liquid Ascii: gravity, FLIP/PIC blend, pressure solver,
  * particle separation, auto-waves, cursor/touch push, and density character ramp), paired with
- * real-time waterline surface sampling that heaves and pitches the Going Merry SVG hull.
+ * real-time waterline surface sampling that heaves and pitches the brig SVG hull.
  */
 
 const CHARS = " ·:-~=+*#%@";
@@ -165,7 +165,7 @@ class FlipFluid {
         vx += Math.cos(x * 3.1 - time * 1.9) * 0.28 * depthFactor * dt;
       }
 
-      // Subtle vertical keel ripple beneath the Going Merry (no horizontal self-braking wake)
+      // Subtle vertical keel ripple beneath the brig (no horizontal self-braking wake)
       const dxShip = x - shipSimX;
       if (Math.abs(dxShip) < 0.16 && y > this.simH * 0.25 && y < this.simH * 0.56) {
         vy += Math.sin(dxShip * 18 - time * 5) * 0.35 * dt;
