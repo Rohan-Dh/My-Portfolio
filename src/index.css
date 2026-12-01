@@ -2,101 +2,1611 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Metric-matched fallback keeps CLS low while IM Fell English loads. */
+@font-face {
+  font-family: "Fell Body Fallback";
+  src: local("Georgia");
+  size-adjust: 94%;
+  ascent-override: 102%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+/* Metric-adjusted fallback for the display face (IM Fell English SC) so the swap barely moves anything. */
+@font-face {
+  font-family: "Fell Fallback";
+  src: local("Georgia");
+  size-adjust: 94%;
+  ascent-override: 105%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --p {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    /* Light: "sea chart" parchment, sepia ink, ocean-blue primary, straw-hat red, gold highlights */
+    --background: 40 48% 89%;
+    --foreground: 26 45% 11%;
+    --card: 41 55% 93%;
+    --card-foreground: 26 45% 11%;
+    --popover: 41 55% 94%;
+    --popover-foreground: 26 45% 11%;
+    --primary: 205 86% 25%;
+    --primary-foreground: 41 60% 96%;
+    --primary-strong: 205 88% 21%;
+    --secondary: 38 38% 84%;
+    --secondary-foreground: 26 45% 11%;
+    --muted: 38 38% 84%;
+    --muted-foreground: 27 30% 28%;
+    --accent: 38 38% 84%;
+    --accent-foreground: 26 45% 11%;
+    --destructive: 4 72% 36%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 30% 68%;
+    --input: 30 24% 40%;
+    --ring: 205 86% 25%;
+    --signal: 6 72% 36%;
+    --gold: 42 90% 52%;
+    --sea: 205 72% 40%;
+    --sand: 26 62% 27%; /* deep bronze: reads on parchment */
+    --band: 37 36% 83%; /* ship's log + cargo hold bands: deeper parchment by day */
+    --band-2: 35 34% 78%;
+    --sea-accent: 42 90% 46%;
+    --scrim: 40 48% 89%;
+    --deck: 37 36% 83%; /* harbour band: deeper parchment by day */
+    --wood: 27 42% 20%;
+    --wood-edge: 25 48% 9%;
+    --brass: 42 78% 62%;
+    --cap: 40 52% 91%;
+    --cap-edge: 33 30% 58%;
+    --plank: 34 52% 58%; /* skills shelf plank: honey oak by day */
+    --plank-edge: 28 46% 40%;
+    --grid: 28 45% 25% / 0.09;
+    --grain: 0.05;
+    --ascii: 205 86% 25%;
+    --radius: 0.625rem;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --win-shadow: 0 1px 0 hsl(34 30% 68%), 0 12px 32px -16px hsl(26 45% 11% / 0.28);
 
-    --card: 240 10% 6%;
-    --card-foreground: 0 0% 98%;
+    /* Terminals, footer and harbour band: paper with dark ink by day (navy by night, below) */
+    --tty-bg: 42 52% 96%;
+    --tty-fg: 26 42% 13%;
+    --tty-dim: 28 20% 34%;
+    --tty-accent: 34 90% 26%;
+    --tty-signal: 6 70% 40%;
+    --tty-cap: 38 34% 87%;
 
-    --popover: 240 10% 6%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 189 95% 50%;
-    --primary-foreground: 240 10% 3.9%;
-
-    --secondary: 280 70% 60%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 10% 15%;
-    --muted-foreground: 240 5% 65%;
-
-    --accent: 189 95% 50%;
-    --accent-foreground: 240 10% 3.9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 10% 15%;
-    --input: 240 10% 15%;
-    --ring: 189 95% 50%;
-
-    --radius: 0.75rem;
-
-    /* Custom portfolio colors */
-    --neon-cyan: 189 95% 50%;
-    --neon-purple: 280 70% 60%;
-    --dark-bg: 240 10% 3.9%;
-    --dark-card: 240 10% 6%;
-    --glow-cyan: 189 95% 50%;
-    --glow-purple: 280 70% 60%;
+    /* Harbour footer by day: deep ocean blue with cream ink and gold (by night it is the navy anchorage, below) */
+    --footer-bg: 205 60% 24%;
+    --footer-bg-deep: 207 64% 17%;
+    --footer-fg: 40 45% 94%;
+    --footer-dim: 202 32% 80%;
+    --footer-accent: 42 92% 62%;
+    --footer-signal: 6 88% 72%;
+    --footer-cap: 205 52% 31%;
+    --footer-border: 42 70% 70% / 0.24;
+    --footer-sea-foam: 190 90% 88%;
+    --footer-sea-mid: 196 80% 60%;
+    --footer-sea-deep: 206 70% 38%;
   }
-}
 
-@layer base {
+  .dark {
+    /* Dark: "night voyage" deep navy sea, lantern gold, red accent */
+    --tty-bg: 216 42% 9%;
+    --tty-fg: 40 40% 90%;
+    --tty-dim: 38 22% 70%;
+    --tty-accent: 42 88% 62%;
+    --tty-signal: 8 85% 68%;
+    --tty-cap: 216 32% 16%;
+    --footer-bg: 222 56% 6%;
+    --footer-bg-deep: 224 62% 4%;
+    --footer-fg: 40 38% 92%;
+    --footer-dim: 215 20% 66%;
+    --footer-accent: 42 92% 62%;
+    --footer-signal: 8 85% 68%;
+    --footer-cap: 220 38% 12%;
+    --footer-border: 42 65% 62% / 0.15;
+    --footer-sea-foam: 190 88% 82%;
+    --footer-sea-mid: 200 84% 50%;
+    --footer-sea-deep: 216 74% 26%;
+    --background: 220 52% 7%;
+    --foreground: 40 34% 91%;
+    --card: 220 42% 11%;
+    --card-foreground: 40 34% 91%;
+    --popover: 220 42% 11%;
+    --popover-foreground: 40 34% 91%;
+    --primary: 42 92% 62%;
+    --primary-foreground: 220 52% 7%;
+    --primary-strong: 42 92% 62%;
+    --secondary: 219 36% 15%;
+    --secondary-foreground: 40 34% 91%;
+    --muted: 219 36% 15%;
+    --muted-foreground: 40 14% 70%;
+    --accent: 219 36% 15%;
+    --accent-foreground: 40 34% 91%;
+    --destructive: 4 80% 68%;
+    --destructive-foreground: 220 52% 7%;
+    --border: 219 30% 22%;
+    --input: 217 18% 50%;
+    --ring: 42 92% 62%;
+    --signal: 6 88% 70%;
+    --sea: 208 70% 46%;
+    --sand: 42 78% 64%;
+    --band: 216 42% 9%; /* ...and the navy deck by night */
+    --deck: 216 42% 9%;
+    --band-2: 217 38% 12%;
+    --sea-accent: 42 92% 62%;
+    --scrim: 220 52% 7%;
+    --cap: 219 34% 16%;
+    --cap-edge: 220 52% 4%;
+    --plank: 27 42% 20%;
+    --plank-edge: 25 48% 9%;
+    --grid: 40 34% 91% / 0.06;
+    --grain: 0.06;
+    --ascii: 42 92% 62%;
+    --win-shadow: 0 1px 0 hsl(219 30% 22%), 0 12px 32px -16px #000;
+  }
+
   * {
     @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
   }
 
   html {
-    scroll-behavior: smooth;
-  }
-}
-
-@layer utilities {
-  .glow-cyan {
-    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.5),
-                0 0 40px hsl(var(--neon-cyan) / 0.3);
-  }
-
-  .glow-purple {
-    box-shadow: 0 0 20px hsl(var(--neon-purple) / 0.5),
-                0 0 40px hsl(var(--neon-purple) / 0.3);
-  }
-
-  .glow-text-cyan {
-    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.8),
-                 0 0 20px hsl(var(--neon-cyan) / 0.5);
-  }
-
-  .glow-text-purple {
-    text-shadow: 0 0 10px hsl(var(--neon-purple) / 0.8),
-                 0 0 20px hsl(var(--neon-purple) / 0.5);
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    scroll-padding-top: 3.5rem;
+    font-synthesis-weight: none;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    background-image: var(--sea-chart);
+    background-size: var(--sea-size);
   }
+  /* Light: faint chart grid + rhumb lines on parchment. Dark: scattered stars. Both decorative and very low contrast. */
+  :root {
+    --sea-chart: radial-gradient(120% 80% at 50% 0%, transparent 55%, hsl(30 45% 40% / 0.12)),
+      linear-gradient(hsl(var(--grid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%);
+    --sea-size: 100% 100%, 64px 64px, 64px 64px, 320px 320px;
+  }
+  .dark {
+    --sea-chart: radial-gradient(1px 1px at 12% 18%, hsl(42 80% 85% / 0.7), transparent), radial-gradient(1px 1px at 67% 41%, hsl(0 0% 100% / 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 38% 77%, hsl(42 80% 85% / 0.55), transparent), radial-gradient(1px 1px at 88% 83%, hsl(0 0% 100% / 0.5), transparent),
+      radial-gradient(1px 1px at 52% 9%, hsl(0 0% 100% / 0.5), transparent), radial-gradient(70% 40% at 50% 0%, hsl(215 70% 30% / 0.18), transparent);
+    --sea-size: 360px 300px, 360px 300px, 360px 300px, 360px 300px, 360px 300px, 100% 100%;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-synthesis: none;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Film grain behind the content, decorative only */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  .tty :focus-visible {
+    --tw-ring-color: hsl(var(--tty-accent));
+    --tw-ring-offset-color: hsl(var(--tty-bg));
+  }
+
+  svg [role="button"]:focus-visible {
+    box-shadow: none;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-off):not(.jump-instant) {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .mono-label {
+    @apply font-display text-[14px] font-normal tracking-[0.06em] text-muted-foreground;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-[6px] border border-border bg-muted px-2 py-0.5 font-display text-[14px] tracking-[0.03em] text-muted-foreground transition-colors duration-150;
+  }
+  /* Same box for the prerendered span and the hydrated button, so nothing shifts */
+  .chip-link {
+    @apply min-h-[44px] px-3 md:min-h-[28px] md:px-2;
+  }
+  button.chip-link {
+    @apply cursor-pointer border-input hover:border-primary hover:text-foreground;
+  }
+  .link-icon {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-1 font-display text-[15px] font-normal tracking-[0.03em] text-primary underline-offset-4 hover:underline;
+  }
+  /* Text links: underline draws left to right */
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 200ms var(--ease-out), color 150ms;
+  }
+  .link-u:hover,
+  .link-u:focus-visible,
+  .link-u:active {
+    background-size: 100% 1px;
+  }
+  .js-only {
+    display: none;
+  }
+  .js .js-only {
+    display: inline-flex;
+  }
+
+  /* Hyprland-style window: 28px title bar + three dots */
+  .window {
+    @apply relative overflow-hidden rounded-[10px] border border-border bg-card;
+    box-shadow: var(--win-shadow);
+  }
+  .window-bar {
+    @apply flex h-7 items-center gap-1.5 border-b border-border bg-muted px-3 font-display text-[14px] tracking-[0.06em] text-muted-foreground;
+  }
+  .window-bar i {
+    @apply block h-2 w-2 rounded-full bg-muted-foreground/70 transition-colors duration-150;
+  }
+  .window:hover .window-bar i,
+  .window:focus-within .window-bar i {
+    background: hsl(var(--primary));
+  }
+  /* Terminal windows: night = navy, day = paper; the accent comes from the chosen terminal colour (TermColors) */
+  .dark .tty-win {
+    --tty-accent: var(--term-d, 42 88% 62%);
+  }
+  :root:not(.dark) .tty-win {
+    --tty-accent: var(--term-l, 34 90% 26%);
+  }
+  .window.tty-win {
+    @apply border-tty-cap bg-tty-bg text-tty-fg;
+    box-shadow: 0 12px 32px -16px #000;
+  }
+  :root:not(.dark) .window.tty-win {
+    box-shadow: 0 12px 32px -18px hsl(26 40% 20% / 0.35);
+  }
+  /* The picker: neofetch's colour strip, each pill a terminal theme (44px hit area around a small pill) */
+  .term-swatch {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+  }
+  .term-swatch span {
+    width: 26px;
+    height: 14px;
+    border-radius: 4px;
+    background: hsl(var(--d));
+    box-shadow: inset 0 0 0 1px hsl(var(--tty-fg) / 0.15);
+    transition: transform 150ms var(--ease-out), width 150ms var(--ease-out);
+  }
+  :root:not(.dark) .term-swatch span {
+    background: hsl(var(--l));
+  }
+  .term-swatch:hover span {
+    transform: translateY(-2px);
+  }
+  .term-swatch[aria-checked="true"] span {
+    width: 34px;
+    box-shadow: 0 0 0 2px hsl(var(--tty-bg)), 0 0 0 3.5px currentColor;
+    color: hsl(var(--tty-fg));
+  }
+  .tty-win .window-bar {
+    @apply border-tty-cap bg-tty-cap text-tty-dim;
+  }
+  .tty-win .window-bar i {
+    @apply bg-tty-dim/70;
+  }
+  .tty-win:hover .window-bar i,
+  .tty-win:focus-within .window-bar i {
+    background: hsl(var(--tty-accent));
+  }
+
+  /* Keycap: face + 3px lower edge, presses on hover/focus/active */
+  .keycap {
+    @apply relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-input bg-cap px-3 font-display text-[15px] tracking-[0.03em] text-foreground;
+    box-shadow: 0 3px 0 hsl(var(--cap-edge));
+    transition: transform 80ms, box-shadow 80ms, background-color 150ms, color 150ms;
+  }
+  .keycap:hover,
+  .keycap:active,
+  .keycap:focus-visible,
+  .keycap[aria-pressed="true"] {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 hsl(var(--cap-edge));
+  }
+  .keycap.rope-tag:focus-visible {
+    transition: none;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  .keycap[aria-pressed="true"] {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+
+  .grid-dots {
+    background-image: radial-gradient(hsl(var(--grid)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Project tile: conic border sweep (hover) / static ring (focus) */
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: conic-gradient(from var(--a), transparent 0 55%, hsl(var(--primary)) 80%, transparent 100%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    transition: opacity 200ms;
+  }
+  .tile:focus-within::after,
+  .tile:active::after {
+    opacity: 1;
+    background: hsl(var(--primary));
+  }
+  .tile[data-hit="true"] {
+    @apply ring-2 ring-primary;
+  }
+
+  /* Case-study panel: grid rows 0fr -> 1fr. Open and visible without JS. */
+  .cs-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .cs-panel > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .js .cs-panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 300ms var(--ease-out), visibility 0s linear 300ms;
+  }
+  .js .cs-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* FAQ */
+  .faq-item summary {
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item .plus {
+    transition: transform 200ms var(--ease-out);
+  }
+  .faq-item[open] .plus {
+    transform: rotate(45deg);
+  }
+
+  /* Request-flow diagram */
+  .flow-node {
+    fill: hsl(var(--card));
+    stroke: hsl(var(--input));
+    stroke-width: 1.5px;
+    transition: stroke 200ms, stroke-width 200ms;
+  }
+  .stage[data-lit="true"] .flow-node {
+    stroke: hsl(var(--primary));
+    stroke-width: 3px;
+  }
+  .stage[aria-pressed="true"] .flow-node {
+    fill: hsl(var(--muted));
+    stroke: hsl(var(--primary));
+    stroke-width: 3px;
+  }
+  .stage {
+    cursor: pointer;
+  }
+  .flow-svg text {
+    fill: hsl(var(--foreground));
+  }
+  .flow-svg .flow-cap {
+    fill: hsl(var(--muted-foreground));
+  }
+  .flow-svg [data-draw] {
+    filter: drop-shadow(0 0 3px hsl(var(--primary) / 0.55));
+  }
+  .js .flow-list {
+    @apply sr-only;
+  }
+
+  /* Experience timeline: the line is drawn by scroll when JS animates it */
+  .tl-fill {
+    transform-origin: top;
+  }
+  /* Bullets: teal by default (no JS / reduced motion = final state); muted until the scrolled line reaches them. */
+  .tl-bullet {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .tl-bullet::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    transition: background-color 220ms, transform 220ms;
+  }
+  .tl-item .chip {
+    border-color: hsl(var(--primary) / 0.4);
+  }
+  .tl-anim .tl-fill {
+    transform: scaleY(0);
+  }
+  .tl-anim .tl-bullet:not([data-reached="true"])::before {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+  .tl-anim .tl-dot {
+    transition: background-color 220ms, border-color 220ms;
+  }
+  .tl-anim .tl-dot:not([data-reached="true"]) {
+    background: hsl(var(--card));
+    border-color: hsl(var(--muted-foreground) / 0.5);
+  }
+  .tl-anim .tl-item .chip:not([data-reached="true"]) {
+    border-color: hsl(var(--border));
+  }
+  .tl-anim .tl-bullet[data-reached="true"]::before,
+  .tl-anim .tl-dot[data-reached="true"] {
+    animation: tl-pop 240ms var(--ease-out);
+  }
+}
+
+/* Off-screen sections skip layout and paint until they near the viewport; `auto` remembers the real height once rendered. */
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+/* Set on first interaction / hash: anchor jumps otherwise land short while sections above swap placeholder for real heights. */
+.cv-off .cv {
+  content-visibility: visible;
+}
+
+/* ---------- Hero ---------- */
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: hsl(var(--primary));
+}
+.h1-line {
+  position: relative;
+  display: inline-block;
+}
+.h1-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em; /* just under the letters: this display face has no descenders, so the line box bottom sits far below them */
+  height: 2px;
+  background: hsl(var(--primary));
+  transform: scaleX(0); /* hover-only accent: hidden at rest, retracts on leave */
+  transform-origin: right;
+  transition: transform 450ms var(--ease-out);
+}
+.h1-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+html.motion-off .h1-line::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h1-line::after {
+    transition: none;
+  }
+}
+
+/* ---------- Hero sea, below-deck band, wave edges ---------- */
+/* Flat project cards without pointer or motion: hide the library's decorative light layers. */
+.spot-off > span[aria-hidden] {
+  display: none;
+}
+
+.hero-scrim {
+  background: radial-gradient(70% 80% at 25% 45%, hsl(var(--scrim) / 0.78), transparent 75%);
+}
+/* By day the scrim only needs to soften the sand behind the text, not erase it */
+:root:not(.dark) .hero-scrim {
+  background: radial-gradient(60% 70% at 25% 45%, hsl(var(--scrim) / 0.5), transparent 75%);
+}
+.hero-static .gl-wave-front,
+.hero-static .gl-wave-back {
+  animation: none !important;
+}
+.deck {
+  position: relative;
+  background: hsl(var(--deck));
+  color: hsl(var(--tty-fg));
+}
+.wave-edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -19px;
+  height: 20px;
+  background: inherit;
+  pointer-events: none;
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'><path d='M0 20V12Q15 2 30 12T60 12T90 12T120 12V20Z'/></svg>");
+  -webkit-mask: var(--wave) 0 0 / 160px 100% repeat-x;
+  mask: var(--wave) 0 0 / 160px 100% repeat-x;
+}
+
+/* Poster pinned slightly askew on wide screens; straight while the pointer or keyboard is on it so the lens stays exact. */
+@media (min-width: 1024px) {
+  html:not(.motion-off) .poster-tilt {
+    rotate: -1.5deg;
+    transition: rotate 200ms var(--ease-out);
+  }
+  html:not(.motion-off) .poster-tilt:hover,
+  html:not(.motion-off) .poster-tilt:focus-within {
+    rotate: 0deg;
+  }
+}
+
+/* ---------- ASCII portrait lens ---------- */
+.lens-box {
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 640 / 722;
+}
+.lens-box canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.lens-box picture,
+.lens-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lens-box.is-ascii canvas {
+  opacity: 1;
+}
+.lens-box.is-decoding {
+  --p: 0%;
+  transition: --p 700ms linear;
+}
+.lens-box.is-decoding.decode-go {
+  --p: 100%;
+}
+.lens-box.is-decoding img {
+  clip-path: inset(var(--p) 0 0 0);
+}
+.lens-box.is-decoding canvas {
+  opacity: 1;
+  clip-path: inset(0 0 calc(100% - var(--p)) 0);
+}
+.lens-box.is-decoding::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: var(--p);
+  height: 2px;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 16px hsl(var(--primary));
+}
+.lens-box.is-lens img {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 24px), transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 24px), transparent 100%);
+}
+.lens-box.is-photo canvas {
+  opacity: 0;
+}
+.lens-box.is-photo img {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.lens-ring,
+.lens-scan {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  --o: 0;
+}
+.lens-ring {
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transform: translate(-50%, -50%);
+  border: 2px solid hsl(var(--primary));
+  border-radius: 9999px;
+  box-shadow: 0 0 24px hsl(var(--primary) / 0.35);
+}
+.lens-scan {
+  left: 0;
+  right: 0;
+  top: var(--y);
+  height: 1px;
+  background: hsl(var(--primary) / 0.6);
+}
+.lens-box.is-lens:not(.is-photo) .lens-ring,
+.lens-box.is-lens:not(.is-photo) .lens-scan {
+  opacity: var(--o);
+}
+
+/* ---------- Hero sand area: clicks and double-clicks stir/pour sand, so its text (and the poster) is not selectable ---------- */
+.hero-static {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Ship's log prompt: a terminal line, not a boxed form field ---------- */
+/* Focus is shown the terminal way: the prompt line lights up and the caret turns gold (still a visible indicator). */
+.shell-row input:focus-visible {
+  box-shadow: none;
+  outline: none;
+  caret-color: hsl(var(--tty-accent));
+}
+.shell-row:focus-within {
+  background: hsl(var(--tty-accent) / 0.07);
+  box-shadow: inset 2px 0 0 hsl(var(--tty-accent));
+}
+
+/* ---------- Cargo hold: the stack wheel's own deep-sea band ---------- */
+.log-band {
+  position: relative;
+  background: hsl(var(--band));
+}
+.stack-sea {
+  background:
+    radial-gradient(40% 70% at 50% 58%, hsl(var(--sea-accent) / 0.1), transparent 70%),
+    linear-gradient(180deg, hsl(var(--band-2)), hsl(var(--band-2) / 0) 92%); /* fades out so the page's own chart grid shows through below: no hard edge */
+}
+/* The seam with the ship's log above is a swell, not a ruled line; the band then fades into the page below. */
+.stack-sea.wave-edge::before {
+  background: hsl(var(--band-2));
+}
+
+/* ---------- Cargo hold: the stack wheel ---------- */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d8c38a;
+}
+.wheel {
+  --R: clamp(150px, 31vw, 370px); /* ring radius */
+  --tile: clamp(44px, 4.3vw, 62px);
+  transition: --glow 700ms ease;
+}
+/* The light changes colour with the selected tech: a corner wash plus a pool under the top of the wheel */
+.wheel-glow {
+  background:
+    radial-gradient(32% 40% at 80% 34%, color-mix(in srgb, var(--glow) 26%, transparent), transparent 70%),
+    radial-gradient(26% 34% at 50% 78%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 72%);
+}
+/* The lower rim sinks into the water instead of being cut off at the band's edge */
+.wheel-well {
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+  mask-image: linear-gradient(180deg, #000 72%, transparent);
+}
+:root:not(.dark) .wheel-glow {
+  opacity: 0.6;
+}
+/* Ring centre sits below the band, so only the top arc shows, like a ship's wheel half under the deck */
+.wheel-ring {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--R) * 0.18);
+  width: 0;
+  height: 0;
+}
+/* Press anywhere on the band and drag sideways to spin; vertical swipes still scroll the page */
+.wheel {
+  touch-action: pan-y;
+  cursor: grab;
+}
+/* Clicks here turn the wheel, so its text (name, group, links) never gets word-selected on double-click */
+.stack-sea {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wheel.is-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wheel-rim {
+  position: absolute;
+  left: calc(var(--R) * -1);
+  top: calc(var(--R) * -1);
+  width: calc(var(--R) * 2);
+  height: calc(var(--R) * 2);
+  border-radius: 50%;
+  border: 1.5px dashed hsl(var(--sea-accent) / 0.55);
+  box-shadow: 0 0 0 10px hsl(var(--sea-accent) / 0.06), inset 0 0 0 10px hsl(var(--sea-accent) / 0.06);
+  pointer-events: none;
+}
+/* Each tile rides the rim (rotate, push out, rotate back so it stays upright); turning the wheel only changes --rot */
+.wheel-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --t: calc(var(--a) + var(--rot));
+  transform: rotate(var(--t)) translateY(calc(var(--R) * -1)) rotate(calc(var(--t) * -1));
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wheel.is-dragging .wheel-item {
+  transition: none;
+}
+.wheel-tile {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+  border-radius: 28%;
+  font-size: var(--tile);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.3), transparent 55%) !important; /* gloss over the inline brand colour */
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22), 0 8px 18px -6px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 450ms;
+}
+.wheel-item:not(.is-on) .wheel-tile:hover {
+  transform: scale(1.12);
+}
+.wheel-item.is-on .wheel-tile {
+  transform: scale(1.7);
+  filter: drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 4px var(--glow));
+  cursor: default;
+}
+/* ---------- Seam between "Below deck" and the cargo hold: two swells drifting past each other ---------- */
+.stack-sea::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -26px;
+  height: 26px;
+  background: hsl(var(--band-2) / 0.55);
+  pointer-events: none;
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'><path d='M0 20V12Q15 2 30 12T60 12T90 12T120 12V20Z'/></svg>");
+  -webkit-mask: var(--wave) 0 0 / 220px 100% repeat-x;
+  mask: var(--wave) 0 0 / 220px 100% repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .stack-sea.wave-edge::before {
+    animation: seam-drift 9s linear infinite;
+  }
+  html:not(.motion-off) .stack-sea::after {
+    animation: seam-drift-back 14s linear infinite;
+  }
+}
+@keyframes seam-drift {
+  to {
+    -webkit-mask-position: 160px 0;
+    mask-position: 160px 0;
+  }
+}
+@keyframes seam-drift-back {
+  to {
+    -webkit-mask-position: -220px 0;
+    mask-position: -220px 0;
+  }
+}
+
+/* ---------- Featured project: X-marked finds joined by a dashed map trail ---------- */
+.map-trail li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 1.45em;
+  bottom: -0.85em;
+  border-left: 2px dashed hsl(var(--primary-strong) / 0.45);
+}
+
+/* ---------- Footer glyph-matrix name ---------- */
+/* Real text keeps the layout box (no CLS, readable without JS); the canvas takes over once sampled. */
+.glyph-name[data-ready] [data-name-text] {
+  visibility: hidden;
+}
+
+.wipe {
+  height: 4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(115deg, hsl(var(--input)) 0 5px, hsl(var(--border)) 5px 9px); /* rope */
+  transform-origin: left;
+}
+.h2-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+/* Block from the start: switching inline->block when reveal-ready lands shifts every section below (CLS, stale anchor targets). */
+.h2-line {
+  display: block;
+}
+.row {
+  transition: opacity 200ms;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Clamped in CSS (not after hydration) so the list height never changes after first paint; the floating card shows the full text. */
+  html:not(.motion-off) .idx-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+  html:not(.motion-off) .tile:hover::after {
+    opacity: 1;
+    animation: spin-a 3s linear infinite;
+  }
+  html:not(.motion-off) .rows:hover .row:not(:hover) {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  html:not(.motion-off) .h1-line {
+    animation: h1-settle 600ms var(--ease-out) both;
+  }
+  html:not(.motion-off) .tile-a {
+    animation: tile-in-a 200ms var(--ease-out) both;
+  }
+  html:not(.motion-off) .tile-b {
+    animation: tile-in-b 200ms var(--ease-out) both;
+  }
+
+  /* .reveal-ready is added once JS runs, so prerendered content is never hidden */
+  html:not(.motion-off).reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  html:not(.motion-off).reveal-ready [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+  }
+  html:not(.motion-off).reveal-ready [data-reveal="mask"] .h2-line {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html:not(.motion-off).reveal-ready [data-reveal="wipe"] {
+    transform: scaleX(0);
+    opacity: 1;
+    transition: transform 800ms var(--ease-out);
+  }
+  html:not(.motion-off).reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  html:not(.motion-off).reveal-ready [data-reveal="mask"].is-visible .h2-line {
+    transform: none;
+  }
+}
+
+@keyframes tl-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes h1-settle {
+  from {
+    letter-spacing: -0.02em;
+  }
+  to {
+    letter-spacing: 0.01em;
+  }
+}
+@keyframes wipe-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes spin-a {
+  to {
+    --a: 360deg;
+  }
+}
+@keyframes tile-in-a {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes tile-in-b {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- One Piece card (GrandLine.tsx) ---------- */
+.gl-ship,
+.gl-flag {
+  transform-box: fill-box;
+}
+.gl-ship {
+  transform-origin: 50% 100%;
+}
+.gl-flag {
+  transform-origin: 0% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .gl-wave-front {
+    animation: gl-wave 4s linear infinite;
+  }
+  html:not(.motion-off) .gl-wave-back {
+    animation: gl-wave 7s linear infinite reverse;
+  }
+  html:not(.motion-off) .gl-ship {
+    animation: gl-bob 3.2s ease-in-out infinite;
+  }
+  html:not(.motion-off) .gl-flag {
+    animation: gl-flag 1.4s ease-in-out infinite;
+  }
+  html:not(.motion-off) .gl-gulls {
+    animation: gl-gulls 26s linear infinite;
+  }
+  html:not(.motion-off) .gl-sun {
+    animation: gl-sun 5s ease-in-out infinite;
+  }
+  /* hover/focus: full sail */
+  html:not(.motion-off) .group:hover .gl-wave-front,
+  html:not(.motion-off) .group:focus-within .gl-wave-front {
+    animation-duration: 1.6s;
+  }
+  html:not(.motion-off) .group:hover .gl-wave-back,
+  html:not(.motion-off) .group:focus-within .gl-wave-back {
+    animation-duration: 3s;
+  }
+  html:not(.motion-off) .group:hover .gl-flag,
+  html:not(.motion-off) .group:focus-within .gl-flag {
+    animation-duration: 0.45s;
+  }
+}
+@keyframes gl-wave {
+  to {
+    transform: translateX(-100px); /* one wave period: seamless loop */
+  }
+}
+@keyframes gl-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2.5deg);
+  }
+}
+@keyframes gl-flag {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.82) skewY(6deg);
+  }
+}
+@keyframes gl-gulls {
+  from {
+    transform: translateX(-380px);
+  }
+  to {
+    transform: translateX(700px);
+  }
+}
+@keyframes gl-sun {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ======================= Grand Line theme (original art, CSS only) ======================= */
+@layer components {
+  .eyebrow {
+    @apply font-display text-[1.05rem] tracking-[0.06em] text-muted-foreground;
+  }
+  /* Rope-stitched buttons: dashed inner stitch drawn by a pseudo-element, so focus rings are untouched */
+  .btn-rope::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 2px dashed currentColor;
+    border-radius: 4px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* WANTED poster around the portrait */
+  /* Frosted glass: translucent card tint, heavy backdrop blur, a light rim and a top highlight that catches the light */
+  .glass {
+    background-color: hsl(var(--card) / 0.42);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border-color: hsl(0 0% 100% / 0.45);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.55), inset 0 0 0 1px hsl(0 0% 100% / 0.12), var(--win-shadow);
+  }
+  .dark .glass {
+    background-color: hsl(var(--card) / 0.45);
+    border-color: hsl(0 0% 100% / 0.12);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), var(--win-shadow);
+  }
+  .poster {
+    position: relative;
+    border: 3px double hsl(var(--input));
+    border-radius: 4px;
+    padding: 12px 12px 14px;
+    color: hsl(var(--card-foreground));
+    /* glass poster: the sand and chart grid show softly through it */
+    background: radial-gradient(120% 90% at 50% 40%, transparent 60%, hsl(30 50% 40% / 0.12)), hsl(var(--card) / 0.5);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), var(--win-shadow);
+  }
+  .poster-title {
+    text-align: center;
+    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    margin-bottom: 8px;
+  }
+  .poster .lens-box {
+    border: 2px solid hsl(var(--foreground));
+  }
+  .poster-foot {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* Ship's log terminal: brass frame, portholes instead of dots */
+  .window.tty-win {
+    border-color: hsl(var(--tty-accent) / 0.5);
+  }
+  .window-bar i {
+    box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.4);
+  }
+
+  /* Voyage chart: dashed sea route, islands that light up gold */
+  .tl-track {
+    background: repeating-linear-gradient(to bottom, hsl(var(--input)) 0 6px, transparent 6px 11px);
+  }
+  .tl-fill {
+    background: repeating-linear-gradient(to bottom, hsl(var(--primary-strong)) 0 6px, transparent 6px 11px);
+  }
+  .tl-dot {
+    background: hsl(var(--gold));
+    border-color: hsl(var(--foreground));
+    border-radius: 9999px 9999px 3px 3px;
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.28);
+  }
+  .tl-anim .tl-dot:not([data-reached="true"]) {
+    box-shadow: none;
+  }
+  .tl-item .chip {
+    border-color: hsl(var(--primary-strong) / 0.4);
+  }
+
+  /* Treasure maps */
+  .tile {
+    border-radius: 6px 14px 6px 14px;
+  }
+  .tile .window-bar {
+    background: linear-gradient(hsl(var(--muted)), hsl(var(--border)));
+  }
+  .chip-treasure {
+    @apply border-transparent font-normal text-foreground;
+    background: hsl(var(--gold) / 0.55);
+  }
+  /* Map-pin filter chips */
+  .chip.pin::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 9999px 9999px 9999px 0;
+    transform: rotate(-45deg);
+    background: hsl(var(--signal));
+    flex: none;
+  }
+  .chip.pin[aria-pressed="true"]::before {
+    background: hsl(var(--primary-foreground));
+  }
+
+  /* Rope-tied skill tags: a rope loop through a hole at the left */
+  .keycap.rope-tag {
+    border-radius: 4px 12px 12px 4px;
+    padding-left: 1.6rem;
+  }
+  .keycap.rope-tag::before {
+    content: "";
+    position: absolute;
+    left: 0.55rem;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    opacity: 0.6;
+  }
+
+  /* Rolled scrolls */
+  .faq-item {
+    border-inline: 6px double hsl(var(--input));
+  }
+  .faq-item[open] {
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  /* Status bar: rope-line sea with a ship, island markers */
+  .island {
+    display: block;
+    width: 10px;
+    height: 6px;
+    border-radius: 9999px 9999px 0 0;
+    border: 1.5px solid hsl(var(--input));
+    border-bottom-width: 2px;
+    background: transparent;
+    transition: all 150ms;
+  }
+  .group:hover .island {
+    border-color: hsl(var(--primary));
+    width: 14px;
+    height: 8px;
+  }
+  .island[data-active="true"] {
+    width: 14px;
+    height: 8px;
+    border-color: hsl(var(--foreground));
+    background: hsl(var(--gold));
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.3);
+  }
+  .sea-line {
+    background: repeating-linear-gradient(115deg, hsl(var(--primary-strong)) 0 5px, hsl(var(--sea)) 5px 9px);
+    transform-origin: left;
+  }
+
+}
+
+.gomu-go .gomu-line {
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .gomu-go .gomu-line {
+    animation: gomu 900ms ease-out both;
+  }
+  html:not(.motion-off) .sail-off {
+    animation: sail-off 28s linear infinite;
+  }
+  html:not(.motion-off) .sail-bob {
+    animation: gl-bob 3.2s ease-in-out infinite;
+  }
+}
+.sail-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes gomu {
+  30% {
+    transform: scale(0.97, 1.35);
+  }
+  55% {
+    transform: scale(0.99, 0.9);
+  }
+  75% {
+    transform: scale(0.98, 1.1);
+  }
+}
+@keyframes sail-off {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(900px);
+  }
+}
+
+/* ======================= Horizon sections: brass weights, chart table, shelves, pennant, harbour (original CSS art) ======================= */
+@layer components {
+  /* About: brass weights. Ink on brass is ~9:1 in both themes. */
+  .weight {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin-top: 14px;
+    padding: 1.15rem 1rem 0.95rem;
+    border-radius: 18px 18px 6px 6px / 26px 26px 6px 6px;
+    color: hsl(var(--wood-edge));
+    background: linear-gradient(180deg, hsl(42 82% 74%), hsl(var(--brass)) 40%, hsl(40 68% 48%));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), inset 0 -4px 0 hsl(32 60% 30% / 0.35), 0 8px 16px -10px hsl(26 45% 11% / 0.55);
+  }
+  .weight::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    border-radius: 9999px;
+    border: 5px solid hsl(40 62% 42%);
+  }
+  .weight dt {
+    color: inherit;
+  }
+
+  /* Experience: chart table with grid and rhumb lines */
+  .chart-table {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.75rem;
+    border: 3px double hsl(var(--input));
+    border-radius: 6px;
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(hsl(var(--grid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%), linear-gradient(-32deg, transparent 49.7%, hsl(var(--grid)) 50%, transparent 50.3%);
+    background-size: 48px 48px, 48px 48px, 320px 320px, 320px 320px;
+    box-shadow: var(--win-shadow);
+  }
+  @media (min-width: 768px) {
+    .chart-table {
+      padding: 2rem 2rem 2.25rem;
+    }
+  }
+
+  /* Skills: a cargo shelf: brass-rimmed card with rivets, a medallion + name plate, a plank under the tags */
+  .shelf {
+    position: relative;
+    padding: 1.1rem 1.1rem 2.1rem;
+    border: 1px solid hsl(var(--border));
+    border-top: 3px solid hsl(var(--brass));
+    border-radius: 8px 8px 0 0;
+    background:
+      radial-gradient(circle at 10px 10px, hsl(var(--brass)) 0 2.5px, transparent 3px),
+      radial-gradient(circle at calc(100% - 10px) 10px, hsl(var(--brass)) 0 2.5px, transparent 3px),
+      linear-gradient(180deg, hsl(var(--brass) / 0.12), transparent 4.5rem),
+      hsl(var(--card));
+    box-shadow: 0 10px 24px -14px hsl(28 45% 20% / 0.35);
+    transition: box-shadow 200ms, transform 200ms;
+  }
+  .shelf:hover,
+  .shelf:focus-within {
+    box-shadow: 0 16px 30px -14px hsl(28 45% 20% / 0.45);
+  }
+  .shelf::after {
+    content: "";
+    position: absolute;
+    inset: auto -1px -1px -1px;
+    height: 14px;
+    pointer-events: none;
+    border-top: 2px solid hsl(var(--brass));
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, hsl(var(--plank-edge)) 46px 48px),
+      repeating-linear-gradient(0deg, hsl(var(--plank-edge) / 0.18) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, hsl(var(--plank)), hsl(var(--plank-edge) / 0.9));
+  }
+  .shelf-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .shelf-medal {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    color: hsl(25 48% 12%);
+    background: radial-gradient(circle at 35% 30%, hsl(44 90% 80%), hsl(var(--brass)) 55%, hsl(38 62% 42%));
+    box-shadow: inset 0 0 0 2px hsl(38 62% 42% / 0.6), 0 2px 4px hsl(28 45% 20% / 0.3);
+  }
+  .shelf-plate {
+    font-size: clamp(1.1rem, 4vw, 1.35rem);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    color: hsl(var(--foreground));
+  }
+  .shelf-count {
+    margin-left: auto;
+    flex: none;
+    white-space: nowrap;
+    padding: 0.1rem 0.55rem;
+    border: 1px dashed hsl(var(--input) / 0.6);
+    border-radius: 9999px;
+  }
+  /* Tags with a brand glyph drop the rope hole; the glyph keeps its brand colour until pressed */
+  .keycap.rope-tag.has-ico {
+    gap: 0.45rem;
+    padding-left: 0.65rem;
+  }
+  .keycap.rope-tag.has-ico::before {
+    display: none;
+  }
+  .sk-ico {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    fill: var(--brand, currentColor);
+  }
+  .keycap[aria-pressed="true"] .sk-ico {
+    fill: currentColor;
+  }
+  .skill-log {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Education: training-log card with a stamped pennant */
+  .log-card {
+    position: relative;
+    padding: 1.5rem 4.5rem 1.5rem 1.25rem;
+    border: 3px double hsl(var(--input));
+    border-radius: 4px;
+    background: hsl(var(--card));
+    box-shadow: var(--win-shadow);
+  }
+  @media (min-width: 768px) {
+    .log-card {
+      padding: 2rem 5rem 2rem 2rem;
+    }
+  }
+  .pennant {
+    position: absolute;
+    top: -3px;
+    right: 1.1rem;
+    padding: 0.8rem 0.7rem 1.7rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    background: hsl(var(--signal));
+    color: hsl(var(--primary-foreground));
+    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  /* Maritime harbour footer: overrides --tty-* locally so glyph-name, focus rings, and tty-* classes share the deep navy palette */
+  .footer-harbour {
+    --tty-bg: var(--footer-bg);
+    --tty-fg: var(--footer-fg);
+    --tty-dim: var(--footer-dim);
+    --tty-accent: var(--footer-accent);
+    --tty-signal: var(--footer-signal);
+    --tty-cap: var(--footer-cap);
+    background-color: hsl(var(--footer-bg));
+    background-image:
+      radial-gradient(62% 38% at 50% 0%, hsl(var(--footer-accent) / 0.13), transparent 72%),
+      radial-gradient(85% 32% at 50% 92%, hsl(var(--footer-sea-mid) / 0.16), transparent 72%),
+      radial-gradient(hsl(var(--footer-fg) / 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+  }
+  .footer-harbour.wave-edge::before {
+    background: hsl(var(--footer-bg));
+  }
+
+}
+
+/* ---------- Footer moon: realistic lit moon, soft halo, moonlit cloud bank, stars (behind the sea and ship) ---------- */
+.moon-sky {
+  inset: -3rem 0 56% 0; /* from just under the name down to the sea's horizon */
+}
+.moon,
+.moon-halo {
+  position: absolute;
+  left: 84%;
+  top: 12%;
+  width: clamp(40px, 4.2vw, 64px); /* about a third of the ship's length */
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+@media (max-width: 640px) {
+  .moon,
+  .moon-halo {
+    top: 34%; /* clear of the name on narrow screens */
+  }
+}
+.moon-halo {
+  scale: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(222 85% 86% / 0.34) 0%, hsl(222 75% 70% / 0.14) 32%, transparent 68%);
+}
+.moon {
+  filter: drop-shadow(0 0 14px hsl(220 90% 92% / 0.55));
+}
+/* Volumetric clouds: three radial-gradient layers per cloud, each displaced by its own turbulence filter */
+.cloud {
+  position: absolute;
+  translate: -50% 0;
+  min-width: 160px;
+}
+.cloud i {
+  position: absolute;
+  border-radius: 50%;
+}
+.cl-base {
+  inset: 10% 0 0 0;
+  background: radial-gradient(closest-side, hsl(222 32% 34% / 0.95), hsl(222 32% 34% / 0.5) 55%, transparent);
+  filter: url(#cl-base);
+}
+.cl-body {
+  inset: 4% 7% 16% 5%;
+  background: radial-gradient(closest-side, hsl(220 34% 72% / 0.95), hsl(220 34% 64% / 0.45) 60%, transparent);
+  filter: url(#cl-body);
+}
+.cl-crown {
+  inset: 0 16% 42% 20%; /* the top, where the moon lights it */
+  background: radial-gradient(closest-side, hsl(220 70% 96% / 0.95), hsl(220 60% 88% / 0.35) 60%, transparent);
+  filter: url(#cl-crown);
+}
+/* Day (light theme): sun instead of moon, no stars, clouds lit warm white by the sun */
+.sun {
+  position: absolute;
+  left: 84%;
+  top: 18%;
+  width: clamp(210px, 20vw, 320px); /* bloom, rays and flare included; the disc itself is about the moon's size */
+  aspect-ratio: 1;
+  translate: -50% -38%;
+  display: none;
+  mix-blend-mode: screen; /* light adds to the sky the way real sunlight does */
+}
+:root:not(.dark) .sun {
+  display: block;
+}
+:root:not(.dark) .moon,
+:root:not(.dark) .moon-star {
+  display: none;
+}
+:root:not(.dark) .moon-halo {
+  top: 6%;
+  background: radial-gradient(circle, hsl(44 100% 78% / 0.4) 0%, hsl(40 100% 70% / 0.14) 34%, transparent 68%);
+}
+:root:not(.dark) .cl-base {
+  background: radial-gradient(closest-side, hsl(212 30% 70% / 0.9), hsl(212 30% 70% / 0.45) 55%, transparent);
+}
+:root:not(.dark) .cl-body {
+  background: radial-gradient(closest-side, hsl(210 40% 94% / 0.95), hsl(210 40% 88% / 0.5) 60%, transparent);
+}
+:root:not(.dark) .cl-crown {
+  background: radial-gradient(closest-side, hsl(45 100% 97% / 0.95), hsl(42 90% 90% / 0.4) 60%, transparent);
+}
+.moon-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #eef3ff;
+  box-shadow: 0 0 6px 1px rgb(220 230 255 / 0.6);
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .moon-star {
+    animation: moon-twinkle 4s ease-in-out infinite;
+  }
+  html:not(.motion-off) .cloud {
+    animation: moon-drift 46s ease-in-out infinite alternate;
+  }
+}
+@keyframes moon-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes moon-drift {
+  to {
+    translate: -62% 0; /* from the -50% centring: a slow ~12% drift */
+  }
+}
+
+.merry-flag {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .merry-flag {
+    animation: gl-flag 1.5s ease-in-out infinite;
+  }
+}
+
+/* Section-to-section transition: each section body rises and fades in as it scrolls into view, and eases back out as it
+   leaves the top, so sections hand over smoothly. Scroll-linked (no JS, no layout); browsers without view timelines and
+   reduced-motion / motion-off visitors get the static page. .sec-fade = opacity only (a transform would trap a fixed child). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-off) .sec-body {
+      animation: sec-in linear backwards, sec-out linear forwards; /* both fills would let sec-out mask sec-in */
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 45vh, exit calc(100% - 30vh) exit 100%;
+    }
+    html:not(.motion-off) .sec-body.sec-fade {
+      animation-name: sec-in-fade, sec-out-fade;
+    }
+  }
+}
+@keyframes sec-in {
+  from { opacity: 0.15; translate: 0 64px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes sec-out {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0.25; translate: 0 -32px; }
+}
+@keyframes sec-in-fade {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+@keyframes sec-out-fade {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
 }
