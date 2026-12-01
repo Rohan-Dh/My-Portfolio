@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found — Rohan Dhungana</title>
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Rohan Dhungana" />
+    <meta name="theme-color" content="#efe3c8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      // Deep link: instant initial jump so scroll anchoring absorbs post-hydration height changes (smooth returns on first interaction).
+      if (location.hash) document.documentElement.classList.add("cv-off", "jump-instant");
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark = t === "dark" || ((!t || t === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          document.documentElement.classList.toggle("motion-off", localStorage.getItem("motion") === "off");
+          // Terminal colour theme (see src/components/TermColors.tsx), restored before paint
+          var tm = JSON.parse(localStorage.getItem("term") || "null");
+          if (tm && tm.d && tm.l) {
+            document.documentElement.style.setProperty("--term-d", tm.d);
+            document.documentElement.style.setProperty("--term-l", tm.l);
+          }
+        } catch (e) {}
+        // Boot screen: full loads only, never for deep links, reduced motion or motion-off.
+        var d = document.documentElement;
+        if (!location.hash && !d.classList.contains("motion-off") && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("booting");
+      })();
+    </script>
+
+    <style>
+      /* Boot screen. Inline on purpose: it must be styled before any stylesheet or JS (the dev server injects CSS late). */
+      #boot { display: none; }
+      .booting #boot {
+        --b-bg: hsl(216 42% 9%);
+        --b-fg: hsl(40 40% 90%);
+        --b-dim: hsl(38 22% 70%);
+        --b-brass: hsl(42 78% 62%);
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: clamp(20px, 4vw, 48px);
+        background-color: var(--b-bg);
+        background-image: radial-gradient(55% 45% at 15% 55%, hsl(42 88% 62% / 0.08), transparent), radial-gradient(hsl(40 40% 90% / 0.06) 1px, transparent 1px);
+        background-size: 100% 100%, 24px 24px;
+        color: var(--b-fg);
+        font: 400 14px/1.4 "IM Fell English SC", "Fell Fallback", Georgia, serif;
+        letter-spacing: 0.12em;
+        text-transform: none;
+        font-synthesis-weight: none;
+        transition: transform 850ms cubic-bezier(0.7, 0, 0.2, 1);
+      }
+      .boot-out #boot { transform: translateY(calc(-100% - 48px)); }
+      .boot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .boot-brand { display: flex; align-items: center; gap: 12px; }
+      .boot-mono {
+        display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+        border: 1px solid hsl(40 40% 90% / 0.25); color: var(--b-brass); letter-spacing: 0.04em;
+      }
+      .boot-log, .boot-hint { color: var(--b-dim); }
+      /* The big timed word: one per quarter of the load, rising out of a clipped line, ended by a brass dot */
+      .boot-word {
+        align-self: center;
+        display: flex; align-items: baseline;
+        font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
+        font-size: clamp(4.5rem, 17vw, 16rem);
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: none;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+      }
+      #boot-w { display: inline-block; animation: boot-rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+      .boot-dot {
+        display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.04em; border-radius: 50%;
+        background: var(--b-brass); animation: boot-pop 520ms 180ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+      }
+      @keyframes boot-rise { from { transform: translateY(105%); } to { transform: none; } }
+      @keyframes boot-pop { from { transform: scale(0); } to { transform: none; } }
+      .boot-meter { display: flex; align-items: center; gap: 20px; }
+      .boot-bar { position: relative; width: clamp(120px, 22vw, 260px); height: 1px; background: hsl(40 40% 90% / 0.18); }
+      .boot-bar i { position: absolute; inset: 0; background: var(--b-brass); transform: scaleX(var(--boot, 0)); transform-origin: left; }
+      .boot-ship {
+        position: absolute; left: 0; bottom: 0; width: 24px; height: 26px;
+        transform: translateX(calc(var(--boot, 0) * (clamp(120px, 22vw, 260px) - 24px)));
+      }
+      .boot-num { min-width: 4ch; text-align: right; color: var(--b-fg); font-size: 15px; letter-spacing: 0.06em; }
+      .boot-num sup { color: var(--b-brass); font-size: 0.7em; }
+      .boot-tide { position: absolute; left: 0; top: 100%; width: 100%; height: 48px; fill: var(--b-bg); }
+      @media (max-width: 640px) { .boot-log, .boot-hint { display: none; } }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
+    <link rel="stylesheet" crossorigin href="/assets/index-CZP5_yVY.css">
+  </head>
+
+  <body>
+    <div id="boot" aria-hidden="true" data-nosnippet>
+      <div class="boot-row">
+        <p class="boot-brand"><span class="boot-mono">RD</span>Rohan Dhungana</p>
+        <p class="boot-log">Captain's log · Bhaktapur, NP</p>
+      </div>
+      <p class="boot-word"><span id="boot-w">Chart</span><i class="boot-dot"></i></p>
+      <div class="boot-row">
+        <p class="boot-hint">Backend developer · <span id="boot-msg">plotting the route</span></p>
+        <div class="boot-meter">
+          <div class="boot-bar"><i></i>
+            <svg class="boot-ship" width="24" height="26" viewBox="-12 -14 24 26" focusable="false"><path d="M0 -11 V5" stroke="#efe6d6" stroke-width="1.6"/><path d="M1 -11 h7 l-2 2 l2 2 h-7 Z" fill="#e8705e"/><path d="M-8 -8 Q0 -10 8 -8 Q9 -3 8 2 Q0 0 -8 2 Q-9 -3 -8 -8 Z" fill="#f4e7c4"/><path d="M-11 5 H11 L8 10 Q0 12 -8 10 Z" fill="#8B5A2B"/></svg>
+          </div>
+          <span class="boot-num"><span id="boot-n">00</span><sup>%</sup></span>
+        </div>
+      </div>
+      <svg class="boot-tide" width="1200" height="48" viewBox="0 0 1200 40" preserveAspectRatio="none" focusable="false"><path d="M0 0 H1200 V18 q-25 14 -50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 Z"/></svg>
+    </div>
+    <script>
+      // Real progress: the app's warm-up (src/lib/boot.ts) reports window.__boot {done,total} and fires "boot:ready" once
+      // fonts, images, GSAP and the lazy chunks are in. One word per quarter. Lifts at 100% (about 2.5 s when everything is cached, max 9 s).
+      // Any key, click or wheel skips it.
+      (function () {
+        var d = document.documentElement;
+        if (!d.classList.contains("booting")) return;
+        var PHASES = [["Chart", "plotting the route"], ["Build", "loading the hold"], ["Queue", "raising the jobs"], ["Ship", "setting sail"]];
+        var box = document.getElementById("boot"), n = document.getElementById("boot-n"), w = document.getElementById("boot-w"), msg = document.getElementById("boot-msg");
+        var t0 = performance.now(), last = 0, ready = false, skipped = false, shown = 0, phase = 0, out = false;
+        function end() {
+          if (out) return;
+          out = true;
+          d.classList.add("boot-out");
+          setTimeout(function () {
+            d.classList.remove("booting", "boot-out");
+            var b = document.getElementById("boot");
+            if (b) b.remove();
+          }, 900);
+        }
+        function skip() { skipped = true; }
+        addEventListener("boot:ready", function () { ready = true; }, { once: true });
+        ["keydown", "pointerdown", "wheel", "touchstart"].forEach(function (e) { addEventListener(e, skip, { once: true, passive: true }); });
+        setTimeout(function () { ready = true; }, 9000); // never hold the page hostage to a slow extra
+        (function tick() {
+          var t = performance.now() - t0, b = window.__boot;
+          if (b && b.ready) ready = true;
+          var target = skipped || (ready && t > 1600) ? 100 : b ? 12 + 80 * (b.done / b.total) : Math.min(12, t / 60);
+          shown = skipped ? 100 : Math.min(target, shown + Math.min(50, t - last) * 0.04); // 40%/s, frame-rate independent: each word gets ~0.63 s
+          last = t;
+          var p = Math.min(3, Math.floor(shown / 25));
+          if (p !== phase) {
+            phase = p;
+            w.textContent = PHASES[p][0];
+            msg.textContent = PHASES[p][1];
+            w.style.animation = "none";
+            void w.offsetWidth; // restart the rise for the new word
+            w.style.animation = "";
+          }
+          n.textContent = (shown < 10 ? "0" : "") + Math.floor(shown);
+          box.style.setProperty("--boot", shown / 100); // scoped to the overlay: on <html> it would restyle the whole page every frame
+          if (shown >= 100) end();
+          else requestAnimationFrame(tick);
+        })();
+      })();
+    </script>
+    <div id="root"><main class="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6">
+      <p class="font-display text-base tracking-[0.04em] text-muted-foreground"><span class="text-primary">Captain's log</span> · off the chart</p>
+      <h1 class="mt-4 text-[clamp(2.25rem,5vw+1rem,3.5rem)] font-display font-normal leading-[1.05] tracking-[0.01em]">Page not found</h1>
+      <p class="mt-2 font-display text-2xl">Lost at sea</p>
+      <p class="mt-4 text-muted-foreground">The page you're looking for doesn't exist or has moved. The Log Pose points back to port.</p>
+      <p class="mt-8"><a href="/" class="inline-flex min-h-[44px] items-center rounded-md bg-primary px-5 font-display text-[15px] font-normal tracking-[0.04em] text-primary-foreground hover:opacity-90">Back to home</a></p>
+      <div class="relative mt-10 h-24 overflow-hidden" aria-hidden="true"><svg viewBox="-12 -14 24 24" class="absolute bottom-5 left-[40%] block w-14 -rotate-6"><g stroke-linejoin="round" stroke-linecap="round"><line x1="0" y1="-11" x2="0" y2="5" stroke="hsl(var(--foreground))" stroke-width="1.6"></line><path d="M1 -11 h7 l-2 2 l2 2 h-7 Z" fill="hsl(var(--signal))"></path><path d="M-8 -8 Q0 -10 8 -8 Q9 -3 8 2 Q0 0 -8 2 Q-9 -3 -8 -8 Z" fill="#f4e7c4" stroke="hsl(var(--foreground))" stroke-width="1.2"></path><path d="M-5 -2.5 Q0 -4 5 -2.5" fill="none" stroke="#C8372D" stroke-width="1.6"></path><path d="M-11 5 H11 L8 10 Q0 12 -8 10 Z" fill="#8B5A2B" stroke="hsl(var(--foreground))" stroke-width="1.2"></path></g></svg><svg viewBox="0 0 1000 60" preserveAspectRatio="none" class="pointer-events-none block w-full absolute inset-x-0 bottom-0 h-14" aria-hidden="true" focusable="false"><g class="gl-wave-back"><path d="M0 26 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 q25 -6 50 0 t50 0 V60 H0 Z" fill="hsl(var(--sea) / 0.22)"></path></g><g class="gl-wave-front"><path d="M0 38 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 q25 -8 50 0 t50 0 V60 H0 Z" fill="hsl(var(--sea) / 0.4)"></path></g></svg></div>
+    </main></div>
+  </body>
+</html>
