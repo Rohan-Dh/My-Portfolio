@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { wrap } from "@/lib/layout";
 import SandField from "./SandField";
+import SectionTransition from "./SectionTransition";
 
 const DECK_SEEDS = [
   [0.22, 0.7, 0.9, 0.003, -0.003],
@@ -13,7 +14,7 @@ interface Props {
   title: string;
   eyebrow: string;
   children: ReactNode;
-  /** Skip layout/paint of the section while off-screen (content-visibility). Off for a section that owns a fixed-position child or overflows its box. */
+  /** Defer offscreen layout; disable for a section with viewport-fixed children. */
   cv?: boolean;
   /** Harbour band with a wave edge: deeper parchment by day, navy by night (follows the theme). */
   deck?: boolean;
@@ -25,16 +26,16 @@ const Section = ({ id, title, eyebrow, children, cv = true, deck = false, aside 
   <section
     id={id}
     aria-labelledby={`${id}-h`}
-    className={`relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " deck wave-edge select-none" : cv ? " cv" : ""}`}
+    data-chapter={id}
+    className={`chapter-section relative scroll-mt-10 py-14 md:py-[72px] lg:py-24${deck ? " deck wave-edge select-none" : cv ? " cv" : ""}`}
   >
     {deck && (
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <SandField seeds={DECK_SEEDS} />
       </div>
     )}
-    {/* sec-body: scroll-linked rise/fade between sections (CSS only, see .sec-body). No transform when the section owns a fixed child (cv off). */}
-    <div className={`${deck ? `${wrap} cv relative` : wrap} sec-body${cv ? "" : " sec-fade"}`}>
-      <div data-reveal="wipe" className="wipe mb-8" aria-hidden />
+    <div className={`${deck ? `${wrap} cv relative` : wrap}`}>
+      <SectionTransition id={id} />
       <div className={aside ? "grid gap-10 lg:grid-cols-2" : undefined}>
         <div>
       <p className="eyebrow mb-3" aria-hidden>

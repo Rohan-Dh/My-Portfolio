@@ -1,0 +1,192 @@
+/* Shore-leave notebook: 21st.dev-inspired bento cards with original CSS/SVG scenes. */
+.shore-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:-12px 0 32px; }
+.shore-intro > p { font:400 clamp(1.8rem,3.4vw,2.7rem)/1.08 "IM Fell English",Georgia,serif; }
+.shore-intro > p > span { color:hsl(var(--muted-foreground)); }
+.shore-intro > div { text-align:right; }
+.shore-intro > div > span { color:hsl(var(--primary-strong)); font:9px/1.5 "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+.shore-intro > div > p { margin-top:7px; color:hsl(var(--muted-foreground)); font-size:16px; }
+.shore-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:18px; align-items:stretch; }
+.shore-cell { min-width:0; perspective:1100px; }
+.shore-terminal { grid-column:1/8; grid-row:1; }
+.shore-keyboard { grid-column:8/13; grid-row:1; }
+.shore-ship { grid-column:1/7; grid-row:2/4; }
+.shore-bike { grid-column:7/10; grid-row:2; }
+.shore-sparkles { grid-column:10/13; grid-row:2; }
+.shore-github { grid-column:7/13; grid-row:3; }
+.shore-card { position:relative; display:flex; flex-direction:column; min-width:0; height:100%; min-height:280px; overflow:hidden; border:1px solid hsl(var(--input) / .55); border-radius:18px; background:hsl(var(--card)); color:hsl(var(--foreground)); box-shadow:0 8px 24px -18px hsl(var(--foreground) / .3); transform:rotateX(var(--shore-rx,0deg)) rotateY(var(--shore-ry,0deg)); transition:transform 280ms ease-out,border-color 250ms,box-shadow 250ms; }
+.shore-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(ellipse at var(--shore-gx,50%) var(--shore-gy,20%),hsl(var(--sand) / .14),transparent 60%); transition:opacity 250ms; }
+.shore-card:focus-within { border-color:hsl(var(--primary-strong) / .7); }
+.shore-card-top { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px 0; color:hsl(var(--muted-foreground)); font:9px/1.5 "JetBrains Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.shore-card-top > span:first-child { display:flex; align-items:center; gap:8px; }
+.shore-card-top svg { width:14px; height:14px; color:hsl(var(--primary-strong)); }
+.shore-visual { position:relative; min-height:0; }
+.shore-card-copy { position:relative; z-index:1; margin-top:auto; padding:18px 22px 22px; }
+.shore-card-copy > h3 { font:400 clamp(1.35rem,2.2vw,1.8rem)/1.1 "IM Fell English SC",Georgia,serif; }
+.shore-card-copy > p { max-width:55ch; margin-top:8px; color:hsl(var(--muted-foreground)); font-size:15px; line-height:1.5; }
+.shore-actions { margin-top:12px; }
+.shore-text-action { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 0; border-radius:5px; font-size:14px; color:hsl(var(--primary-strong)); }
+.shore-text-action svg { flex:none; width:15px; height:15px; }
+.shore-text-action:hover { text-decoration:underline; text-underline-offset:5px; }
+.shore-layout-picker { display:inline-flex; align-items:center; gap:4px; padding:3px; border:1px solid hsl(var(--border)); border-radius:9px; background:hsl(var(--background) / .6); }
+.shore-layout-picker > button { min-height:44px; min-width:68px; padding:0 12px; border-radius:6px; font-size:14px; color:hsl(var(--muted-foreground)); transition:background-color 200ms,color 200ms; }
+.shore-layout-picker > button[aria-pressed="true"] { color:hsl(var(--primary-foreground)); background:hsl(var(--primary)); box-shadow:0 2px 6px #0002; }
+/* An illustrated tiling desktop, independent of the machine's actual configuration. */
+.shore-terminal > .shore-card { background:linear-gradient(150deg,hsl(var(--sea) / .09),transparent 65%),hsl(var(--card)); }
+.shore-desktop { position:relative; width:calc(100% - 44px); height:215px; margin:20px 22px 0; overflow:hidden; border:1px solid #a3b3b551; border-radius:11px; background:#102332; box-shadow:0 12px 24px -18px #000b; color:#e4dac6; }
+.shore-desktop-bar { display:flex; align-items:center; justify-content:space-between; padding:8px 12px; background:#0a1925; color:#a9bbb8; font:8px/1 "JetBrains Mono",monospace; }
+.shore-desktop-bar > span:last-child { color:#d9b871; letter-spacing:4px; }
+.shore-desktop-area { position:absolute; inset:36px 12px 36px; }
+.shore-window { position:absolute; overflow:hidden; background:#182e3e; border:1px solid #d4b27350; border-radius:6px; box-shadow:0 4px 12px #0002; transition:left 400ms cubic-bezier(.22,1,.36,1),top 400ms cubic-bezier(.22,1,.36,1),width 400ms cubic-bezier(.22,1,.36,1),height 400ms cubic-bezier(.22,1,.36,1),opacity 250ms; }
+.shore-window > span { display:flex; align-items:center; gap:5px; padding:5px 7px; color:#c6c9bc; background:#0c1d2b; font:7px/1 "JetBrains Mono",monospace; }
+.shore-window > span > i { width:4px; height:4px; border-radius:50%; background:#d4b273; }
+.shore-window pre { position:relative; padding:10px; font:8px/1.4 "JetBrains Mono",monospace; color:#b2c8ba; }
+.shore-window pre > b { font-weight:400; color:#eac57a; }
+.shore-terminal-cursor { display:inline-block; width:5px; height:9px; margin-left:3px; background:#eac57a; }
+.shore-window p { padding:8px; font:8px/1.7 "JetBrains Mono",monospace; color:#b9c7bd; }
+.shore-window-terminal { left:0; top:0; width:55%; height:100%; }
+.shore-window-editor { left:57%; top:0; width:43%; height:55%; }
+.shore-window-files { left:57%; top:59%; width:43%; height:41%; }
+.shore-code-lines { display:grid; gap:6px; padding:10px; }
+.shore-code-lines > i { height:3px; width:74%; border-radius:2px; background:#7faaa8; }
+.shore-code-lines > i:nth-child(2n) { width:55%; margin-left:12%; background:#d7ae6e; }
+.shore-code-lines > i:nth-child(3) { width:83%; }
+.shore-desktop[data-layout="stacked"] .shore-window-terminal { left:0; top:0; width:64%; height:81%; z-index:3; }
+.shore-desktop[data-layout="stacked"] .shore-window-editor { left:25%; top:10%; width:64%; height:81%; z-index:2; }
+.shore-desktop[data-layout="stacked"] .shore-window-files { left:36%; top:19%; width:64%; height:81%; z-index:1; }
+.shore-desktop[data-layout="focus"] .shore-window-terminal { left:9%; top:0; width:82%; height:100%; z-index:3; }
+.shore-desktop[data-layout="focus"] .shore-window-editor { left:75%; width:25%; opacity:.15; }
+.shore-desktop[data-layout="focus"] .shore-window-files { left:0; top:0; width:25%; height:100%; opacity:.15; }
+.shore-desktop[data-layout="focus"] .shore-window-editor > *,
+.shore-desktop[data-layout="focus"] .shore-window-files > * { visibility:hidden; }
+.shore-desktop-dock { position:absolute; bottom:6px; left:50%; display:flex; align-items:center; gap:12px; padding:5px 10px; transform:translateX(-50%); border:1px solid #93a7aa3b; border-radius:6px; background:#1b3443; }
+.shore-desktop-dock svg { width:12px; height:12px; color:#cfbf9a; }
+.shore-desktop-dock > span { font:8px/1 "JetBrains Mono",monospace; color:#d9b871; }
+/* Switches and keycaps: the lighting button changes a real, visible scene state. */
+.shore-keyboard-scene { --key-light:42 88% 55%; position:relative; display:grid; place-items:center; min-height:215px; padding:46px 22px 24px; background:radial-gradient(ellipse at 50% 60%,hsl(var(--key-light) / .15),transparent 66%); }
+.shore-keyboard-scene[data-lighting="1"] { --key-light:196 85% 55%; }
+.shore-keyboard-scene[data-lighting="2"] { --key-light:8 82% 65%; }
+.shore-switch-label { position:absolute; top:22px; left:22px; color:hsl(var(--muted-foreground)); font:8px/1.5 "JetBrains Mono",monospace; letter-spacing:.04em; }
+.shore-keyboard-scene > .shore-keyboard-board { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; width:min(100%,295px); padding:12px; border:1px solid hsl(var(--input)); border-radius:12px; background:hsl(var(--cap-edge)); box-shadow:0 10px 0 hsl(var(--plank-edge)),0 20px 30px -14px hsl(var(--key-light) / .5); transform:perspective(650px) rotateX(22deg) rotateZ(-5deg); transition:box-shadow 350ms; }
+.shore-keyboard-board > span { display:grid; place-items:center; min-height:29px; border:1px solid hsl(var(--key-light) / .7); border-radius:5px; background:linear-gradient(hsl(var(--cap)),hsl(var(--plank))); color:hsl(var(--tty-fg)); font:10px/1 "JetBrains Mono",monospace; box-shadow:0 3px 0 hsl(var(--plank-edge)),inset 0 -2px 8px hsl(var(--key-light) / .16); transition:transform 200ms,box-shadow 300ms,border-color 300ms; }
+.shore-keyboard-board > .shore-spacebar { grid-column:2/5; font-size:8px; letter-spacing:.1em; }
+/* Original motorcycle sketch; no model, ownership claim, or invented specifications. */
+.shore-motorcycle-scene { position:relative; padding:42px 16px 0; color:hsl(var(--foreground)); background:radial-gradient(ellipse at 60% 60%,hsl(var(--signal) / .12),transparent 70%); }
+.shore-scene-note { position:absolute; top:22px; left:22px; font:8px/1.5 "JetBrains Mono",monospace; color:hsl(var(--muted-foreground)); }
+.shore-motorcycle-scene > svg { display:block; width:100%; height:145px; }
+.shore-bike-wheel { transform-box:fill-box; transform-origin:center; }
+.shore-bike-wheel > circle:first-child { stroke-width:6px; }
+.shore-bike-wheel > circle:nth-child(2), .shore-bike-wheel > path { opacity:.4; stroke-width:1.2px; }
+.shore-bike-tank { fill:hsl(var(--signal) / .65); stroke:hsl(var(--foreground)); }
+.shore-road { stroke:hsl(var(--input)); stroke-width:1px; stroke-dasharray:8 7; }
+/* Branch diagram is illustrative, not a contribution or activity chart. */
+.shore-open-source-scene { padding:4px 22px 0; }
+.shore-open-source-scene > svg { width:100%; height:98px; overflow:visible; }
+.shore-branch-path { stroke:hsl(var(--primary-strong)); stroke-width:1.5px; }
+.shore-open-source-scene circle { fill:hsl(var(--card)); stroke:hsl(var(--primary-strong)); stroke-width:2px; }
+.shore-open-source-scene > span { color:hsl(var(--muted-foreground)); font:8px/1.5 "JetBrains Mono",monospace; letter-spacing:.06em; }
+.shore-github .shore-card { min-height:0; background:linear-gradient(130deg,hsl(var(--sea) / .07),transparent),hsl(var(--card)); }
+.shore-github .shore-card-copy { padding-top:14px; }
+.shore-github .shore-card-copy > h3 { font-size:26px; }
+.shore-github .shore-card-copy > p { font-size:14px; }
+.shore-github .shore-actions { margin-top:5px; }
+/* A small constellation for experiments and new tools. */
+.shore-exploration-scene { position:relative; height:187px; color:hsl(var(--primary-strong)); background:radial-gradient(circle at 50% 47%,hsl(var(--sea) / .11),transparent 64%); }
+.shore-orbit { position:absolute; left:50%; top:47%; width:124px; height:124px; transform:translate(-50%,-50%); border:1px dashed hsl(var(--input) / .5); border-radius:50%; }
+.shore-orbit-two { width:82px; height:82px; border-style:solid; opacity:.45; }
+.shore-explore-core { position:absolute; left:50%; top:47%; display:grid; place-items:center; width:46px; height:46px; transform:translate(-50%,-50%) rotate(-10deg); border:1px solid hsl(var(--input) / .6); border-radius:12px; background:hsl(var(--card)); box-shadow:0 6px 18px -8px hsl(var(--primary) / .4); }
+.shore-explore-core > svg { width:24px; height:24px; }
+.shore-orbit-node { position:absolute; display:grid; place-items:center; width:28px; height:28px; border:1px solid hsl(var(--input) / .45); border-radius:8px; background:hsl(var(--card)); font:9px/1 "JetBrains Mono",monospace; }
+.shore-orbit-node svg { width:14px; height:14px; }
+.shore-orbit-ai { left:calc(50% - 65px); top:32px; }
+.shore-orbit-terminal { left:calc(50% + 42px); top:70px; }
+.shore-orbit-cpu { left:calc(50% - 34px); top:124px; }
+.shore-explore-label { position:absolute; bottom:0; left:0; width:100%; text-align:center; color:hsl(var(--muted-foreground)); font:8px/1.5 "JetBrains Mono",monospace; }
+/* Original maritime postcard; existing ship artwork stays original too. */
+.shore-ship > .shore-card { --foreground:40 40% 90%; --muted-foreground:40 16% 74%; --primary-strong:42 90% 65%; --input:210 23% 43%; --sea:204 62% 47%; --signal:8 80% 66%; --card:40 42% 89%; color:#eee3ce; background:#102332; background-image:radial-gradient(ellipse at 20% 70%,#2f657f51,transparent 65%),radial-gradient(#cfb77519 1px,transparent 1px); background-size:auto,24px 24px; }
+.shore-ship .shore-card-top { color:#c5b89b; }
+.shore-ship .shore-card-top svg { color:#e7c67b; }
+.shore-ship .shore-visual { flex:1; min-height:260px; }
+.shore-voyage-scene { position:absolute; inset:0; overflow:hidden; }
+.shore-voyage-chart { position:absolute; inset:0; width:100%; height:100%; color:#dbc086; stroke:currentColor; stroke-width:1px; opacity:.38; }
+.shore-voyage-coordinate { position:absolute; top:24px; left:22px; max-width:17ch; font:400 clamp(1.7rem,3vw,2.5rem)/1.1 "IM Fell English SC",Georgia,serif; color:#eee3ce; }
+.shore-voyage-scene > .gl { position:absolute; left:-30%; bottom:0; width:160%; min-height:180px; max-height:240px; }
+.shore-ship .shore-card-copy { padding-top:12px; }
+.shore-ship .shore-card-copy > h3 { font-size:36px; }
+.shore-ship .shore-card-copy > p { color:#c7c4b9; max-width:43ch; }
+.shore-voyage-stamp { display:inline-flex; padding:8px 12px; border:1px dashed #c7ac6e70; color:#e7c67b; border-radius:5px; font:9px/1.4 "JetBrains Mono",monospace; letter-spacing:.04em; }
+/* Light mode gives the illustrations their own daytime palette, including the display and voyage. */
+:root:not(.dark) .shore-desktop { color:hsl(var(--foreground)); background:hsl(var(--muted) / .8); border-color:hsl(var(--input) / .4); box-shadow:0 10px 24px -18px hsl(var(--foreground) / .35); }
+:root:not(.dark) .shore-desktop-bar { color:hsl(var(--muted-foreground)); background:hsl(var(--card)); border-bottom:1px solid hsl(var(--border)); }
+:root:not(.dark) .shore-desktop-bar > span:last-child { color:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-window { background:hsl(var(--card)); border-color:hsl(var(--input) / .4); box-shadow:0 3px 10px hsl(var(--foreground) / .06); }
+:root:not(.dark) .shore-window > span { color:hsl(var(--foreground)); background:hsl(var(--muted) / .65); }
+:root:not(.dark) .shore-window > span > i { background:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-window pre,
+:root:not(.dark) .shore-window p { color:hsl(var(--muted-foreground)); }
+:root:not(.dark) .shore-window pre > b { color:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-terminal-cursor { background:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-code-lines > i { background:hsl(var(--primary) / .6); }
+:root:not(.dark) .shore-code-lines > i:nth-child(2n) { background:hsl(var(--signal) / .55); }
+:root:not(.dark) .shore-desktop-dock { background:hsl(var(--card)); border-color:hsl(var(--input) / .4); }
+:root:not(.dark) .shore-desktop-dock svg,
+:root:not(.dark) .shore-desktop-dock > span { color:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-keyboard-scene { --key-light:38 65% 42%; }
+:root:not(.dark) .shore-keyboard-scene[data-lighting="1"] { --key-light:196 75% 38%; }
+:root:not(.dark) .shore-keyboard-scene[data-lighting="2"] { --key-light:8 68% 48%; }
+:root:not(.dark) .shore-keyboard-board { background:hsl(var(--muted)); border-color:hsl(var(--input) / .5); box-shadow:0 8px 0 hsl(var(--border)),0 18px 28px -16px hsl(var(--key-light) / .25); }
+:root:not(.dark) .shore-keyboard-board > span { color:hsl(var(--foreground)); background:linear-gradient(hsl(42 60% 98%),hsl(var(--card))); border-color:hsl(var(--key-light) / .55); box-shadow:0 3px 0 hsl(var(--border)),inset 0 -2px 6px hsl(var(--key-light) / .065); }
+:root:not(.dark) .shore-ship > .shore-card {
+  --foreground:inherit; --muted-foreground:inherit; --primary-strong:inherit; --input:inherit; --sea:inherit; --signal:inherit; --card:inherit;
+  color:hsl(var(--foreground)); background-color:hsl(var(--card));
+  background-image:radial-gradient(ellipse at 20% 70%,hsl(var(--sea) / .1),transparent 65%),radial-gradient(hsl(var(--input) / .13) 1px,transparent 1px);
+}
+:root:not(.dark) .shore-ship .shore-card-top { color:hsl(var(--muted-foreground)); }
+:root:not(.dark) .shore-ship .shore-card-top svg { color:hsl(var(--primary-strong)); }
+:root:not(.dark) .shore-voyage-chart { color:hsl(var(--primary-strong)); opacity:.3; }
+:root:not(.dark) .shore-voyage-coordinate { color:hsl(var(--foreground)); }
+:root:not(.dark) .shore-ship .shore-card-copy > p { color:hsl(var(--muted-foreground)); }
+:root:not(.dark) .shore-voyage-stamp { color:hsl(var(--primary-strong)); border-color:hsl(var(--input) / .55); background:hsl(var(--card) / .6); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ html:not(.motion-off) .shore-card:hover::after { opacity:1; }
+ html:not(.motion-off) .shore-card:hover { border-color:hsl(var(--primary-strong) / .65); box-shadow:0 18px 36px -26px hsl(var(--foreground) / .5); }
+ html:not(.motion-off) .shore-keyboard-scene:hover .shore-keyboard-board > span:nth-child(7), html:not(.motion-off) .shore-keyboard-scene:hover .shore-keyboard-board > span:nth-child(9) { transform:translateY(3px); box-shadow:0 0 0 hsl(var(--plank-edge)); }
+ html:not(.motion-off) .shore-bike .shore-card:hover .shore-bike-wheel { animation:shore-wheel 1100ms ease-out; }
+ html:not(.motion-off) .shore-sparkles .shore-card:hover .shore-explore-core { transform:translate(-50%,-50%) rotate(10deg); transition:transform 500ms; }
+}
+@keyframes shore-wheel { to { rotate:360deg; } }
+@media (max-width:1023px) {
+ .shore-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+ .shore-terminal,.shore-keyboard,.shore-ship,.shore-bike,.shore-sparkles,.shore-github { grid-column:auto; grid-row:auto; }
+ .shore-terminal { grid-column:1/-1; }
+ .shore-ship { grid-column:1; grid-row:2/4; }
+ .shore-keyboard { grid-column:2; grid-row:2; }
+ .shore-bike { grid-column:2; grid-row:3; }
+ .shore-github { grid-column:2; }
+ .shore-card-copy { padding:18px; }
+ .shore-card-top { padding:18px 18px 0; }
+ .shore-github .shore-card-copy > h3 { font-size:26px; }
+}
+@media (max-width:600px) {
+ .shore-intro { align-items:flex-start; flex-direction:column; gap:18px; margin-bottom:24px; }
+ .shore-intro > div { text-align:left; }
+ .shore-intro > div > p { font-size:15px; }
+ .shore-grid { display:flex; flex-direction:column; gap:16px; }
+ .shore-card { min-height:0; }
+ .shore-card-copy > h3 { font-size:27px; }
+ .shore-desktop { height:210px; margin:18px 16px 0; width:calc(100% - 32px); }
+ .shore-desktop-area { inset:36px 9px 36px; }
+ .shore-window pre { padding:8px; font-size:7px; }
+ .shore-window p { font-size:7px; }
+ .shore-card-copy { padding:18px 20px 20px; }
+ .shore-card-top { padding:18px 20px 0; }
+ .shore-layout-picker > button { min-width:70px; }
+ .shore-ship .shore-visual { flex:none; height:290px; min-height:0; }
+ .shore-voyage-coordinate { font-size:32px; max-width:14ch; }
+ .shore-keyboard-scene { min-height:220px; }
+ .shore-motorcycle-scene > svg { height:170px; }
+ .shore-exploration-scene { height:190px; }
+ .shore-card-copy > p { font-size:15px; }
+}
+@media (prefers-reduced-motion:reduce) { .shore-card { transform:none; } .shore-card::after { display:none; } }
+html.motion-off .shore-card { transform:none; }
+html.motion-off .shore-card::after { display:none; }

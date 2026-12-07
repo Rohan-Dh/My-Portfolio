@@ -20,6 +20,9 @@ const notFoundBody = `<main class="mx-auto flex min-h-screen max-w-[640px] flex-
       ${renderLostAtSea()}
     </main>`;
 const notFound = template
+  .replace(/\s*\/\/ intro-enable:start[\s\S]*?\/\/ intro-enable:end/, "")
+  .replace(/\s*<!--intro-style:start-->[\s\S]*?<!--intro-style:end-->/, "")
+  .replace(/\s*<!--intro:start-->[\s\S]*?<!--intro:end-->/, "")
   .replace(/<title>[\s\S]*?<\/title>/, "<title>Page not found — Rohan Dhungana</title>")
   .replace(/<meta name="description"[^>]*>/, '<meta name="robots" content="noindex" />')
   .replace(/\s*<link rel="canonical"[^>]*>/, "")

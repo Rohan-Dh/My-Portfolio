@@ -20,9 +20,9 @@ const Odometer = ({ value }: { value: string }) => {
     return () => io.disconnect();
   }, [motion]);
 
-  if (!motion) return <span ref={ref}>{value}</span>;
+  if (!motion) return <span ref={ref} className="inline-block min-h-[1.25em] leading-[1.25]">{value}</span>;
   return (
-    <span ref={ref}>
+    <span ref={ref} className="inline-block min-h-[1.25em] leading-[1.25]">
       <span className="sr-only">{value}</span>
       <span aria-hidden className="inline-flex">
         {[...value].map((c, i) =>

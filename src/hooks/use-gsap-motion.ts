@@ -1,6 +1,7 @@
 import { useEffect, type DependencyList } from "react";
 import { loadGsap } from "@/lib/gsap-lazy";
 import { useMotionPref } from "./use-motion-pref";
+import { whenNavigationSettled } from "@/lib/navigation";
 
 type Core = Awaited<ReturnType<typeof loadGsap>>;
 type Cond = { fine: boolean; coarse: boolean };
@@ -15,7 +16,8 @@ export function useMotionEffect(setup: (g: Core, c: Cond) => void | (() => void)
     if (!motion) return;
     let dead = false;
     let revert = () => {};
-    loadGsap().then((g) => {
+    loadGsap().then(async (g) => {
+      await whenNavigationSettled();
       if (dead) return;
       const mm = g.gsap.matchMedia();
       // Reduced motion is already handled by useMotionPref (OS setting + toggle), so only pointer conditions here.

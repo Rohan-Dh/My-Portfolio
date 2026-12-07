@@ -1,58 +1,39 @@
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { useRef } from "react";
+import { ArrowDownRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
-import { wrap } from "@/lib/layout";
-import PortraitLens from "./PortraitLens";
+import SignalPortrait from "./SignalPortrait";
 import RoleCycler from "./RoleCycler";
-import CtaLink from "./CtaLink";
-import SeaBackdrop from "./SeaBackdrop";
+import "./Hero.css";
 
-const cta = "relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-5 font-display text-[15px] font-normal tracking-[0.04em] transition-[opacity,transform] active:scale-[0.98] md:min-h-[44px]";
-
-const Hero = () => (
+const Hero = () => {
+  const hero = useRef<HTMLDivElement>(null);
+  return (
   <section id="top" aria-labelledby="top-h">
-    <div className="hero-static relative overflow-x-clip">
-    <SeaBackdrop />
-    <div className={`${wrap} relative pb-14 pt-20 md:pb-[72px] lg:pb-24 lg:pt-28`}>
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 lg:min-h-[min(calc(100svh-12rem),720px)]">
-        <div className="min-w-0 [container-type:inline-size] lg:col-span-7">
-          <p className="mb-4 font-display text-[16px] tracking-[0.05em] text-muted-foreground" aria-hidden>
-            <span className="text-primary-strong">Captain's log</span> · {profile.location}<span className="caret" />
-          </p>
-          <h1 id="top-h" className="text-[clamp(2.75rem,9vw+0.5rem,8.5rem)] font-display font-normal leading-[0.95] tracking-[0.01em] lg:whitespace-nowrap lg:text-[clamp(3rem,11.5cqi,8.5rem)]">
-            <span className="h1-line">
-              <span className="block lg:inline">Rohan</span> <span className="block lg:inline">Dhungana</span>
-            </span>
+    <div ref={hero} className="hero-static hero-editorial">
+      <SignalPortrait hero={hero} />
+      <div className="hero-copy-wrap">
+        <div className="hero-copy">
+          <p className="hero-kicker" aria-hidden="true"><span>Captain's log</span><i />{profile.location}</p>
+          <h1 id="top-h" className="hero-name">
+            <span className="hero-first-name">{profile.name.split(" ")[0]}</span>{" "}
+            <span className="hero-last-name">{profile.name.split(" ").slice(1).join(" ")}</span>
           </h1>
-          <RoleCycler />
-          <p className="mt-5 max-w-[52ch] text-[1.35rem] leading-relaxed text-muted-foreground">{profile.pitch}</p>
-          <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-base">
-            <li>Nest Nepal (NestSMS) · since Feb 2026</li>
-            <li>{profile.location}</li>
-            <li>
-              <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 bg-signal/5 px-3 py-1 font-display text-[14px] font-normal tracking-[0.05em] text-signal">
-                <span aria-hidden>●</span> {profile.status}
-              </span>
-            </li>
+          <div className="hero-role"><RoleCycler /></div>
+          <p className="hero-pitch">{profile.pitch}</p>
+          <ul className="hero-details">
+            <li>{profile.company} ({profile.product}) · since {profile.joined}</li>
+            <li className="hero-availability"><span aria-hidden="true" />{profile.status}</li>
           </ul>
-          <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
-            <CtaLink tone="primary" href={profile.resume} download className={`${cta} btn-rope hover:opacity-90 md:flex-1 lg:flex-none`}>
-              <Download className="h-4 w-4" aria-hidden /> Download résumé
-            </CtaLink>
-            <a href={`mailto:${profile.email}`} className={`${cta} btn-rope border-2 border-input hover:border-primary md:flex-1 lg:flex-none`}>
-              <Mail className="h-4 w-4" aria-hidden /> Email
-            </a>
-            <a href="#projects" className={`${cta} group hover:text-primary-strong md:w-full lg:w-auto`}>
-              Explore work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </a>
+          <div className="hero-actions">
+            <a href={profile.resume} download className="hero-button hero-button-primary"><Download aria-hidden="true" />Download résumé<ArrowUpRight aria-hidden="true" /></a>
+            <a href={`mailto:${profile.email}`} className="hero-button hero-button-secondary"><Mail aria-hidden="true" />Email<ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
-        <div className="poster-tilt lg:col-span-5">
-          <PortraitLens />
-        </div>
       </div>
-    </div>
+      <a href="#projects" className="hero-work-link">Explore work<ArrowDownRight aria-hidden="true" /></a>
     </div>
   </section>
-);
+  );
+};
 
 export default Hero;

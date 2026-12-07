@@ -1,13 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useEnhance } from "@/hooks/use-enhance";
 import type { ClickSparkHandle } from "./bits/ClickSpark";
+import ErrorBoundary from "./ErrorBoundary";
 
 const ClickSpark = lazy(() => import("./bits/ClickSpark"));
 
 /** The single pointer effect: gold sparks at the click point. A viewport-fixed, click-through layer, so the page tree is never wrapped or remounted and clicks are never touched. */
 const SparkOverlay = () => {
   const { ui } = useEnhance();
-  return ui ? <Layer /> : null;
+  return ui ? <ErrorBoundary fallback={null}><Layer /></ErrorBoundary> : null;
 };
 
 const Layer = () => {

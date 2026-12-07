@@ -32,6 +32,9 @@ const StackWheel = ({ motion }: { motion: boolean }) => {
   const [drag, setDrag] = useState<number | null>(null); // live extra rotation (deg) while dragging
   const [user, setUser] = useState(false); // announce changes only when the visitor caused them
   const root = useRef<HTMLDivElement>(null);
+  const dragValue = useRef(0);
+  const dragFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
   const hold = useRef({ hover: false, x: 0, r: 1, moved: false, down: false, last: 0 }); // last: most recent user turn (autoplay waits 5 s)
   const active = mod(turn);
   const t = stackIcons[active];
@@ -55,7 +58,10 @@ const StackWheel = ({ motion }: { motion: boolean }) => {
     io.observe(el);
     if (motion)
       id = window.setInterval(() => {
-        if (visible && !document.hidden && !hold.current.hover && !hold.current.down && Date.now() - hold.current.last > 5000 && !el.querySelector(":focus-visible")) setTurn((v) => v + 1); // keyboard focus pauses it; a mouse click doesn't
+        if (visible && !document.hidden && !hold.current.hover && !hold.current.down && Date.now() - hold.current.last > 5000 && !el.matches(":focus-visible") && !el.querySelector(":focus-visible")) {
+          setUser(false);
+          setTurn((v) => v + 1);
+        } // keyboard focus pauses it; a mouse click doesn't
       }, 3200);
     return () => {
       io.disconnect();
@@ -75,19 +81,27 @@ const StackWheel = ({ motion }: { motion: boolean }) => {
     if (!hold.current.moved) {
       if (Math.abs(dx) < 5) return;
       hold.current.moved = true;
+      setDrag(0);
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     }
-    setDrag((dx / hold.current.r) * (180 / Math.PI)); // the rim follows the hand
+    dragValue.current = (dx / hold.current.r) * (180 / Math.PI);
+    dragFrame.current ||= requestAnimationFrame(() => {
+      dragFrame.current = 0;
+      root.current?.style.setProperty("--drag", `${dragValue.current}deg`);
+    });
   };
-  const up = () => {
+  const up = (cancel = false) => {
     hold.current.down = false;
-    if (drag === null) return;
-    const steps = Math.round(drag / STEP);
+    if (!hold.current.moved) return;
+    cancelAnimationFrame(dragFrame.current);
+    dragFrame.current = 0;
+    root.current?.style.setProperty("--drag", "0deg");
+    const steps = cancel ? 0 : Math.round(dragValue.current / STEP);
     setDrag(null);
     if (steps) go(-steps); // dragging right brings tiles from the left to the top
   };
 
-  const rot = -turn * STEP + (drag ?? 0) + (intro ? -180 : 0);
+  const rot = -turn * STEP + (intro ? -180 : 0);
   return (
     <div
       ref={root}
@@ -102,8 +116,8 @@ const StackWheel = ({ motion }: { motion: boolean }) => {
       }}
       onPointerDown={down}
       onPointerMove={move}
-      onPointerUp={up}
-      onPointerCancel={up}
+      onPointerUp={() => up()}
+      onPointerCancel={() => up(true)}
       style={{ "--glow": glowOf(t.hex) } as CSSProperties}
     >
       <div className="wheel-glow pointer-events-none absolute inset-0" aria-hidden />

@@ -1,4 +1,6 @@
 # One Piece redesign — React Bits / 21st.dev interactive layer
+
+> Historical redesign record. Current architecture, supported tooling, performance behavior, and verification commands are documented in the root README. Component names and QA statuses below describe the original redesign.
 Status: approved
 Approved by owner 2026-11-30 with defaults: Q1 yes (one lazy gated ogl hero background), Q2 no (no motion/framer-motion), Q3 21st.dev optional (MCP now connected), Q4 designer decides.
 Slug: onepiece-redesign

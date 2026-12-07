@@ -1,5 +1,7 @@
 # Portfolio v2 — spec (PM spec, orchestrator-approved; defaults accepted). Recreated after scratchpad loss.
 
+> Historical redesign record. Current architecture, supported tooling, performance behavior, and verification commands are documented in the root README. Component names and QA statuses below describe the original redesign.
+
 Repo /home/dh_rohan/Work/My-Portfolio, branch `redesign` (v1 commit 157e9e9). Single prerendered page at `/`.
 Content source: `src/data/profile.ts` ONLY + confirmed facts. Owner rejected v1 as too plain; v2 = creative, animated, interactive,
 many professional hover effects, attractive big footer (wordmark + CTA + columns + hover; inspired by surendraupreti.com.np, NOT copied —

@@ -19,6 +19,7 @@ const ProjectIndex = () => {
     const ul = list.current;
     const c = card.current;
     if (!fine || !ul || !c) return;
+    ul.classList.add("project-index-ready");
     const qx = gsap.quickTo(c, "x", { duration: 0.25, ease: "power3.out" });
     const qy = gsap.quickTo(c, "y", { duration: 0.25, ease: "power3.out" });
     const idx = (t: EventTarget | null) => {
@@ -49,6 +50,7 @@ const ProjectIndex = () => {
     ul.addEventListener("focusin", focusin);
     ul.addEventListener("focusout", focusout);
     return () => {
+      ul.classList.remove("project-index-ready");
       ul.removeEventListener("pointermove", move);
       ul.removeEventListener("pointerover", over);
       ul.removeEventListener("pointerout", out);

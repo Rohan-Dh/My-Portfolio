@@ -1,13 +1,14 @@
 import { SITE_URL, faq } from "@/data/profile";
 import Section from "./Section";
+import { serializeJsonLd } from "@/lib/seo";
 
 // One source: the same faq array drives the visible <details> and the FAQPage JSON-LD.
-const jsonLd = JSON.stringify({
+const jsonLd = serializeJsonLd({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": `${SITE_URL}/#faq`,
   mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-}).replace(/</g, "\\u003c");
+});
 
 const half = Math.ceil(faq.length / 2);
 
@@ -15,9 +16,9 @@ const Faq = () => {
   return (
     <Section id="faq" title="Most Frequently Asked" eyebrow="Questions from the crew">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <div data-reveal className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {[faq.slice(0, half), faq.slice(half)].map((items, col) => (
-          <div key={col} className="window">
+          <div key={col} data-reveal="signal" className="window">
             <div className="window-bar" aria-hidden>
               <i />
               <i />

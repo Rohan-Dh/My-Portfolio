@@ -1,4 +1,6 @@
 # Design — One Piece redesign ("Grand Line" v3: The Horizon)
+
+> Historical redesign record. Current architecture, supported tooling, performance behavior, and verification commands are documented in the root README. Component names and QA statuses below describe the original redesign.
 Status: approved
 Slug: onepiece-redesign · Branch: `onepiece` · Spec: `spec.md` (approved; Q1 yes, Q2 no, Q3 optional, Q4 designer decides)
 

@@ -1,104 +1,129 @@
-import { Code2, Compass, Database, LayoutTemplate, Server, Wrench } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Braces, Code2, Compass, Database, Layers3, LayoutTemplate, Network, Server, Wrench } from "lucide-react";
 import { skills } from "@/data/profile";
 import { stackIcons } from "@/data/stack-icons";
 import { evidenceFor } from "@/lib/skill-evidence";
 import { useSkill } from "@/lib/skill-context";
+import { useMotionPref } from "@/hooks/use-motion-pref";
+import { useSkillMagnet } from "@/hooks/use-skill-magnet";
+import AnimatedBeam from "./bits/AnimatedBeam";
+import CompassRose from "./CompassRose";
 import Section from "./Section";
+import "./SkillsExplorer.css";
 
-const groupIcon: Record<string, typeof Code2> = {
-  Languages: Code2,
-  Backend: Server,
-  "Data & queues": Database,
-  "Infra & tools": Wrench,
-  "Frontend (secondary)": LayoutTemplate,
-};
-// Skill name -> brand glyph (stack-icons names differ for a few). Near-black brands use the text colour so they read in dark mode.
+const categories = [
+  { group: "Backend", id: "backend", icon: Server, note: "The request starts here.", caption: "APIs & authentication" },
+  { group: "Data & queues", id: "data", icon: Database, note: "Store it. Queue it. Deliver it.", caption: "Persistence & background jobs" },
+  { group: "Infra & tools", id: "infra", icon: Wrench, note: "From a local shell to a live server.", caption: "Deployment & workflow" },
+  { group: "Languages", id: "languages", icon: Code2, note: "The foundations underneath.", caption: "Code & queries" },
+  { group: "Frontend (secondary)", id: "frontend", icon: LayoutTemplate, note: "The other side of the request.", caption: "A supporting toolkit" },
+];
 const alias: Record<string, string> = { "MySQL/MariaDB": "MySQL", "Linux (Arch)": "Linux", Django: "Django/DRF", "Django REST Framework": "Django/DRF" };
-const DARK = ["#000000", "#2D3748", "#003545", "#092E20"];
-const glyph = (name: string) => stackIcons.find((t) => t.name === (alias[name] ?? name) && t.d);
+const initials: Record<string, string> = { "REST APIs": "API", "JWT/OAuth 2.0": "JWT", "Django REST Framework": "DRF", "Tailwind CSS": "TW", "DNS (BIND)": "DNS", "SSL/TLS": "TLS", WebSockets: "WS", BullMQ: "BQ", TypeORM: "TO", Postman: "PM" };
+const total = skills.reduce((sum, category) => sum + category.items.length, 0);
+const selectionAliases = new Map([["Linux", "Linux (Arch)"], ["MySQL", "MySQL/MariaDB"], ["Django/DRF", "Django"]]);
 
-// Each skill is a keycap button. Selecting one lists where it shows up, matching tech/stack arrays only.
-const SkillsExplorer = () => {
-  const { skill, select } = useSkill();
-  const evidence = skill ? evidenceFor(skill) : [];
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView();
-  };
+function SkillGlyph({ name }: { name: string }) {
+  const brand = stackIcons.find((entry) => entry.name === (alias[name] ?? name) && entry.d);
+  return brand ? <svg viewBox="0 0 24 24" aria-hidden focusable="false"><path d={brand.d} /></svg> : <span aria-hidden>{initials[name] ?? name.slice(0, 2)}</span>;
+}
 
+const nodes = [
+  { name: "TypeScript", x: 78, y: 54, curve: -34 },
+  { name: "Node.js", x: 58, y: 150, curve: -28 },
+  { name: "PostgreSQL", x: 100, y: 246, curve: 48 },
+  { name: "Redis", x: 402, y: 54, curve: -34 },
+  { name: "Docker", x: 422, y: 150, curve: -28 },
+  { name: "BullMQ", x: 380, y: 246, curve: 48 },
+] as const;
+
+function StackMap({ skill }: { skill: string }) {
   return (
-    <Section id="skills" title="Skills" eyebrow="Arsenal">
-      <dl data-reveal className="grid gap-x-6 gap-y-8 md:grid-cols-2">
-        {skills.map((g) => (
-          <div key={g.group} className="shelf md:[&:last-child:nth-child(odd)]:col-span-2">
-            <dt className="shelf-head">
-              {(() => {
-                const Icon = groupIcon[g.group] ?? Code2;
-                return (
-                  <span aria-hidden className="shelf-medal">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                );
-              })()}
-              <span className="shelf-plate font-display">{g.group}</span>
-              <span aria-hidden className="shelf-count mono-label">
-                {String(g.items.length).padStart(2, "0")} aboard
-              </span>
-            </dt>
-            <dd>
-              <ul className="flex flex-wrap gap-2 pb-1">
-                {g.items.map((i) => {
-                  const n = evidenceFor(i).length;
-                  const ic = glyph(i);
-                  return (
-                    <li key={i}>
-                      <button
-                        type="button"
-                        className={`keycap rope-tag ${ic ? "has-ico" : ""}`}
-                        aria-pressed={skill === i}
-                        onClick={() => select(skill === i ? "" : i)}
-                        style={ic && !DARK.includes(ic.hex) ? ({ "--brand": ic.hex } as React.CSSProperties) : undefined}
-                      >
-                        {ic && (
-                          <svg aria-hidden viewBox="0 0 24 24" className="sk-ico">
-                            <path d={ic.d} />
-                          </svg>
-                        )}
-                        {i}
-                        {skill === i && n > 0 && (
-                          <span aria-hidden className="absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground px-1 font-display text-[12px] text-background">
-                            {n}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div role="status" className="skill-log mt-8 min-h-[3.5rem] rounded-md border border-l-4 border-border border-l-[hsl(var(--brass))] bg-card p-4">
-        <Compass aria-hidden className="h-5 w-5 shrink-0 text-primary-strong" />
-        {!skill && <p className="text-muted-foreground">Select a skill to see where it shows up.</p>}
-        {skill && evidence.length === 0 && <p>{skill}: listed skill, not tagged on a featured project.</p>}
-        {skill && evidence.length > 0 && (
-          <p>
-            <span className="mono-label mr-2">{skill} shows up in</span>
-            {evidence.map((e, i) => (
-              <span key={e.id}>
-                {i > 0 && ", "}
-                <a href={`#${e.id}`} onClick={go(e.id)} className="link-u font-display font-normal tracking-[0.02em] text-primary-strong">
-                  {e.label}
-                </a>
-              </span>
-            ))}
-          </p>
-        )}
+    <div className="skills-map" aria-hidden="true">
+      <svg viewBox="0 0 480 300" className="skills-map-lines" focusable="false">
+        <circle cx="240" cy="150" r="112" className="skills-map-orbit" />
+        <circle cx="240" cy="150" r="77" className="skills-map-orbit skills-map-orbit-inner" />
+        {nodes.map((node, index) => <AnimatedBeam key={node.name} from={[node.x, node.y]} to={[240, 150]} curvature={node.curve} delay={index * -0.65} />)}
+      </svg>
+      {nodes.map((node) => (
+        <div key={node.name} className="skills-map-node" data-active={skill === node.name} style={{ left: `${node.x / 4.8}%`, top: `${node.y / 3}%` }}>
+          <span className="skills-map-glyph"><SkillGlyph name={node.name} /></span>
+          <span className="skills-map-label">{node.name}</span>
+        </div>
+      ))}
+      <div className="skills-map-core"><CompassRose /><span>Backend</span></div>
+    </div>
+  );
+}
+
+function SkillEvidence({ skill }: { skill: string }) {
+  const evidence = evidenceFor(skill);
+  return (
+    <div className="skills-evidence-content" key={skill}>
+      {evidence.length > 0 ? <>
+        <p className="skills-evidence-caption">Find it in the work</p>
+        <ul className="skills-evidence-links">
+          {evidence.map((entry) => <li key={entry.id}><a href={`#${entry.id}`}><span>{entry.label}</span><ArrowUpRight aria-hidden /></a></li>)}
+        </ul>
+      </> : <p className="skills-no-evidence">Part of my toolkit. No featured work is tagged with this technology yet.</p>}
+    </div>
+  );
+}
+
+export default function SkillsExplorer() {
+  const { skill: selection, select } = useSkill();
+  const skill = selectionAliases.get(selection) ?? selection;
+  const { motion, fine } = useMotionPref();
+  const root = useRef<HTMLDivElement>(null);
+  const chart = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useSkillMagnet(root, motion && fine);
+  useEffect(() => {
+    const el = chart.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const count = skill ? evidenceFor(skill).length : 0;
+  const unlisted = !!skill && !skills.some((group) => group.items.includes(skill));
+  return (
+    <Section id="skills" title="Skills" eyebrow="The engine room">
+      <div className="skills-intro" data-reveal>
+        <p>A stack with a purpose.<br /><span>Built behind the scenes.</span></p>
+        <div><span className="skills-inventory">{total} technologies <i /> {String(categories.length).padStart(2, "0")} disciplines</span><p>Pick a technology. Follow it to the work.<ArrowDownRight aria-hidden /></p></div>
       </div>
+      <div ref={root} className="skills-workbench" data-running={motion && visible}>
+        <div ref={chart} className="skills-chart" data-unlisted={unlisted} data-reveal>
+          <div className="skills-chart-heading"><span><Network aria-hidden /> The connected stack</span><span className="skills-live-dot" aria-hidden /></div>
+          <StackMap skill={skill} />
+          <div className="skills-chart-copy"><span className="skills-chart-kicker">One request. Many moving parts.</span><p>Backend at the core.</p></div>
+          <div className="skills-inspector">
+            <div className="skills-inspector-top"><span><Compass aria-hidden /> Field notes</span>{skill && <button className="js-only" type="button" onClick={() => select("")} aria-label="Clear selected skill">Clear <span aria-hidden>×</span></button>}</div>
+            {skill ? <><div className="skills-selected"><span className="skills-selected-glyph"><SkillGlyph name={skill} /></span><div><span className="skills-selected-label">Selected technology</span><p>{skill}</p></div></div><div className="skills-desktop-evidence"><SkillEvidence skill={skill} /></div></> : <div className="skills-inspector-empty"><Layers3 aria-hidden /><p>Trace the tools to the work.<span>Choose a skill to explore the projects and experience behind it.</span></p></div>}
+          </div>
+          <div className="skills-chart-footer"><Braces aria-hidden /><span>APIs · databases · background workers</span></div>
+        </div>
+        <div className="skills-categories">
+          {categories.map((category, index) => {
+            const group = skills.find((entry) => entry.group === category.group)!;
+            const active = group.items.includes(skill);
+            const Icon = category.icon;
+            return (
+              <article key={category.id} className="skills-category" data-category={category.id} data-selected={active} data-reveal aria-labelledby={`skills-${category.id}-h`}>
+                <div className="skills-category-top"><span className="skills-category-icon"><Icon aria-hidden /></span><span className="skills-category-caption">{category.caption}</span><span className="skills-category-index" aria-hidden>{String(index + 1).padStart(2, "0")}</span></div>
+                <h3 id={`skills-${category.id}-h`}>{category.group}</h3>
+                <p className="skills-category-note">{category.note}</p>
+                <ul className="skills-tokens">
+                  {group.items.map((name) => <li key={name}><button type="button" className="skills-token" aria-pressed={skill === name} aria-controls="skills-selection-status" onClick={() => select(skill === name ? "" : name)}><span className="skills-token-body"><span className="skills-token-glyph"><SkillGlyph name={name} /></span><span>{name}</span></span><span className="skills-token-dot" aria-hidden /></button></li>)}
+                </ul>
+                {active && <div className="skills-mobile-evidence"><p className="skills-evidence-caption">{skill}</p><SkillEvidence skill={skill} /></div>}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+      <p id="skills-selection-status" role="status" className="sr-only">{skill ? `${skill} selected. ${count ? `${count} work ${count === 1 ? "reference" : "references"} available.` : "No featured work is tagged with this technology yet."}` : "Choose a skill to find related work."}</p>
     </Section>
   );
-};
-
-export default SkillsExplorer;
+}

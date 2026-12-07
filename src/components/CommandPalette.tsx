@@ -1,10 +1,11 @@
 import { useTheme } from "next-themes";
 import { Download, Github, Laptop, Linkedin, Mail, Moon, SquareTerminal, Sun, Hash } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/notifications";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { profile, sections } from "@/data/profile";
 import { copyEmail } from "@/lib/copy-email";
+import { navigateTo } from "@/lib/navigation";
 
 const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) => {
   const { setTheme } = useTheme();
@@ -12,7 +13,7 @@ const CommandPalette = ({ open, onOpenChange }: { open: boolean; onOpenChange: (
     onOpenChange(false);
     fn();
   };
-  const go = (id: string) => run(() => document.getElementById(id)?.scrollIntoView());
+  const go = (id: string) => run(() => requestAnimationFrame(() => navigateTo(id)));
   const ext = (href: string) => run(() => window.open(href, "_blank", "noopener,noreferrer"));
   const grp = "[&_[cmdk-group-heading]]:font-display [&_[cmdk-group-heading]]:text-[13px] [&_[cmdk-group-heading]]:font-normal [&_[cmdk-group-heading]]:tracking-[0.05em]";
 

@@ -1,5 +1,7 @@
 # Portfolio — "Grand Line" theme (One Piece inspired) — branch `onepiece`
 
+> Historical redesign record. Current architecture, supported tooling, performance behavior, and verification commands are documented in the root README. Component names and QA statuses below describe the original redesign.
+
 Repo /home/dh_rohan/Work/My-Portfolio, branch `onepiece` (from `redesign` @ 609e76d). Owner is a One Piece (Japanese anime) fan and
 wants the ENTIRE site themed around it. `redesign` stays untouched; this is a separate variant.
 

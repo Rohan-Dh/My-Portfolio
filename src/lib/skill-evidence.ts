@@ -20,27 +20,15 @@ export interface Evidence {
   label: string;
 }
 
-export const experienceId = (i: number) => `exp-${i}`;
-export const projectId = (i: number) => `project-${i}`;
-export const otherId = (i: number) => `other-${i}`;
-
-const byTitle = (list: readonly { title: string }[], start: string) => list.findIndex((p) => p.title.startsWith(start));
-
-// Skills that profile.ts shows in a project's text rather than its tech/stack array. Each entry names a real line in profile.ts.
-const textEvidence: Record<string, Evidence[]> = {
-  "jwt/oauth 2.0": [
-    { id: projectId(byTitle(projects, "Sales")), label: projects[byTitle(projects, "Sales")].title },
-    { id: projectId(byTitle(projects, "OAuth")), label: projects[byTitle(projects, "OAuth")].title },
-    { id: otherId(byTitle(otherProjects, "NestJS CRUD")), label: otherProjects[byTitle(otherProjects, "NestJS CRUD")].title },
-  ],
-  c: [{ id: otherId(byTitle(otherProjects, "DSA")), label: otherProjects[byTitle(otherProjects, "DSA")].title }],
-};
+export const experienceId = (i: number) => experience[i].id;
+export const projectId = (i: number) => projects[i].id;
+export const otherId = (i: number) => otherProjects[i].id;
 
 export function evidenceFor(skill: string): Evidence[] {
   return [
     ...experience.flatMap((e, i) => (matchesTech(skill, e.tech) ? [{ id: experienceId(i), label: e.company }] : [])),
-    ...projects.flatMap((p, i) => (matchesTech(skill, p.stack) ? [{ id: projectId(i), label: p.title }] : [])),
-    ...(textEvidence[norm(skill)] ?? []),
+    ...projects.flatMap((p) => (matchesTech(skill, p.stack) || matchesTech(skill, p.evidenceSkills) ? [{ id: p.id, label: p.title }] : [])),
+    ...otherProjects.flatMap((p) => (matchesTech(skill, p.evidenceSkills) ? [{ id: p.id, label: p.title }] : [])),
   ];
 }
 

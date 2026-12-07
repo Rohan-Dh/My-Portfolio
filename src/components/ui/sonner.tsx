@@ -1,10 +1,13 @@
 import { useTheme } from "next-themes";
+import { useEffect } from "react";
 import { Toaster as Sonner, toast } from "sonner";
+import { subscribeNotices } from "@/lib/notifications";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme();
+  useEffect(() => subscribeNotices(({ kind, message }) => { toast[kind](message); }), []);
 
   return (
     <Sonner
@@ -24,4 +27,4 @@ const Toaster = ({ ...props }: ToasterProps) => {
   );
 };
 
-export { Toaster, toast };
+export default Toaster;

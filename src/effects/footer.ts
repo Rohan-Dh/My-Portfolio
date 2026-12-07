@@ -3,10 +3,10 @@ import type { loadGsap } from "@/lib/gsap-lazy";
 type Core = Awaited<ReturnType<typeof loadGsap>>;
 
 /** Footer effects: Log Pose compass swing with the scroll. */
-export function initFooter({ gsap }: Core, root: HTMLElement, fine: boolean) {
+export function initFooter({ gsap }: Core, root: HTMLElement) {
   const ctx = gsap.context(() => {});
 
-  if (fine) {
+  {
     const needle = root.querySelector<SVGElement>("[data-tach-needle]");
     const label = root.querySelector<HTMLElement>("[data-tach-label]");
     if (needle && label) {

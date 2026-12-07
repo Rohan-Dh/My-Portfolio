@@ -1,0 +1,20 @@
+.ship-log-container { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 16px; }
+.linux-terminal { --terminal-border: hsl(var(--tty-accent) / .45); width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--terminal-border); border-radius: 8px; background: hsl(var(--tty-bg)); color: hsl(var(--tty-fg)); box-shadow: 0 16px 44px -26px #0009; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.linux-terminal:focus-within { border-color: hsl(var(--tty-accent) / .85); }
+.terminal-titlebar { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px; border-bottom: 1px solid hsl(var(--tty-dim) / .2); background: hsl(var(--tty-cap)); color: hsl(var(--tty-fg)); font: 12px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+.terminal-titlebar > svg { width: 15px; height: 15px; flex: 0 0 auto; color: hsl(var(--tty-accent)); }
+.terminal-shell-label { margin-left: auto; color: hsl(var(--tty-dim)); font-size: 10px; }
+.terminal-body { height: clamp(320px, 48svh, 440px); min-width: 0; }
+.terminal-session { height: 100%; min-width: 0; font: 13px/1.75 "JetBrains Mono", ui-monospace, monospace; }
+.terminal-viewport, .terminal-static { height: 100%; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(var(--tty-dim) / .5) transparent; padding: 16px; }
+.terminal-static { margin: 0; font: 13px/1.75 "JetBrains Mono", ui-monospace, monospace; }
+.terminal-static pre, .terminal-scrollback { overflow-wrap: anywhere; }
+.terminal-scrollback { outline-offset: -2px; }
+.terminal-command-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.linux-terminal .shell-row:focus-within { background: transparent; box-shadow: none; }
+.terminal-prompt { flex: 0 0 auto; color: hsl(var(--tty-accent)); white-space: nowrap; }
+.terminal-input { width: 0; min-width: 0; min-height: 32px; flex: 1 1 0%; border: 0; border-radius: 0; padding: 0; background: transparent; outline: none; color: hsl(var(--tty-fg)); caret-color: hsl(var(--tty-accent)); font: inherit; }
+@media (min-width: 768px) { .ship-log-container { padding-inline: 32px; } .terminal-session, .terminal-static { font-size: 14px; } .terminal-viewport, .terminal-static { padding: 20px; } }
+@media (pointer: coarse), (max-width: 767px) {
+  .terminal-command-row > .terminal-input { min-height: 44px; font-size: 16px; }
+}

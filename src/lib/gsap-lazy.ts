@@ -1,10 +1,8 @@
 // GSAP is loaded on demand so it never sits in the initial bundle.
+import { whenNavigationSettled } from "./navigation";
 type Core = { gsap: typeof import("gsap").gsap; ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger };
 
 let core: Promise<Core> | undefined;
-
-// Desktop boot screen up: load and set up GSAP behind it (see lib/boot). Phones keep the scroll-triggered load.
-const warmBoot = () => document.documentElement.classList.contains("booting") && matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Wait for window load plus an idle slot so GSAP never competes with first paint or hydration.
 const afterIdle = () =>
@@ -20,8 +18,7 @@ const afterIdle = () =>
 const nearEffects = () =>
   new Promise<void>((res) => {
     const about = document.getElementById("about");
-    // Behind the boot screen there is nothing to compete with: load now so effects are ready when it lifts.
-    if (!about || !("IntersectionObserver" in window) || warmBoot()) return res();
+    if (!about || !("IntersectionObserver" in window)) return res();
     const done = () => {
       io.disconnect();
       removeEventListener("scroll", done);
@@ -34,20 +31,26 @@ const nearEffects = () =>
 
 export function loadGsap(): Promise<Core> {
   core ??= (async () => {
-    // Behind the boot screen nothing competes with first paint, so skip the idle wait and load straight away.
-    if (!warmBoot()) await afterIdle();
+    await afterIdle();
     await nearEffects();
+    await whenNavigationSettled();
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+    await whenNavigationSettled();
     gsap.registerPlugin(ScrollTrigger);
     void document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    // A content-visibility section that renders for the first time can change its height: re-measure the triggers once.
-    let t = 0;
-    const onState = (e: Event) => {
-      if ((e as Event & { skipped?: boolean }).skipped) return;
-      clearTimeout(t);
-      t = window.setTimeout(() => ScrollTrigger.refresh(), 100);
+    // Filtering and newly rendered sections change the document height after setup.
+    let refresh = 0;
+    const schedule = () => {
+      clearTimeout(refresh);
+      refresh = window.setTimeout(() => {
+        void whenNavigationSettled().then(() => {
+          if (ScrollTrigger.isScrolling()) schedule();
+          else ScrollTrigger.refresh();
+        });
+      }, 200);
     };
-    document.querySelectorAll(".cv").forEach((el) => el.addEventListener("contentvisibilityautostatechange", onState));
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
     return { gsap, ScrollTrigger };
   })().catch((e) => {
     core = undefined; // a failed chunk can be retried

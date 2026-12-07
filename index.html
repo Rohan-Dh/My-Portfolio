@@ -3,19 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rohan Dhungana — Backend Developer (Node.js, TypeScript)</title>
-    <meta name="description" content="Rohan Dhungana, backend developer in Bhaktapur, Nepal. Builds APIs, queues and workers with Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Open to remote work." />
-    <meta name="author" content="Rohan Dhungana" />
-    <link rel="canonical" href="https://www.rohandhungana.com.np/" />
-    <meta name="theme-color" content="#efe3c8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)" />
+    <!--seo-outlet-->
+    <meta name="theme-color" content="#f0e7d5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090f1b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script>
       document.documentElement.classList.add("js");
       // Deep link: instant initial jump so scroll anchoring absorbs post-hydration height changes (smooth returns on first interaction).
-      if (location.hash) document.documentElement.classList.add("cv-off", "jump-instant");
+      if (location.hash && location.hash !== "#top") document.documentElement.classList.add("cv-off", "jump-instant");
       (function () {
         try {
           var t = localStorage.getItem("theme");
@@ -30,200 +27,132 @@
             document.documentElement.style.setProperty("--term-l", tm.l);
           }
         } catch (e) {}
-        // Boot screen: full loads only, never for deep links, reduced motion or motion-off.
-        var d = document.documentElement;
-        if (!location.hash && !d.classList.contains("motion-off") && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("booting");
+        // intro-enable:start
+        var home = !location.hash || location.hash === "#top";
+        var visit = performance.getEntriesByType("navigation")[0];
+        if (home && visit && visit.type === "reload" && "scrollRestoration" in history) {
+          // Suppress the browser's saved offset before it can restore a partially scrolled hero.
+          history.scrollRestoration = "manual";
+          scrollTo({ top: 0, left: 0, behavior: "instant" });
+          var homeInput = false, homeHash = location.hash;
+          var homeEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
+          function releaseHomeScroll() {
+            homeInput = true;
+            removeEventListener("scroll", resetHomeScroll);
+            document.removeEventListener("DOMContentLoaded", resetHomeScroll);
+            homeEvents.forEach(function (event) { removeEventListener(event, releaseHomeScroll, true); });
+          }
+          function resetHomeScroll() {
+            if (location.hash !== homeHash) { releaseHomeScroll(); return; }
+            if (!homeInput && (scrollY || scrollX)) scrollTo({ top: 0, left: 0, behavior: "instant" });
+          }
+          // Some browsers apply a saved viewport after parsing even with manual restoration.
+          // Guard only startup corrections, and release immediately on deliberate interaction.
+          addEventListener("scroll", resetHomeScroll, { passive: true });
+          document.addEventListener("DOMContentLoaded", resetHomeScroll, { once: true });
+          homeEvents.forEach(function (event) { addEventListener(event, releaseHomeScroll, { passive: true, capture: true }); });
+          // Restore normal back/forward behavior after this document has finished loading.
+          addEventListener("load", function () {
+            document.fonts.ready.then(function () {
+              resetHomeScroll();
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  resetHomeScroll(); releaseHomeScroll(); history.scrollRestoration = "auto";
+                });
+              });
+            });
+          }, { once: true });
+        }
+        // The opening is decorative and independent of application or asset loading.
+        if (home && !document.documentElement.classList.contains("motion-off") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("booting");
+        }
+        // intro-enable:end
       })();
     </script>
 
+    <!--intro-style:start-->
     <style>
-      /* Boot screen. Inline on purpose: it must be styled before any stylesheet or JS (the dev server injects CSS late). */
       #boot { display: none; }
       .booting #boot {
-        --b-bg: hsl(216 42% 9%);
-        --b-fg: hsl(40 40% 90%);
-        --b-dim: hsl(38 22% 70%);
-        --b-brass: hsl(42 78% 62%);
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        padding: clamp(20px, 4vw, 48px);
-        background-color: var(--b-bg);
-        background-image: radial-gradient(55% 45% at 15% 55%, hsl(42 88% 62% / 0.08), transparent), radial-gradient(hsl(40 40% 90% / 0.06) 1px, transparent 1px);
+        position: fixed; inset: 0; z-index: 100; pointer-events: none;
+        display: grid; grid-template-rows: auto 1fr auto;
+        padding: clamp(20px, 4vw, 48px); color: #efe6d6; background: #0d1521;
+        background-image: radial-gradient(55% 45% at 15% 55%, #eac06014, transparent), radial-gradient(#efe6d60f 1px, transparent 1px);
         background-size: 100% 100%, 24px 24px;
-        color: var(--b-fg);
-        font: 400 14px/1.4 "IM Fell English SC", "Fell Fallback", Georgia, serif;
-        letter-spacing: 0.12em;
-        text-transform: none;
-        font-synthesis-weight: none;
-        transition: transform 850ms cubic-bezier(0.7, 0, 0.2, 1);
+        font: 400 14px/1.4 "IM Fell English SC", Georgia, serif; letter-spacing: .12em;
+        animation: boot-exit 3000ms cubic-bezier(.7, 0, .2, 1) forwards;
       }
-      .boot-out #boot { transform: translateY(calc(-100% - 48px)); }
-      .boot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-      .boot-brand { display: flex; align-items: center; gap: 12px; }
-      .boot-mono {
-        display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-        border: 1px solid hsl(40 40% 90% / 0.25); color: var(--b-brass); letter-spacing: 0.04em;
-      }
-      .boot-log, .boot-hint { color: var(--b-dim); }
-      /* The big timed word: one per quarter of the load, rising out of a clipped line, ended by a brass dot */
-      .boot-word {
-        align-self: center;
-        display: flex; align-items: baseline;
-        font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
-        font-size: clamp(4.5rem, 17vw, 16rem);
-        line-height: 1;
-        letter-spacing: 0;
-        text-transform: none;
-        overflow: hidden;
-        padding-bottom: 0.08em;
-      }
-      #boot-w { display: inline-block; animation: boot-rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-      .boot-dot {
-        display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.04em; border-radius: 50%;
-        background: var(--b-brass); animation: boot-pop 520ms 180ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
-      }
-      @keyframes boot-rise { from { transform: translateY(105%); } to { transform: none; } }
-      @keyframes boot-pop { from { transform: scale(0); } to { transform: none; } }
-      .boot-meter { display: flex; align-items: center; gap: 20px; }
-      .boot-bar { position: relative; width: clamp(120px, 22vw, 260px); height: 1px; background: hsl(40 40% 90% / 0.18); }
-      .boot-bar i { position: absolute; inset: 0; background: var(--b-brass); transform: scaleX(var(--boot, 0)); transform-origin: left; }
-      .boot-ship {
-        position: absolute; left: 0; bottom: 0; width: 24px; height: 26px;
-        transform: translateX(calc(var(--boot, 0) * (clamp(120px, 22vw, 260px) - 24px)));
-      }
-      .boot-num { min-width: 4ch; text-align: right; color: var(--b-fg); font-size: 15px; letter-spacing: 0.06em; }
-      .boot-num sup { color: var(--b-brass); font-size: 0.7em; }
-      .boot-tide { position: absolute; left: 0; top: 100%; width: 100%; height: 48px; fill: var(--b-bg); }
-      @media (max-width: 640px) { .boot-log, .boot-hint { display: none; } }
+      .boot-row, .boot-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .boot-brand { justify-content: flex-start; gap: 12px; }
+      .boot-mono { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #efe6d640; border-radius: 50%; color: #eac060; }
+      .boot-log, .boot-hint { color: #c3b69f; }
+      .boot-word { position: relative; align-self: center; height: 1.1em; margin: 0; overflow: hidden; font-size: clamp(4.5rem, 17vw, 16rem); line-height: 1; letter-spacing: 0; }
+      .boot-word span { position: absolute; inset: 0; opacity: 0; animation: boot-word 680ms ease-out both; }
+      .boot-word span:nth-child(2) { animation-delay: 650ms; }
+      .boot-word span:nth-child(3) { animation-delay: 1300ms; }
+      .boot-word span:nth-child(4) { animation: boot-arrive 240ms 1950ms ease-out both; }
+      .boot-word i { display: inline-block; width: .17em; height: .17em; margin-left: .04em; border-radius: 50%; background: #eac060; }
+      .boot-meter { position: relative; width: clamp(120px, 22vw, 260px); height: 1px; background: #efe6d62e; }
+      .boot-meter::before { content: ""; position: absolute; inset: 0; background: #eac060; transform-origin: left; animation: boot-route 2500ms ease-out both; }
+      .boot-ship { position: absolute; left: 0; bottom: 0; width: 24px; height: 26px; animation: boot-sail 2500ms ease-out both; }
+      .boot-tide { position: absolute; left: 0; top: 100%; width: 100%; height: 32px; fill: #0d1521; }
+      @keyframes boot-word { 0% { opacity: 0; transform: translateY(100%); } 20%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20%); } }
+      @keyframes boot-arrive { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+      @keyframes boot-route { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes boot-sail { to { transform: translateX(calc(clamp(120px, 22vw, 260px) - 24px)); } }
+      @keyframes boot-exit { 0%, 83.333% { transform: none; opacity: 1; } 100% { transform: translateY(calc(-100% - 32px)); opacity: 0; visibility: hidden; } }
+      html.motion-off #boot { display: none; }
+      @media (prefers-reduced-motion: reduce) { #boot { display: none !important; } }
+      @media (max-width: 640px) { .boot-log, .boot-hint { display: none; } .boot-row:last-of-type { justify-content: flex-end; } }
     </style>
+    <!--intro-style:end-->
+    <link rel="preload" href="/fonts/im-fell-english-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/im-fell-english-sc-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://www.rohandhungana.com.np/" />
-    <meta property="og:site_name" content="Rohan Dhungana" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Rohan Dhungana — Backend Developer" />
-    <meta property="og:description" content="Backend developer in Bhaktapur, Nepal, building APIs, queues and background workers with Node.js, TypeScript, PostgreSQL, Redis and BullMQ. Open to remote work." />
-    <meta property="og:image" content="https://www.rohandhungana.com.np/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rohan Dhungana, Backend Developer — Node.js, TypeScript, PostgreSQL, Redis, BullMQ" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rohan Dhungana — Backend Developer" />
-    <meta name="twitter:description" content="Backend developer in Bhaktapur, Nepal, building APIs, queues and background workers with Node.js, TypeScript, PostgreSQL, Redis and BullMQ. Open to remote work." />
-    <meta name="twitter:image" content="https://www.rohandhungana.com.np/og-image.png" />
-    <meta name="twitter:image:alt" content="Rohan Dhungana, Backend Developer — Node.js, TypeScript, PostgreSQL, Redis, BullMQ" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://www.rohandhungana.com.np/#person",
-            "name": "Rohan Dhungana",
-            "jobTitle": "Backend Developer",
-            "worksFor": { "@type": "Organization", "name": "Nest Nepal" },
-            "address": { "@type": "PostalAddress", "addressLocality": "Bhaktapur", "addressCountry": "NP" },
-            "email": "mailto:rohandhungana2002@gmail.com",
-            "url": "https://www.rohandhungana.com.np/",
-            "image": "https://www.rohandhungana.com.np/images/rohan-portrait-960.webp",
-            "alumniOf": { "@type": "CollegeOrUniversity", "name": "New Summit College" },
-            "sameAs": ["https://github.com/Rohan-Dh", "https://www.linkedin.com/in/rohan-dhungana"],
-            "knowsAbout": ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Docker", "Linux", "REST APIs", "NestJS", "Django", "TypeORM", "MySQL/MariaDB", "Django REST Framework"]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://www.rohandhungana.com.np/#website",
-            "url": "https://www.rohandhungana.com.np/",
-            "name": "Rohan Dhungana",
-            "publisher": { "@id": "https://www.rohandhungana.com.np/#person" }
-          },
-          {
-            "@type": "ProfilePage",
-            "@id": "https://www.rohandhungana.com.np/#profilepage",
-            "url": "https://www.rohandhungana.com.np/",
-            "name": "Rohan Dhungana — Backend Developer",
-            "mainEntity": { "@id": "https://www.rohandhungana.com.np/#person" }
-          }
-        ]
-      }
-    </script>
   </head>
 
   <body>
+    <!--intro:start-->
     <div id="boot" aria-hidden="true" data-nosnippet>
       <div class="boot-row">
         <p class="boot-brand"><span class="boot-mono">RD</span>Rohan Dhungana</p>
         <p class="boot-log">Captain's log · Bhaktapur, NP</p>
       </div>
-      <p class="boot-word"><span id="boot-w">Chart</span><i class="boot-dot"></i></p>
+      <p class="boot-word"><span>Chart<i></i></span><span>Build<i></i></span><span>Queue<i></i></span><span>Ship<i></i></span></p>
       <div class="boot-row">
-        <p class="boot-hint">Backend developer · <span id="boot-msg">plotting the route</span></p>
+        <p class="boot-hint">Backend developer · setting sail</p>
         <div class="boot-meter">
-          <div class="boot-bar"><i></i>
-            <svg class="boot-ship" width="24" height="26" viewBox="-12 -14 24 26" focusable="false"><path d="M0 -11 V5" stroke="#efe6d6" stroke-width="1.6"/><path d="M1 -11 h7 l-2 2 l2 2 h-7 Z" fill="#e8705e"/><path d="M-8 -8 Q0 -10 8 -8 Q9 -3 8 2 Q0 0 -8 2 Q-9 -3 -8 -8 Z" fill="#f4e7c4"/><path d="M-11 5 H11 L8 10 Q0 12 -8 10 Z" fill="#8B5A2B"/></svg>
-          </div>
-          <span class="boot-num"><span id="boot-n">00</span><sup>%</sup></span>
+          <svg class="boot-ship" width="24" height="26" viewBox="-12 -14 24 26" focusable="false"><path d="M0 -11 V5" stroke="#efe6d6" stroke-width="1.6"/><path d="M1 -11 h7 l-2 2 l2 2 h-7 Z" fill="#e8705e"/><path d="M-8 -8 Q0 -10 8 -8 Q9 -3 8 2 Q0 0 -8 2 Q-9 -3 -8 -8 Z" fill="#f4e7c4"/><path d="M-11 5 H11 L8 10 Q0 12 -8 10 Z" fill="#8B5A2B"/></svg>
         </div>
       </div>
-      <svg class="boot-tide" width="1200" height="48" viewBox="0 0 1200 40" preserveAspectRatio="none" focusable="false"><path d="M0 0 H1200 V18 q-25 14 -50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 Z"/></svg>
+      <svg class="boot-tide" width="1200" height="32" viewBox="0 0 1200 40" preserveAspectRatio="none" focusable="false"><path d="M0 0 H1200 V18 q-25 14 -50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 t-50 0 Z"/></svg>
     </div>
     <script>
-      // Real progress: the app's warm-up (src/lib/boot.ts) reports window.__boot {done,total} and fires "boot:ready" once
-      // fonts, images, GSAP and the lazy chunks are in. One word per quarter. Lifts at 100% (about 2.5 s when everything is cached, max 9 s).
-      // Any key, click or wheel skips it.
       (function () {
-        var d = document.documentElement;
-        if (!d.classList.contains("booting")) return;
-        var PHASES = [["Chart", "plotting the route"], ["Build", "loading the hold"], ["Queue", "raising the jobs"], ["Ship", "setting sail"]];
-        var box = document.getElementById("boot"), n = document.getElementById("boot-n"), w = document.getElementById("boot-w"), msg = document.getElementById("boot-msg");
-        var t0 = performance.now(), last = 0, ready = false, skipped = false, shown = 0, phase = 0, out = false;
-        function end() {
-          if (out) return;
-          out = true;
-          d.classList.add("boot-out");
-          setTimeout(function () {
-            d.classList.remove("booting", "boot-out");
-            var b = document.getElementById("boot");
-            if (b) b.remove();
-          }, 900);
+        var root = document.documentElement, boot = document.getElementById("boot");
+        if (!root.classList.contains("booting")) { boot.remove(); return; }
+        var events = ["keydown", "pointerdown", "wheel", "touchstart"];
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        var timer, exitTimer;
+        function dismiss() {
+          clearTimeout(timer);
+          clearTimeout(exitTimer);
+          root.classList.remove("booting", "boot-exiting");
+          boot.remove();
+          events.forEach(function (event) { removeEventListener(event, dismiss, true); });
+          removeEventListener("motionchange", dismiss);
+          reduced.removeEventListener("change", dismiss);
         }
-        function skip() { skipped = true; }
-        addEventListener("boot:ready", function () { ready = true; }, { once: true });
-        ["keydown", "pointerdown", "wheel", "touchstart"].forEach(function (e) { addEventListener(e, skip, { once: true, passive: true }); });
-        setTimeout(function () { ready = true; }, 9000); // never hold the page hostage to a slow extra
-        (function tick() {
-          var t = performance.now() - t0, b = window.__boot;
-          if (b && b.ready) ready = true;
-          var target = skipped || (ready && t > 1600) ? 100 : b ? 12 + 80 * (b.done / b.total) : Math.min(12, t / 60);
-          shown = skipped ? 100 : Math.min(target, shown + Math.min(50, t - last) * 0.04); // 40%/s, frame-rate independent: each word gets ~0.63 s
-          last = t;
-          var p = Math.min(3, Math.floor(shown / 25));
-          if (p !== phase) {
-            phase = p;
-            w.textContent = PHASES[p][0];
-            msg.textContent = PHASES[p][1];
-            w.style.animation = "none";
-            void w.offsetWidth; // restart the rise for the new word
-            w.style.animation = "";
-          }
-          n.textContent = (shown < 10 ? "0" : "") + Math.floor(shown);
-          box.style.setProperty("--boot", shown / 100); // scoped to the overlay: on <html> it would restyle the whole page every frame
-          if (shown >= 100) end();
-          else requestAnimationFrame(tick);
-        })();
+        events.forEach(function (event) { addEventListener(event, dismiss, { passive: true, capture: true }); });
+        addEventListener("motionchange", dismiss);
+        reduced.addEventListener("change", dismiss);
+        // Independent timeout: no fetches, asset promises, warm-up, or dependency on React.
+        exitTimer = setTimeout(function () { root.classList.add("boot-exiting"); }, 2500);
+        timer = setTimeout(dismiss, 3000);
       })();
     </script>
+    <!--intro:end-->
     <div id="root"><!--app-outlet--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

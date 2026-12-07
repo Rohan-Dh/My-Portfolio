@@ -14,7 +14,7 @@ export const neofetchHead = ["rohan@arch", "----------"];
 export const neofetchRows: [string, string][] = [
   ["OS", "Omarchy (Arch Linux + Hyprland)"],
   ["Role", profile.title],
-  ["At", "Nest Nepal (NestSMS), since Feb 2026"],
+  ["At", `${profile.company} (${profile.product}), since ${profile.joined}`],
   ["Stack", "Node.js, Express, TypeScript, NestJS"],
   ["Data", "PostgreSQL, MySQL/MariaDB, Redis, BullMQ"],
   ["Infra", "Docker, Linux"],

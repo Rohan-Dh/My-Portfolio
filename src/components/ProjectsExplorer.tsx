@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
+import { NAVIGATE_EVENT } from "@/lib/navigation";
 import { Check } from "lucide-react";
 import { projects } from "@/data/profile";
 import ProjectIndex from "./ProjectIndex";
@@ -8,6 +10,14 @@ import Section from "./Section";
 const ProjectsExplorer = () => {
   const [filter, setFilter] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const reveal = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (projects.some((project) => project.id === id)) flushSync(() => setFilter(null));
+    };
+    window.addEventListener(NAVIGATE_EVENT, reveal);
+    return () => window.removeEventListener(NAVIGATE_EVENT, reveal);
+  }, []);
   const techs = useMemo(() => Array.from(new Set(projects.flatMap((p) => p.stack))), []);
   const match = (stack: string[]) => !filter || stack.includes(filter);
   const count = projects.filter((p) => match(p.stack)).length;

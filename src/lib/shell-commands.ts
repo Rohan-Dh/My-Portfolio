@@ -69,7 +69,7 @@ export function run(input: string): Result {
     case "help":
       return { lines: COMMANDS.map((k) => `${k.padEnd(12)}${helpText[k]}`) };
     case "whoami":
-      return { lines: [profile.name, `${profile.title} at Nest Nepal (NestSMS) since Feb 2026`, profile.location, profile.status] };
+      return { lines: [profile.name, `${profile.title} at ${profile.company} (${profile.product}) since ${profile.joined}`, profile.location, profile.status] };
     case "about":
       return { lines: [aboutIntro, profile.about] };
     case "experience":
@@ -120,7 +120,8 @@ export function run(input: string): Result {
       return { lines: [`cd: no such section: ${args[0]}. Try "ls".`] };
     }
     case "open": {
-      const href = links[args[0]?.toLowerCase() ?? ""];
+      const key = args[0]?.toLowerCase() ?? "";
+      const href = Object.prototype.hasOwnProperty.call(links, key) ? links[key] : undefined;
       if (href) return { lines: [`opening ${href}`], action: { type: "open", href } };
       return { lines: [`usage: open <${Object.keys(links).join("|")}>`] };
     }
