@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from 'react';
 export type SpotlightShape = 'circle' | 'beam';
 
 export type SpotlightCardProps = React.HTMLAttributes<HTMLDivElement> & {
+  enabled?: boolean;
   spotlightColor?: string;
   intensity?: number;
   spotlightSize?: number;
@@ -84,6 +85,7 @@ const SpotlightCard = ({
   children,
   className = '',
   style,
+  enabled = true,
   spotlightColor,
   intensity = 0.15,
   spotlightSize = 240,
@@ -131,7 +133,7 @@ const SpotlightCard = ({
     const light = lightRef.current;
     const noise = grainRef.current;
     const edge = edgeRef.current;
-    if (!root || !light || !noise || !edge) return undefined;
+    if (!enabled || !root || !light || !noise || !edge) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const state = { x: 0, y: 0, presence: 0, flare: 0, time: Math.random() * 60, pressed: false, visible: true };
@@ -141,6 +143,8 @@ const SpotlightCard = ({
     let raf = 0;
     let last = 0;
     let alive = true;
+    let rect: DOMRect | null = null;
+    const bounds = () => (rect ??= root.getBoundingClientRect());
 
     const gradient = (s: Settings, size: number, x: number, y: number, stops: string) => {
       if (s.shape === 'beam') {
@@ -176,11 +180,11 @@ const SpotlightCard = ({
 
     const tick = (now: number) => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || !state.visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      const rect = root.getBoundingClientRect();
+      const rect = bounds();
       let tx = state.x;
       let ty = state.y;
       let target = 0;
@@ -223,7 +227,7 @@ const SpotlightCard = ({
     };
 
     const wake = () => {
-      if (raf || !alive) return;
+      if (raf || !alive || !state.visible || document.hidden) return;
       // Nothing to animate (no pointer, focus, press or ambient light): skip the frame and its forced layout read.
       if (!pointer.active && !focus && !state.pressed && state.presence === 0 && state.flare === 0 && !settingsRef.current.ambient) return;
       last = performance.now();
@@ -232,6 +236,7 @@ const SpotlightCard = ({
     wakeRef.current = wake;
 
     const onMove = (event: PointerEvent) => {
+      if (!state.visible) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
@@ -266,6 +271,7 @@ const SpotlightCard = ({
       wake();
     };
     const onScroll = () => {
+      rect = null;
       if (pointer.active || state.presence > 0) wake();
     };
 
@@ -274,6 +280,13 @@ const SpotlightCard = ({
       if (state.visible) wake();
     });
     observer.observe(root);
+    const resize = new ResizeObserver(() => { rect = null; wake(); });
+    resize.observe(root);
+    const visibility = () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else { rect = null; wake(); }
+    };
+    document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
@@ -288,6 +301,11 @@ const SpotlightCard = ({
       alive = false;
       cancelAnimationFrame(raf);
       observer.disconnect();
+      resize.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
+      light.style.opacity = '0';
+      noise.style.opacity = '0';
+      edge.style.opacity = '0';
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
@@ -298,7 +316,7 @@ const SpotlightCard = ({
       root.removeEventListener('focusout', onFocusOut);
       wakeRef.current = null;
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <div

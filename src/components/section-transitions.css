@@ -1,0 +1,50 @@
+/* Section-specific motion: manifest, voyage, map, engine room, training, shore, signals, harbour. */
+.chapter-section { overflow-x: clip; }
+.chapter-cue { display: flex; align-items: center; gap: 14px; min-height: 60px; margin: -12px 0 24px; color: hsl(var(--primary-strong)); }
+.chapter-number { font: 11px/1 "JetBrains Mono", monospace; color: hsl(var(--muted-foreground)); }
+.chapter-label { flex: none; font: 9px/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .13em; }
+.chapter-track { position: relative; flex: 1; height: 1px; background: hsl(var(--input) / .3); }
+.chapter-track > span { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--chapter-progress, 1)); transform-origin: left; }
+.chapter-track > i { position: absolute; top: -2px; left: calc(var(--chapter-progress, 1) * 100%); width: 5px; height: 5px; background: currentColor; transform: translateX(-50%) rotate(45deg); }
+.chapter-mark { flex: none; width: 58px; height: 58px; }
+.chapter-bezel { stroke: hsl(var(--input) / .32); stroke-dasharray: 1 5; }
+.chapter-mark-shadow { opacity: .12; }
+.chapter-mark-trace { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--chapter-progress, 1)); }
+[data-chapter="about"] { --entrance-x: -28px; --entrance-y: 0px; }
+[data-chapter="experience"] { --entrance-x: 22px; --entrance-y: 8px; --heading-x: -105%; --heading-y: 0%; }
+[data-chapter="projects"] { --entrance-x: 0px; --entrance-y: 18px; }
+[data-chapter="skills"] { --entrance-x: 0px; --entrance-y: 20px; --heading-y: -105%; }
+[data-chapter="education"] { --entrance-x: 0px; --entrance-y: 28px; }
+[data-chapter="beyond"] { --entrance-x: 0px; --entrance-y: 18px; --heading-x: 105%; --heading-y: 0%; }
+[data-chapter="faq"] { --entrance-x: 0px; --entrance-y: 12px; }
+[data-chapter="contact"] { --entrance-x: -24px; --entrance-y: 0px; --heading-y: -105%; }
+[data-chapter="contact"] [data-reveal="arrival"] { --entrance-x: 24px; }
+[data-chapter="skills"] .skills-chart { --entrance-y: 12px; --entrance-scale: .97; }
+[data-chapter="skills"] .skills-category:nth-child(2n) { --entrance-x: 14px; --entrance-y: 10px; }
+[data-chapter="skills"] .skills-category:nth-child(2n + 3) { --entrance-x: -14px; --entrance-y: 10px; }
+[data-chapter="beyond"] [data-reveal] { --entrance-rotate: -.65deg; }
+[data-chapter="beyond"] [data-reveal]:nth-child(even) { --entrance-rotate: .65deg; }
+[data-chapter="harbour"] { --entrance-x: 0px; --entrance-y: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off).reveal-ready .chapter-cue[data-reveal="chapter"] { opacity: 1; transform: none; }
+  html:not(.motion-off).reveal-ready [data-reveal="chapter"] .chapter-label { opacity: 0; transform: translateX(-10px); }
+  html:not(.motion-off).reveal-ready [data-reveal="chapter"].is-visible .chapter-label { opacity: 1; transform: none; transition: opacity 700ms, transform 800ms cubic-bezier(.22,1,.36,1); }
+  /* Observe the stable wrapper; clip its child so entering from below cannot trap content behind its own mask. */
+  html:not(.motion-off).reveal-ready [data-reveal="map"], html:not(.motion-off).reveal-ready [data-reveal="logbook"] { --entrance-x: 0px; --entrance-y: 0px; }
+  html:not(.motion-off).reveal-ready [data-reveal="map"] > article, html:not(.motion-off).reveal-ready [data-reveal="logbook"] > .log-card { clip-path: inset(0 0 100% 0); }
+  html:not(.motion-off).reveal-ready [data-reveal="map"].is-visible > article, html:not(.motion-off).reveal-ready [data-reveal="logbook"].is-visible > .log-card { clip-path: inset(0 0 0% 0); transition: clip-path 850ms cubic-bezier(.22,1,.36,1); }
+  html:not(.motion-off).reveal-ready [data-reveal="map"]:focus-within > article, html:not(.motion-off).reveal-ready [data-reveal="logbook"]:focus-within > .log-card { clip-path: inset(0 0 0% 0); }
+  html:not(.motion-off).reveal-ready [data-reveal="manifest"] { --entrance-x: -24px; --entrance-y: 0px; }
+  html:not(.motion-off).reveal-ready [data-reveal="manifest"] > .window { clip-path: inset(0 100% 0 0); }
+  html:not(.motion-off).reveal-ready [data-reveal="manifest"].is-visible > .window { clip-path: inset(0 0% 0 0); transition: clip-path 850ms cubic-bezier(.22,1,.36,1); }
+  html:not(.motion-off).reveal-ready [data-reveal="manifest"]:focus-within > .window { clip-path: inset(0 0% 0 0); }
+  html:not(.motion-off).reveal-ready [data-reveal="signal"].is-visible { animation: chapter-signal 1100ms ease-out both; }
+}
+@keyframes chapter-signal { from { box-shadow: 0 0 0 12px hsl(var(--primary) / .13); } to { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); } }
+@media (max-width: 767px) {
+  .chapter-cue { gap: 10px; min-height: 48px; margin-bottom: 20px; }
+  .chapter-label { font-size: 8px; }
+  .chapter-mark { width: 44px; height: 44px; }
+  .chapter-section { --entrance-x: 0px; }
+  [data-chapter="contact"] [data-reveal="arrival"], [data-chapter="skills"] .skills-category:nth-child(n) { --entrance-x: 0px; }
+}

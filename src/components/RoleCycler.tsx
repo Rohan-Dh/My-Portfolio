@@ -16,12 +16,12 @@ const letters = (node: HTMLElement, word: string) => {
 
 // Prerendered as "Backend Developer". After hydration the word scatters into sand and the next one settles out of it.
 const RoleCycler = () => {
-  const { motion } = useMotionPref();
+  const { motion, fine } = useMotionPref();
   const el = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const node = el.current;
-    if (!motion || !node || !node.animate) return;
+    if (!motion || !fine || !node || !node.animate) return;
     let i = 0;
     let timer = 0;
     let visible = true;
@@ -65,7 +65,7 @@ const RoleCycler = () => {
       io.disconnect();
       node.textContent = roleWords[0];
     };
-  }, [motion]);
+  }, [motion, fine]);
 
   return (
     <p className="mt-6 font-display text-[1.15rem] font-normal tracking-[0.02em] text-primary-strong sm:text-2xl">

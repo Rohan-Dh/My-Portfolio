@@ -7,7 +7,7 @@ const CommandHint = ({ onClick }: { onClick: () => void }) => {
     <button
       type="button"
       onClick={onClick}
-      aria-label="Open command palette"
+      aria-label={`Open command palette (${mac ? "⌘K" : "Ctrl K"})`}
       className="inline-flex h-11 items-center rounded-md border border-input px-3 font-display text-[14px] tracking-[0.04em] text-muted-foreground hover:border-primary hover:text-foreground"
     >
       {mac ? "⌘K" : "Ctrl K"}

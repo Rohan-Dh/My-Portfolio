@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Copy, Mail } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/notifications";
 import { education, extras, profile } from "@/data/profile";
 import { useTimeline } from "@/hooks/use-timeline";
 import { copyEmail } from "@/lib/copy-email";
@@ -14,7 +14,8 @@ export const Education = () => {
   useTimeline(root);
   return (
     <Section id="education" title="Education" eyebrow="Training arc">
-      <div data-reveal className="log-card lg:max-w-[66.667%]">
+      <div data-reveal="logbook" className="lg:max-w-[66.667%]">
+      <div className="log-card">
         <span aria-hidden className="pennant">
           Ongoing
         </span>
@@ -43,6 +44,7 @@ export const Education = () => {
         </div>
         </div>
       </div>
+      </div>
     </Section>
   );
 };
@@ -52,7 +54,7 @@ const field =
 
 // Dark like the band it sits in (the band is dark in both themes), so it never flashes a light block.
 const ContactForm = () => (
-  <div data-reveal className="glass h-fit rounded-[10px] border p-5 text-card-foreground md:p-6">
+  <div data-reveal="arrival" className="glass h-fit rounded-[10px] border p-5 text-card-foreground md:p-6">
   <form method="POST" action={profile.formAction} className="space-y-4">
     <div>
       <label htmlFor="name" className="mb-1.5 block font-display text-[15px] font-normal tracking-[0.04em]">

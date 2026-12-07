@@ -1,0 +1,38 @@
+/**
+ * Adapted from Magic UI's Animated Beam, featured on 21st.dev:
+ * https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-beam.tsx
+ * Uses fixed coordinates and CSS instead of DOM measurements and Motion.
+ *
+ * MIT License — Copyright (c) Magic UI
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+import type { CSSProperties } from "react";
+
+export default function AnimatedBeam({ from, to, curvature = 0, delay = 0 }: {
+  from: readonly [number, number];
+  to: readonly [number, number];
+  curvature?: number;
+  delay?: number;
+}) {
+  const d = `M ${from[0]},${from[1]} Q ${(from[0] + to[0]) / 2},${from[1] - curvature} ${to[0]},${to[1]}`;
+  return (
+    <g fill="none" strokeLinecap="round" style={{ "--beam-delay": `${delay}s` } as CSSProperties}>
+      <path d={d} className="skills-beam-track" />
+      <path d={d} pathLength="1" className="skills-beam-pulse" />
+    </g>
+  );
+}

@@ -1,30 +1,29 @@
-import { experience } from "@/data/profile";
+import { nestWork } from "@/data/profile";
 
-const bullets = experience[0].bullets;
 
 interface Stage {
   label: string;
   /** Balanced label lines for the horizontal layout. */
   lines: string[];
   caption: string;
-  /** Index into experience[0].bullets, so the text has one source. */
-  bullet: number;
+  /** Named work claim from profile.ts. */
+  bullet: keyof typeof nestWork;
 }
 
 export const stages: Stage[] = [
-  { label: "Client · API key", lines: ["Client", "API key"], caption: "Requests arrive with an API key.", bullet: 1 },
-  { label: "Permissions · Tenant isolation · 2FA", lines: ["Permissions", "Tenant isolation", "2FA"], caption: "Permissions, two-factor authentication and tenant isolation.", bullet: 1 },
-  { label: "REST API", lines: ["REST API"], caption: "Node.js, Express and TypeScript.", bullet: 0 },
-  { label: "Job on Redis + BullMQ", lines: ["Job on", "Redis + BullMQ"], caption: "Work is queued as a job.", bullet: 2 },
-  { label: "Background worker", lines: ["Background", "worker"], caption: "A worker sends SMS.", bullet: 2 },
-  { label: "Webhooks · Scheduled jobs", lines: ["Webhooks", "Scheduled jobs"], caption: "Webhook delivery and scheduled jobs.", bullet: 2 },
-  { label: "PostgreSQL · MySQL/MariaDB (Prisma)", lines: ["PostgreSQL", "MySQL/MariaDB", "(Prisma)"], caption: "Data layer with Prisma.", bullet: 3 },
-  { label: "Docker · Linux VPS", lines: ["Docker · Linux VPS"], caption: "Deployments and production troubleshooting.", bullet: 4 },
+  { label: "Client · API key", lines: ["Client", "API key"], caption: "Requests arrive with an API key.", bullet: "security" },
+  { label: "Permissions · Tenant isolation · 2FA", lines: ["Permissions", "Tenant isolation", "2FA"], caption: "Permissions, two-factor authentication and tenant isolation.", bullet: "security" },
+  { label: "REST API", lines: ["REST API"], caption: "Node.js, Express and TypeScript.", bullet: "api" },
+  { label: "Job on Redis + BullMQ", lines: ["Job on", "Redis + BullMQ"], caption: "Work is queued as a job.", bullet: "queues" },
+  { label: "Background worker", lines: ["Background", "worker"], caption: "A worker sends SMS.", bullet: "queues" },
+  { label: "Webhooks · Scheduled jobs", lines: ["Webhooks", "Scheduled jobs"], caption: "Webhook delivery and scheduled jobs.", bullet: "queues" },
+  { label: "PostgreSQL · MySQL/MariaDB (Prisma)", lines: ["PostgreSQL", "MySQL/MariaDB", "(Prisma)"], caption: "Data layer with Prisma.", bullet: "data" },
+  { label: "Docker · Linux VPS", lines: ["Docker · Linux VPS"], caption: "Deployments and production troubleshooting.", bullet: "deployment" },
 ];
 
 export const NODES = 7;
 export const RAIL = 7;
-export const bulletText = (i: number) => bullets[stages[i].bullet];
+export const bulletText = (i: number) => nestWork[stages[i].bullet];
 export const note = ["v1 on MariaDB → v2 on PostgreSQL", "database migrations"];
 
 export function wrap(text: string, max: number) {

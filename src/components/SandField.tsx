@@ -19,7 +19,7 @@ const SandField = ({ seeds }: { seeds: number[][] }) => {
       io.disconnect();
       void import("@/effects/sand").then((m) => {
         if (!dead) off = m.initSand(c, host, seeds);
-      });
+      }).catch(() => { /* static background */ });
     }, { rootMargin: "50% 0px" });
     io.observe(host);
     return () => {

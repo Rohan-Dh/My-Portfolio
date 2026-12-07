@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-// Fade-in on scroll, once. Anything on screen at mount is never hidden, and nothing is hidden before JS runs.
+// Replay entrances after an item leaves the viewport completely. Visible and focused content stays put.
 export function useReveal() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -9,17 +9,14 @@ export function useReveal() {
       el.style.setProperty("--i", String(Math.min(sibs.indexOf(el), 6)));
     });
     const vh = window.innerHeight;
-    const pending = els.filter((el) => {
-      // Skip the rect read inside content-visibility sections: it would force their layout. They are below the fold anyway.
+    els.forEach((el) => {
       if (!el.closest(".cv") && el.getBoundingClientRect().top < vh) {
         el.classList.add("is-visible");
-        return false;
       }
-      return true;
     });
     document.documentElement.classList.add("reveal-ready");
     if (!("IntersectionObserver" in window)) {
-      pending.forEach((el) => el.classList.add("is-visible"));
+      els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
     const io = new IntersectionObserver(
@@ -27,12 +24,20 @@ export function useReveal() {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("is-visible");
-            io.unobserve(e.target);
           }
         }),
-      { rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0 },
     );
-    pending.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // A separate exit boundary exceeds the bounded entrance offsets, so resetting a transform
+    // cannot make an element intersect again and flicker at the viewport edge.
+    const rearm = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && !entry.target.matches(":focus-within")) {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    }, { rootMargin: "32px 0px 32px 0px" });
+    els.forEach((el) => { io.observe(el); rearm.observe(el); });
+    return () => { io.disconnect(); rearm.disconnect(); };
   }, []);
 }

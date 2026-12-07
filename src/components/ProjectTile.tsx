@@ -36,6 +36,8 @@ const ProjectTile = ({ p, i, hidden, anim, className = "" }: Props) => {
       id={projectId(i)}
       hidden={hidden}
       data-hit={hit}
+      data-reveal="map"
+      enabled={motion && fine}
       theme={resolvedTheme === "dark" ? "dark" : "light"}
       spotlightColor={resolvedTheme === "dark" ? "hsl(42 90% 52%)" : "hsl(205 72% 40%)"}
       intensity={0.18}

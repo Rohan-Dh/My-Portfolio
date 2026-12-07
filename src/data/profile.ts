@@ -2,7 +2,15 @@ export const SITE_URL = "https://www.rohandhungana.com.np";
 
 export const profile = {
   name: "Rohan Dhungana",
+  updated: "2026-12-07",
+  metaDescription: "Rohan Dhungana, backend developer in Bhaktapur, Nepal. Builds APIs, queues and workers with Node.js, TypeScript, PostgreSQL, Redis, BullMQ. Open to remote work.",
+  socialDescription: "Backend developer in Bhaktapur, Nepal, building APIs, queues and background workers with Node.js, TypeScript, PostgreSQL, Redis and BullMQ. Open to remote work.",
   title: "Backend Developer",
+  company: "Nest Nepal",
+  product: "NestSMS",
+  joined: "Feb 2026",
+  joinedLong: "February 2026",
+  emisCommits: { own: 69, total: 242 },
   location: "Bhaktapur, Nepal",
   status: "Open to remote work",
   email: "rohandhungana2002@gmail.com",
@@ -28,6 +36,7 @@ export const sections = [
 ] as const;
 
 export interface Experience {
+  id: string;
   dates: string;
   role: string;
   company: string;
@@ -38,23 +47,27 @@ export interface Experience {
   link?: { href: string; label: string };
 }
 
+export const nestWork = {
+  api: "Build and maintain REST APIs in Node.js, Express and TypeScript.",
+  security: "API keys, permissions and two-factor authentication with tenant isolation, so one customer never sees another's data.",
+  queues: "SMS processing and bulk messaging: background workers, webhook delivery and scheduled jobs on Redis + BullMQ.",
+  data: "Data layer on PostgreSQL and MySQL/MariaDB with Prisma ORM; database migrations, including moving from MariaDB to PostgreSQL (v1 → v2 platform migration).",
+  deployment: "Docker, Linux VPS deployments and production troubleshooting; Git-based collaborative workflow with PR reviews.",
+};
+
 export const experience: Experience[] = [
   {
+    id: "exp-0",
     dates: "Feb 2026 – Present",
     role: "Backend Developer",
     company: "Nest Nepal (NestSMS)",
     place: "Nepal",
     summary: "NestSMS is a multi-tenant SMS platform (v1 on MariaDB, v2 on PostgreSQL).",
-    bullets: [
-      "Build and maintain REST APIs in Node.js, Express and TypeScript.",
-      "API keys, permissions and two-factor authentication with tenant isolation, so one customer never sees another's data.",
-      "SMS processing and bulk messaging: background workers, webhook delivery and scheduled jobs on Redis + BullMQ.",
-      "Data layer on PostgreSQL and MySQL/MariaDB with Prisma ORM; database migrations, including moving from MariaDB to PostgreSQL (v1 → v2 platform migration).",
-      "Docker, Linux VPS deployments and production troubleshooting; Git-based collaborative workflow with PR reviews.",
-    ],
+    bullets: Object.values(nestWork),
     tech: ["Node.js", "Express", "TypeScript", "PostgreSQL", "MySQL/MariaDB", "Prisma", "Redis", "BullMQ", "Docker", "Linux", "REST APIs"],
   },
   {
+    id: "exp-1",
     dates: "Sep 2024 – Jul 2025",
     role: "Backend contributor",
     company: "Education Management Information System (team project)",
@@ -70,6 +83,8 @@ export const experience: Experience[] = [
 ];
 
 export interface Project {
+  id: string;
+  evidenceSkills?: string[];
   title: string;
   badge?: string;
   description: string;
@@ -80,6 +95,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "project-0",
+    evidenceSkills: ["JWT/OAuth 2.0"],
     title: "Sales Leaderboard API",
     featured: true,
     description:
@@ -88,6 +105,8 @@ export const projects: Project[] = [
     links: [{ href: "https://github.com/Rohan-Dh/Sales", label: "Repo", kind: "repo" }],
   },
   {
+    id: "project-1",
+    evidenceSkills: ["JWT/OAuth 2.0"],
     title: "OAuth 2.0 + PKCE, built from scratch",
     badge: "Learning project",
     description:
@@ -96,6 +115,7 @@ export const projects: Project[] = [
     links: [{ href: "https://github.com/Rohan-Dh/OAuth-with-Auth-Resource-and-Client", label: "Repo", kind: "repo" }],
   },
   {
+    id: "project-2",
     title: "MarketStat — inventory & profit tracking",
     description:
       "Django app for a trader to record purchases, sell quantities to buyers and see profit/loss per transaction, with a Chart.js sales-analysis view that groups by hour, day, week or month depending on the date range.",
@@ -104,19 +124,33 @@ export const projects: Project[] = [
   },
 ];
 
-export const otherProjects = [
+export interface OtherProject {
+  id: string;
+  title: string;
+  badge?: string;
+  description: string;
+  evidenceSkills?: string[];
+  links: { href: string; label: string }[];
+}
+
+export const otherProjects: OtherProject[] = [
   {
+    id: "other-0",
+    evidenceSkills: ["JWT/OAuth 2.0"],
     title: "NestJS CRUD with Google sign-in",
     badge: "WIP",
     description: "NestJS + TypeORM API with Google OAuth via Arctic (PKCE, state in Redis), JWT access/refresh tokens.",
     links: [{ href: "https://github.com/Rohan-Dh/NESTJS-CRUD", label: "Repo" }],
   },
   {
+    id: "other-1",
     title: "URL Shortener (Django)",
     description: "Server-rendered URL shortener with Base62 codes, click counts, expiry and QR codes.",
     links: [{ href: "https://github.com/Rohan-Dh/Url-Shortener", label: "Repo" }],
   },
   {
+    id: "other-2",
+    evidenceSkills: ["C"],
     title: "DSA & Numerical Methods in C",
     description:
       "Data structures (stacks, BST, hashing with linear/quadratic probing) and 26 numerical-method programs (bisection, Newton-Raphson, Gauss-Seidel, LU, Simpson's rule…).",
@@ -194,7 +228,7 @@ export const stackMarquee = [
 
 export const roleWords = ["Backend Developer", "Node.js · TypeScript", "PostgreSQL · Redis · BullMQ", "Linux (Arch + Hyprland)"];
 
-export const aboutIntro = `I'm Rohan, a backend developer from ${profile.location}, open to remote work. Since February 2026 I've been working on NestSMS at Nest Nepal.`;
+export const aboutIntro = `I'm Rohan, a backend developer from ${profile.location}, open to remote work. Since ${profile.joinedLong} I've been working on ${profile.product} at ${profile.company}.`;
 
 export const faq: { q: string; a: string }[] = [
   {

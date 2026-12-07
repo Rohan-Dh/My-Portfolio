@@ -92,6 +92,13 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
   const gl2 = canvas.getContext("webgl2", opts) as WebGL2RenderingContext | null;
   const gl = (gl2 ?? canvas.getContext("webgl", opts)) as WebGLRenderingContext | null;
   if (!gl) return () => {};
+  // Software WebGL can monopolize the CPU even when the device reports many cores.
+  const debug = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
+  if (/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer)) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return () => {};
+  }
 
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)!;
@@ -289,6 +296,7 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
 
   let raf = 0;
   let last = 0;
+  let lastDraw = 0;
   let acc = 0;
   let visible = false;
   const frame = (now: number) => {
@@ -301,7 +309,10 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
       acc -= 1 / 60;
       n++;
     }
-    if (n) draw();
+    if (n && now - lastDraw >= 1000 / 30 - 1) {
+      lastDraw = now;
+      draw();
+    }
   };
   const start = () => {
     if (raf || !visible || document.hidden) return;

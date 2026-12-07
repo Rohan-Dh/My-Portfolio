@@ -1,19 +1,23 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
+import { renderMetadata } from "./src/lib/seo";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   server: {
-    host: "::",
+    host: "127.0.0.1",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  preview: { host: "127.0.0.1" },
+  plugins: [react(), {
+    name: "portfolio-metadata",
+    transformIndexHtml: (html) => html.replace("<!--seo-outlet-->", renderMetadata()),
+  }],
   base: "/",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
   },
-}));
+});

@@ -1,4 +1,4 @@
-import { wavePath as wave } from "./Waves";
+import { wavePath as wave } from "@/lib/wave-path";
 
 // Original hand-drawn SVG (no official One Piece artwork): a small ship with a compass-star sail emblem on looping waves.
 // Animated purely with CSS (.gl-* in index.css); static under reduced motion / motion-off.

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile, sections } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { setMotion, useMotionPref } from "@/hooks/use-motion-pref";
 import { useNepalClock } from "@/hooks/use-nepal-clock";
 import { ShipG } from "./Waves";
 import ThemeToggle from "./ThemeToggle";
@@ -10,42 +9,31 @@ import CommandHint from "./CommandHint";
 
 const ids = sections.map((s) => s.id);
 
-const MotionToggle = ({ className = "" }: { className?: string }) => {
-  const { motion, system } = useMotionPref();
-  return (
-    <button
-      type="button"
-      aria-pressed={motion}
-      aria-label={system ? "Motion (off: your system prefers reduced motion)" : "Motion"}
-      aria-disabled={system}
-      onClick={() => !system && setMotion(!motion)}
-      className={`inline-flex h-11 items-center gap-1.5 rounded-md border border-input px-3 font-display text-[14px] tracking-[0.04em] hover:border-primary ${className}`}
-    >
-      <span aria-hidden className={`h-2 w-2 rounded-full ${motion ? "bg-primary" : "bg-muted-foreground"}`} />
-      motion {motion ? "on" : "off"}
-    </button>
-  );
-};
-
 const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(ids);
   const clock = useNepalClock();
   const sea = useRef<HTMLDivElement>(null);
 
-  // Scroll progress: one passive listener writing a transform, no state and no layout reads.
+  // Measure on layout changes; scrolling only writes a transform once per frame.
   useEffect(() => {
     let raf = 0;
+    let max = 0;
     const update = () => {
       raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
       sea.current?.style.setProperty("--sp", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
     };
     const onScroll = () => (raf ||= requestAnimationFrame(update));
-    update();
+    const measure = () => { max = document.documentElement.scrollHeight - window.innerHeight; onScroll(); };
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
+    window.addEventListener("resize", measure);
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      resize.disconnect();
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -67,7 +55,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                   href={`#${s.id}`}
                   aria-label={`Section: ${s.label}`}
                   aria-current={active === s.id ? "location" : undefined}
-                  className="group flex h-11 w-9 items-center justify-center rounded-md"
+                  className="group flex h-11 w-11 items-center justify-center rounded-md"
                 >
                   <span aria-hidden className="island" data-active={active === s.id} />
                   <span
@@ -84,7 +72,7 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
         <a href="#top" className="inline-flex min-h-[44px] items-center font-display text-[15px] font-normal tracking-[0.04em] md:hidden">
           rohan@arch:~
         </a>
-        <p aria-hidden className="hidden font-display text-[14px] tracking-[0.04em] text-muted-foreground md:block">
+        <p aria-hidden className="hidden font-display text-[14px] tracking-[0.04em] text-muted-foreground lg:block">
           rohan@arch:~
         </p>
         <div className="flex items-center gap-1 md:gap-1.5">
@@ -92,7 +80,6 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
             NPT {clock ?? "--:--"}
           </p>
           <CommandHint onClick={onOpenPalette} />
-          <MotionToggle className="hidden md:inline-flex" />
           <ThemeToggle />
           <button
             type="button"
@@ -124,9 +111,6 @@ const StatusBar = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
               <a href={profile.resume} download className="flex min-h-[44px] items-center font-display text-base tracking-[0.05em] text-muted-foreground hover:text-primary">
                 Résumé
               </a>
-            </li>
-            <li className="pt-1">
-              <MotionToggle />
             </li>
           </ul>
         </nav>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { useIdleReady } from "@/hooks/use-enhance";
 import { useMotionPref } from "@/hooks/use-motion-pref";
+import { Waves } from "./Waves";
 import GoingMerry from "./GoingMerry";
 
 /**
@@ -12,6 +14,7 @@ const LiquidSea = () => {
   const seaRef = useRef<HTMLCanvasElement>(null);
   const sprayRef = useRef<HTMLCanvasElement>(null);
   const shipRef = useRef<HTMLDivElement>(null);
+  const ready = useIdleReady();
   const { motion, fine } = useMotionPref();
   const [hinted, setHinted] = useState(false);
 
@@ -20,7 +23,7 @@ const LiquidSea = () => {
     const seaCanvas = seaRef.current;
     const sprayCanvas = sprayRef.current;
     const shipEl = shipRef.current;
-    if (!host || !seaCanvas || !sprayCanvas || !shipEl) return;
+    if (!ready || !host || !seaCanvas || !sprayCanvas || !shipEl) return;
 
     let off = () => {};
     let dead = false;
@@ -38,9 +41,9 @@ const LiquidSea = () => {
             interactive: motion,
             onInteract: () => setHinted(true),
           });
-        });
+        }).catch(() => { /* retain the static SVG sea when the enhancement fails */ });
       },
-      { rootMargin: "100% 0px" },
+      { rootMargin: "100px" },
     );
     io.observe(host);
 
@@ -49,20 +52,23 @@ const LiquidSea = () => {
       io.disconnect();
       off();
     };
-  }, [motion]);
+  }, [ready, motion]);
 
   return (
     <div
       ref={hostRef}
+      data-footer-sea
       aria-hidden="true"
       className={`relative mt-6 h-[260px] w-full touch-pan-y select-none overflow-hidden sm:h-[290px] md:mt-8 md:h-[330px] ${
-        motion ? "cursor-grab active:cursor-grabbing" : ""
+        motion && fine ? "cursor-grab active:cursor-grabbing" : ""
       }`}
       style={{
         background:
           "linear-gradient(180deg, transparent 0%, hsl(var(--footer-sea-deep) / 0.14) 55%, hsl(var(--footer-bg-deep)) 100%)",
       }}
     >
+      <Waves className="absolute inset-x-0 bottom-0 h-32 opacity-35" />
+
       {/* Background & body Liquid ASCII sea */}
       <canvas ref={seaRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 

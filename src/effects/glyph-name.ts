@@ -8,7 +8,7 @@ const R = 90; // cursor influence radius (css px)
 /**
  * Footer name as a matrix of code glyphs sampled from the real (hidden-on-ready) text, so the layout box never changes.
  * Interactive: the pointer pushes glyphs away, heats them to the accent colour and re-rolls them (the footer link scramble).
- * Static (touch / reduced motion / motion-off): drawn once.
+ * Touch and mouse share the interaction. Reduced motion / motion-off draws once.
  */
 export function initGlyphName(root: HTMLElement, interactive: boolean) {
   const text = root.querySelector<HTMLElement>("[data-name-text]");
@@ -24,6 +24,7 @@ export function initGlyphName(root: HTMLElement, interactive: boolean) {
   let mx = -1e4;
   let my = -1e4;
   let inside = false;
+  let visible = true;
   let fg = "";
   let accent = "";
 
@@ -42,14 +43,13 @@ export function initGlyphName(root: HTMLElement, interactive: boolean) {
     // Rasterise each visible row at its real DOM position into a 1x offscreen mask, then sample a grid.
     const tcss = getComputedStyle(text);
     const size = parseFloat(tcss.fontSize);
-    // Small phone sizes: thin serif strokes are narrower than a readable glyph cell, so keep the real text.
-    if (size < 80) {
+    if (size < 24) {
       delete root.dataset.ready;
       pts = [];
       ctx.clearRect(0, 0, w, h);
       return;
     }
-    step = Math.max(5, Math.round(size / 34));
+    step = Math.max(2, Math.round(size / 34));
     const mask = document.createElement("canvas");
     mask.width = Math.ceil(w);
     mask.height = Math.ceil(h);
@@ -83,7 +83,7 @@ export function initGlyphName(root: HTMLElement, interactive: boolean) {
 
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
-    ctx.font = `700 ${Math.round(step * 1.2)}px "JetBrains Mono", ui-monospace, monospace`;
+    ctx.font = `700 ${Math.max(3, Math.round(step * 1.2))}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = fg;
@@ -99,6 +99,7 @@ export function initGlyphName(root: HTMLElement, interactive: boolean) {
   };
 
   const tick = () => {
+    if (!visible || document.hidden) { raf = 0; return; }
     let live = inside;
     for (const p of pts) {
       if (inside) {
@@ -157,20 +158,32 @@ export function initGlyphName(root: HTMLElement, interactive: boolean) {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   };
   let dead = false;
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) { inside = false; cancelAnimationFrame(raf); raf = 0; }
+  });
+  visibility.observe(root);
   // A failed web-font load still builds (fallback face), it just samples that face instead.
   void document.fonts.load(`1em ${getComputedStyle(text).fontFamily}`).then(start, start);
   if (interactive) {
     root.addEventListener("pointermove", move, { passive: true });
+    root.addEventListener("pointerdown", move, { passive: true });
     root.addEventListener("pointerleave", leave);
+    root.addEventListener("pointerup", leave);
+    root.addEventListener("pointercancel", leave);
   }
 
   return () => {
     dead = true;
     cancelAnimationFrame(raf);
+    visibility.disconnect();
     ro?.disconnect();
     mo?.disconnect();
     root.removeEventListener("pointermove", move);
+    root.removeEventListener("pointerdown", move);
     root.removeEventListener("pointerleave", leave);
+    root.removeEventListener("pointerup", leave);
+    root.removeEventListener("pointercancel", leave);
     delete root.dataset.ready;
     ctx.clearRect(0, 0, w, h);
   };

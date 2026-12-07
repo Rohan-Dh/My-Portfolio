@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ThemeProvider } from "next-themes";
-import { Toaster } from "@/components/ui/sonner";
+import ToastHost from "@/components/ToastHost";
 import AboutNeofetch from "@/components/AboutNeofetch";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Experience from "@/components/Experience";
@@ -37,7 +37,7 @@ const Page = () => {
     let dead = false;
     void import("@/effects").then((m) => {
       if (!dead) off = m.initEffects();
-    });
+    }).catch(() => { /* links remain readable */ });
     return () => {
       dead = true;
       off();
@@ -95,7 +95,7 @@ const Page = () => {
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
     <Page />
-    <Toaster />
+    <ToastHost />
   </ThemeProvider>
 );
 

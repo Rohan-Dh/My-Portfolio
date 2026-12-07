@@ -1,6 +1,7 @@
 import { lazy, Suspense, type AnchorHTMLAttributes } from "react";
 import { useEnhance } from "@/hooks/use-enhance";
 import { useTokens } from "@/hooks/use-tokens";
+import ErrorBoundary from "./ErrorBoundary";
 
 const StarBorder = lazy(() => import("./bits/StarBorder"));
 const DEFAULTS = {
@@ -36,6 +37,7 @@ const CtaLink = ({ tone, radius = 6, className = "", children, ...a }: Props) =>
   );
   if (!ui) return plain;
   return (
+    <ErrorBoundary fallback={plain}>
     <Suspense fallback={plain}>
       <StarBorder
         as="a"
@@ -55,6 +57,7 @@ const CtaLink = ({ tone, radius = 6, className = "", children, ...a }: Props) =>
         {children}
       </StarBorder>
     </Suspense>
+    </ErrorBoundary>
   );
 };
 

@@ -1,5 +1,6 @@
 import { useMounted } from "@/hooks/use-mounted";
 import { useSkill } from "@/lib/skill-context";
+import { navigateTo } from "@/lib/navigation";
 
 // Plain chips on the server and without JS; after mount each chip selects that skill in the skills explorer.
 const ChipList = ({ items, link = false }: { items: string[]; link?: boolean }) => {
@@ -16,7 +17,7 @@ const ChipList = ({ items, link = false }: { items: string[]; link?: boolean }) 
               aria-pressed={skill === t}
               onClick={() => {
                 select(t);
-                document.getElementById("skills")?.scrollIntoView();
+                navigateTo("skills");
               }}
             >
               {t}

@@ -1,19 +1,20 @@
 import { useRef, type ReactNode } from "react";
+import { CalendarDays, Compass, FolderGit2, GitCommitHorizontal, type LucideIcon } from "lucide-react";
 import { aboutIntro, profile, projects } from "@/data/profile";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { neofetchHead, neofetchLogo, neofetchRows } from "@/lib/neofetch";
 import Odometer from "./Odometer";
 import Section from "./Section";
 import TermColors from "./TermColors";
+import "./AboutNeofetch.css";
 
 
-// A brass weight: the value sits above its label, as before. Graduated widths on wide screens read as a stack of weights.
-const Stat = ({ value, suffix, label, className = "" }: { value: ReactNode; suffix?: string; label: string; className?: string }) => (
-  <div className={`weight ${className}`}>
-    <dt className="mono-label text-[13px] tracking-[0.05em]">{label}</dt>
-    <dd className="font-display text-[1.75rem] font-normal leading-none tracking-[0.02em]">
+const Stat = ({ value, suffix, label, Icon }: { value: ReactNode; suffix?: string; label: string; Icon: LucideIcon }) => (
+  <div className="about-fact">
+    <dt><span className="about-fact-icon"><Icon aria-hidden /></span><span>{label}</span></dt>
+    <dd>
       {value}
-      {suffix && <span className="text-lg">{suffix}</span>}
+      {suffix && <span className="about-fact-suffix">{suffix}</span>}
     </dd>
   </div>
 );
@@ -45,7 +46,7 @@ const AboutNeofetch = () => {
             <p>{aboutIntro}</p>
             <p className="text-muted-foreground">{profile.about}</p>
           </div>
-          <div data-reveal className="mt-8">
+          <div data-reveal="manifest" className="mt-8">
             <div ref={card} className="window tty-win tty tile">
               <div className="window-bar">
                 <i aria-hidden />
@@ -78,11 +79,14 @@ const AboutNeofetch = () => {
             </div>
           </div>
         </div>
-        <dl data-reveal className="grid grid-cols-2 gap-x-4 gap-y-6 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:gap-y-7 lg:pt-3">
-          <Stat value={<Odometer value={String(projects.length)} />} label="Featured projects" />
-          <Stat value={<Odometer value="69" />} suffix=" / 242" label="EMIS commits" className="lg:w-[88%]" />
-          <Stat value="Feb 2026" label="Joined Nest Nepal" className="col-span-2 lg:col-span-1 lg:w-[76%]" />
-        </dl>
+        <aside data-reveal className="about-facts lg:col-span-4 lg:col-start-9 lg:self-end" aria-labelledby="about-facts-h">
+          <div className="about-facts-heading"><Compass aria-hidden /><h3 id="about-facts-h">At a glance</h3><span aria-hidden>Profile</span></div>
+          <dl>
+            <Stat value={<Odometer value={String(projects.length)} />} label="Featured projects" Icon={FolderGit2} />
+            <Stat value={<Odometer value={String(profile.emisCommits.own)} />} suffix={` / ${profile.emisCommits.total}`} label="EMIS commits" Icon={GitCommitHorizontal} />
+            <Stat value={profile.joined} label={`Joined ${profile.company}`} Icon={CalendarDays} />
+          </dl>
+        </aside>
       </div>
     </Section>
   );

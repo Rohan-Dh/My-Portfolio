@@ -1,9 +1,5 @@
 // Original hand-drawn SVG parts shared by the hero, status bar, footer sea, request flow and 404 (no official artwork).
-export const wavePath = (y: number, amp: number, h = 140) => {
-  let d = `M0 ${y}`;
-  for (let x = 0; x < 1200; x += 100) d += ` q25 ${-amp} 50 0 t50 0`;
-  return `${d} V${h} H0 Z`;
-};
+import { wavePath } from "@/lib/wave-path";
 
 /** A tiny ship centred on (0,0), about 24 units square. Draw it inside any <svg> or <g>. */
 export const ShipG = () => (

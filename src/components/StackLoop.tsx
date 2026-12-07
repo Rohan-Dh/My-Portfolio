@@ -1,6 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { stackMarquee } from "@/data/profile";
 import { useMotionPref } from "@/hooks/use-motion-pref";
+import ErrorBoundary from "./ErrorBoundary";
+import { useNearViewport } from "@/hooks/use-near-viewport";
+import { useIdleReady } from "@/hooks/use-enhance";
 import { wrap } from "@/lib/layout";
 
 const StackWheel = lazy(() => import("./StackWheel"));
@@ -21,15 +24,11 @@ const Rail = () => (
  */
 const StackLoop = () => {
   const { motion } = useMotionPref(); // turns on its own unless reduced motion / motion-off
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const go = () => setReady(true);
-    if (document.readyState === "complete") go();
-    else addEventListener("load", go, { once: true });
-    return () => removeEventListener("load", go);
-  }, []);
+  const { ref, near } = useNearViewport<HTMLElement>();
+  const idle = useIdleReady();
+  const ready = near && idle && motion;
   return (
-    <section aria-label="Tech stack" className="stack-sea wave-edge relative">
+    <section ref={ref} aria-label="Tech stack" className="stack-sea wave-edge relative">
       <div className={`${wrap} relative z-10 flex items-baseline justify-between gap-4 pt-8 md:pt-10`}>
         <p className="mono-label text-muted-foreground" aria-hidden>
           Cargo hold · the stack
@@ -46,9 +45,11 @@ const StackLoop = () => {
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            <ErrorBoundary fallback={<Rail />}>
             <Suspense fallback={<Rail />}>
               <StackWheel motion={motion} />
             </Suspense>
+            </ErrorBoundary>
           </>
         ) : (
           <Rail />

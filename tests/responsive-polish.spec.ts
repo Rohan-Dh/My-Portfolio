@@ -1,0 +1,101 @@
+import { test, expect } from "@playwright/test";
+
+test("Linux terminal keeps mobile gutters, inline input, scrollback and shell shortcuts", async ({ page }, info) => {
+  await page.setViewportSize({ width: info.project.name === "mobile" ? 360 : 1280, height: 800 });
+  await page.goto("/#shell");
+  const terminal = page.locator("#shell"), input = page.getByRole("textbox", { name: "Terminal command" });
+  await expect(input).toBeVisible();
+  const box = (await terminal.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(16);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width - 16);
+  expect(await terminal.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("JetBrains Mono");
+  await expect(terminal.locator(".terminal-titlebar")).toContainText("rohan@arch: ~");
+  await expect(terminal.getByRole("group", { name: "Command shortcuts" })).toHaveCount(0);
+  const promptBox = (await terminal.locator(".terminal-command-row .terminal-prompt").boundingBox())!;
+  expect((await input.boundingBox())!.x).toBeGreaterThan(promptBox.x + promptBox.width);
+  await input.fill("echo first"); await input.press("Enter");
+  await input.fill("echo unfinished");
+  await input.press("ArrowUp"); await expect(input).toHaveValue("echo first");
+  await input.press("ArrowDown"); await expect(input).toHaveValue("echo unfinished");
+  await input.press("Control+c");
+  await expect(input).toHaveValue("");
+  await expect(page.getByRole("log")).toContainText("echo unfinished^C");
+  await input.fill("pending command");
+  await input.press("Control+a");
+  expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(0);
+  await input.press("Control+e");
+  expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(15);
+  await input.press("Control+u"); await expect(input).toHaveValue("");
+  await input.fill("keep suffix");
+  await input.evaluate((el: HTMLInputElement) => el.setSelectionRange(5, 5));
+  await input.press("Control+u"); await expect(input).toHaveValue("suffix");
+  expect(await input.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(0);
+  await input.fill("echo done"); await input.press("Enter");
+  await input.press("Control+l");
+  await expect(page.getByRole("log")).toBeEmpty();
+  await input.press("ArrowUp"); await expect(input).toHaveValue("echo done");
+  await input.fill(`echo ${"long-output-".repeat(90)}`); await input.press("Enter");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await terminal.locator(".terminal-viewport").evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThan(4);
+  await expect(input).toBeInViewport();
+  await page.screenshot({ path: info.outputPath("linux-terminal.png") });
+});
+
+test("footer keeps water, ship, sky, compass and glyph effects on touch and tablet", async ({ browser }, info) => {
+  test.setTimeout(60_000);
+  const width = info.project.name === "mobile" ? 390 : 820;
+  const context = await browser.newContext({ viewport: { width, height: 1000 }, hasTouch: true, isMobile: true, colorScheme: "dark" });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  try {
+    await page.goto("http://127.0.0.1:4174/#contact");
+    const sea = page.locator("[data-footer-sea]");
+    await sea.scrollIntoViewIfNeeded();
+    await expect(sea).toHaveAttribute("data-sea-state", "animated");
+    await expect(sea).toHaveAttribute("data-sea-running", "true");
+    const canvas = sea.locator("canvas").first();
+    const pixels = () => canvas.evaluate(async (el: HTMLCanvasElement) => {
+      const data = el.getContext("2d")!.getImageData(0, 0, el.width, el.height).data;
+      const hash = await crypto.subtle.digest("SHA-256", new Uint8Array(data).buffer);
+      return Array.from(new Uint8Array(hash)).join(",");
+    });
+    const first = await pixels();
+    await expect.poll(pixels).not.toBe(first);
+    await expect(page.locator(".footer-compass")).toBeVisible();
+    await expect(page.locator(".moon-sky .moon")).toBeVisible();
+    await expect(page.locator(".moon-sky .cloud").first()).toBeVisible();
+    const glyph = page.locator(".glyph-name");
+    await expect(glyph).toHaveAttribute("data-ready", "true");
+    expect(await glyph.locator("canvas").evaluate((el: HTMLCanvasElement) => el.getContext("2d")!.getImageData(0, 0, el.width, el.height).data.some((v, i) => i % 4 === 3 && v > 0))).toBe(true);
+    const ship = sea.locator("div").first();
+    const pose = await ship.getAttribute("style");
+    await expect.poll(() => ship.getAttribute("style")).not.toBe(pose);
+    await page.screenshot({ path: info.outputPath("footer-water.png") });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(sea).toHaveAttribute("data-sea-state", "static");
+    await expect(sea).toHaveAttribute("data-sea-running", "false");
+    const still = await pixels();
+    await page.waitForTimeout(150);
+    expect(await pixels()).toBe(still);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(sea).toHaveAttribute("data-sea-state", "animated");
+    await expect(sea).toHaveAttribute("data-sea-running", "true");
+    await page.locator("#shell").scrollIntoViewIfNeeded();
+    await expect(sea).toHaveAttribute("data-sea-running", "false");
+    expect(errors).toEqual([]);
+  } finally { await context.close(); }
+});
+
+test("refresh preserves the hero's top position and anchor navigation", async ({ page }) => {
+  await page.goto("/#top");
+  await page.evaluate(() => document.fonts.ready);
+  const baseline = await page.locator(".hero-copy").evaluate((el) => el.getBoundingClientRect().top);
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.locator("#top").evaluate((el) => el.getBoundingClientRect().top)).toBe(0);
+  expect(await page.locator(".hero-copy").evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(baseline, 0);
+  await page.goto("/#contact");
+  await expect.poll(() => page.locator("#contact").evaluate((el) => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(150);
+});

@@ -561,6 +561,8 @@ class FlipFluid {
     };
   }
 
+  private readonly sampledDensity = { density: 0, speed: 0 };
+
   sampleDensity(nx: number, ny: number): { density: number; speed: number } {
     const x = clamp(nx * this.simW, this.h * 0.5, this.simW - this.h * 0.5);
     const y = clamp(ny * this.simH, this.h * 0.5, this.simH - this.h * 0.5);
@@ -587,7 +589,9 @@ class FlipFluid {
     const iy = clamp(Math.floor(y * h1), 0, this.fNumY - 1);
     const vx = this.u[ix * n + iy];
     const vy = this.v[ix * n + iy];
-    return { density: d, speed: Math.hypot(vx, vy) };
+    this.sampledDensity.density = d;
+    this.sampledDensity.speed = Math.hypot(vx, vy);
+    return this.sampledDensity;
   }
 }
 
@@ -611,6 +615,8 @@ export function initLiquidSea({
   const seaCtx = seaCanvas.getContext("2d");
   const sprayCtx = sprayCanvas.getContext("2d");
   if (!seaCtx || !sprayCtx) return () => {};
+  host.dataset.seaState = interactive ? "animated" : "static";
+  host.dataset.seaRunning = "false";
 
   let W = 0;
   let H = 0;
@@ -621,6 +627,10 @@ export function initLiquidSea({
   let fluid!: FlipFluid;
   let surfY: Float32Array = new Float32Array(0);
   let surfSmooth: Float32Array = new Float32Array(0);
+  let surfaceTemp = new Float32Array(0);
+  let glyphs = new Uint8Array(0);
+  let tones = new Uint8Array(0);
+  let alphas = new Float32Array(0);
   let cellParticles: Uint8Array = new Uint8Array(0);
   let palette = readPalette(host);
 
@@ -647,6 +657,7 @@ export function initLiquidSea({
   };
 
   const build = (preserveShipX: boolean) => {
+    const oldWidth = W;
     const box = host.getBoundingClientRect();
     W = Math.max(300, Math.round(box.width));
     H = Math.max(180, Math.round(box.height));
@@ -663,18 +674,22 @@ export function initLiquidSea({
     sprayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     measureShip();
-    const prevRatio = preserveShipX && W > 0 ? shipX / W : 0.28;
+    const prevRatio = preserveShipX && oldWidth > 0 ? shipX / oldWidth : 0.28;
     shipX = clamp(prevRatio * W, -shipW * 0.44, W + shipW * 0.44);
     if (!preserveShipX) shipVx = BASE_SAIL_VX;
 
     fluid = new FlipFluid(W / H, 0.4);
     surfY = new Float32Array(fluid.fNumX);
     surfSmooth = new Float32Array(fluid.fNumX);
+    surfaceTemp = new Float32Array(fluid.fNumX);
+    glyphs = new Uint8Array(cols * rows);
+    tones = new Uint8Array(cols * rows);
+    alphas = new Float32Array(cols * rows);
     cellParticles = new Uint8Array(cols * rows);
 
     // Deterministic warm-up so the wave already has natural shape on frame 1
     simTime = 0;
-    for (let k = 0; k < 22; k++) {
+    for (let k = 0; k < 4; k++) {
       simTime += 1 / 60;
       fluid.step(1 / 60, simTime, -1, -1, 0, 0, (shipX / W) * fluid.simW);
     }
@@ -705,7 +720,7 @@ export function initLiquidSea({
     }
 
     // 2-pass 5-tap horizontal smoothing so the hull rides clean ocean swells instead of single-particle bumps
-    const tmp = new Float32Array(nx);
+    const tmp = surfaceTemp;
     for (let pass = 0; pass < 2; pass++) {
       const src = pass === 0 ? surfY : tmp;
       const dst = pass === 0 ? tmp : surfY;
@@ -853,10 +868,8 @@ export function initLiquidSea({
       }
     }
 
-    // Group glyphs by color bucket to minimize fillStyle state switches
-    const foamBatch: Array<{ ch: string; x: number; y: number; a: number }> = [];
-    const midBatch: Array<{ ch: string; x: number; y: number; a: number }> = [];
-    const deepBatch: Array<{ ch: string; x: number; y: number; a: number }> = [];
+    // Reuse typed buffers instead of allocating thousands of glyph objects every frame.
+    tones.fill(0);
 
     for (let row = 0; row < rows; row++) {
       const py = (row + 0.5) * cell;
@@ -882,8 +895,11 @@ export function initLiquidSea({
         const ch = CHARS[idx];
         const alpha = clamp(0.32 + intensity * 0.68, 0.28, 0.98);
 
+        const slot = row * cols + col;
+        glyphs[slot] = idx;
+        alphas[slot] = alpha;
         if (depthPx < cell * 1.5 || velBoost > 0.2 || (pCount > 0 && density < 0.35)) {
-          foamBatch.push({ ch, x: px, y: py, a: alpha });
+          tones[slot] = 3;
           // Foreground spray lip: only a thin crest band around the ship's waterline
           if (px >= sprayLeft && px <= sprayRight && depthPx >= -cell * 0.5 && depthPx <= cell * 1.35) {
             sprayCtx.fillStyle = palette.foam;
@@ -891,25 +907,23 @@ export function initLiquidSea({
             sprayCtx.fillText(ch, px, py);
           }
         } else if (depthPx < H * 0.24) {
-          midBatch.push({ ch, x: px, y: py, a: alpha });
+          tones[slot] = 2;
         } else {
-          deepBatch.push({ ch, x: px, y: py, a: clamp(alpha * 0.92, 0.25, 0.88) });
+          tones[slot] = 1;
+          alphas[slot] = clamp(alpha * 0.92, 0.25, 0.88);
         }
       }
     }
 
-    const paintBatch = (color: string, list: Array<{ ch: string; x: number; y: number; a: number }>) => {
-      if (!list.length) return;
-      seaCtx.fillStyle = color;
-      for (const item of list) {
-        seaCtx.globalAlpha = item.a;
-        seaCtx.fillText(item.ch, item.x, item.y);
+    const colors = [palette.deep, palette.mid, palette.foam];
+    for (let tone = 1; tone <= 3; tone++) {
+      seaCtx.fillStyle = colors[tone - 1];
+      for (let slot = 0; slot < tones.length; slot++) {
+        if (tones[slot] !== tone) continue;
+        seaCtx.globalAlpha = alphas[slot];
+        seaCtx.fillText(CHARS[glyphs[slot]], ((slot % cols) + 0.5) * cell, (Math.floor(slot / cols) + 0.5) * cell);
       }
-    };
-
-    paintBatch(palette.deep, deepBatch);
-    paintBatch(palette.mid, midBatch);
-    paintBatch(palette.foam, foamBatch);
+    }
     seaCtx.globalAlpha = 1;
     sprayCtx.globalAlpha = 1;
 
@@ -942,6 +956,7 @@ export function initLiquidSea({
     return () => {
       mo.disconnect();
       ro.disconnect();
+      host.dataset.seaState = "fallback";
     };
   }
 
@@ -951,6 +966,7 @@ export function initLiquidSea({
 
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
+    if (now - lastNow < 1000 / 30 - 1) return; // cap decorative physics at 30 fps
     const dt = clamp((now - lastNow) / 1000, 1 / 120, 1 / 30);
     lastNow = now;
     simTime += dt;
@@ -973,6 +989,7 @@ export function initLiquidSea({
 
   const start = () => {
     if (raf || !visible || document.hidden) return;
+    host.dataset.seaRunning = "true";
     lastNow = performance.now();
     raf = requestAnimationFrame(frame);
   };
@@ -980,6 +997,7 @@ export function initLiquidSea({
   const stop = () => {
     cancelAnimationFrame(raf);
     raf = 0;
+    host.dataset.seaRunning = "false";
   };
 
   const io = new IntersectionObserver(([e]) => {
@@ -1077,8 +1095,10 @@ export function initLiquidSea({
     markInteracted();
   };
 
-  const onUp = () => {
+  const onUp = (event: PointerEvent) => {
     ptr.down = false;
+    // Touch has no hover: release its influence so a scroll/tap cannot keep paddling forever.
+    if (event.pointerType === "touch") onLeave();
   };
 
   host.addEventListener("pointermove", onMove, { passive: true });
@@ -1091,6 +1111,7 @@ export function initLiquidSea({
 
   return () => {
     stop();
+    host.dataset.seaState = "fallback";
     clearTimeout(rt);
     io.disconnect();
     mo.disconnect();

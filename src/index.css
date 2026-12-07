@@ -2,6 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Existing Google Fonts, self-hosted to remove third-party CSS/font waterfalls. Licenses: public/fonts/*-OFL.txt. */
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/im-fell-english-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/im-fell-english-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IM Fell English SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/im-fell-english-sc-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Metric-matched fallback keeps CLS low while IM Fell English loads. */
 @font-face {
   font-family: "Fell Body Fallback";
@@ -26,11 +81,6 @@
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
-}
-@property --p {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
 }
 
 @layer base {
@@ -74,7 +124,6 @@
     --plank-edge: 28 46% 40%;
     --grid: 28 45% 25% / 0.09;
     --grain: 0.05;
-    --ascii: 205 86% 25%;
     --radius: 0.625rem;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --win-shadow: 0 1px 0 hsl(34 30% 68%), 0 12px 32px -16px hsl(26 45% 11% / 0.28);
@@ -154,7 +203,6 @@
     --plank-edge: 25 48% 9%;
     --grid: 40 34% 91% / 0.06;
     --grain: 0.06;
-    --ascii: 42 92% 62%;
     --win-shadow: 0 1px 0 hsl(219 30% 22%), 0 12px 32px -16px #000;
   }
 
@@ -495,15 +543,9 @@
   }
 }
 
-/* Off-screen sections skip layout and paint until they near the viewport; `auto` remembers the real height once rendered. */
-.cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
-}
-/* Set on first interaction / hash: anchor jumps otherwise land short while sections above swap placeholder for real heights. */
-.cv-off .cv {
-  content-visibility: visible;
-}
+/* Skip offscreen layout. Navigation caches real content-box sizes before a jump. */
+.cv { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+.cv-off .cv { content-visibility: visible; }
 
 /* ---------- Hero ---------- */
 .caret {
@@ -513,34 +555,6 @@
   margin-left: 2px;
   vertical-align: text-bottom;
   background: hsl(var(--primary));
-}
-.h1-line {
-  position: relative;
-  display: inline-block;
-}
-.h1-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.08em; /* just under the letters: this display face has no descenders, so the line box bottom sits far below them */
-  height: 2px;
-  background: hsl(var(--primary));
-  transform: scaleX(0); /* hover-only accent: hidden at rest, retracts on leave */
-  transform-origin: right;
-  transition: transform 450ms var(--ease-out);
-}
-.h1-line:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-html.motion-off .h1-line::after {
-  transition: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .h1-line::after {
-    transition: none;
-  }
 }
 
 /* ---------- Hero sea, below-deck band, wave edges ---------- */
@@ -579,113 +593,7 @@ html.motion-off .h1-line::after {
   mask: var(--wave) 0 0 / 160px 100% repeat-x;
 }
 
-/* Poster pinned slightly askew on wide screens; straight while the pointer or keyboard is on it so the lens stays exact. */
-@media (min-width: 1024px) {
-  html:not(.motion-off) .poster-tilt {
-    rotate: -1.5deg;
-    transition: rotate 200ms var(--ease-out);
-  }
-  html:not(.motion-off) .poster-tilt:hover,
-  html:not(.motion-off) .poster-tilt:focus-within {
-    rotate: 0deg;
-  }
-}
-
-/* ---------- ASCII portrait lens ---------- */
-.lens-box {
-  --x: 50%;
-  --y: 50%;
-  --r: 0px;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 640 / 722;
-}
-.lens-box canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 250ms;
-}
-.lens-box picture,
-.lens-box img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.lens-box.is-ascii canvas {
-  opacity: 1;
-}
-.lens-box.is-decoding {
-  --p: 0%;
-  transition: --p 700ms linear;
-}
-.lens-box.is-decoding.decode-go {
-  --p: 100%;
-}
-.lens-box.is-decoding img {
-  clip-path: inset(var(--p) 0 0 0);
-}
-.lens-box.is-decoding canvas {
-  opacity: 1;
-  clip-path: inset(0 0 calc(100% - var(--p)) 0);
-}
-.lens-box.is-decoding::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  top: var(--p);
-  height: 2px;
-  background: hsl(var(--primary));
-  box-shadow: 0 0 16px hsl(var(--primary));
-}
-.lens-box.is-lens img {
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 24px), transparent 100%);
-  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 24px), transparent 100%);
-}
-.lens-box.is-photo canvas {
-  opacity: 0;
-}
-.lens-box.is-photo img {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.lens-ring,
-.lens-scan {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  --o: 0;
-}
-.lens-ring {
-  left: var(--x);
-  top: var(--y);
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  transform: translate(-50%, -50%);
-  border: 2px solid hsl(var(--primary));
-  border-radius: 9999px;
-  box-shadow: 0 0 24px hsl(var(--primary) / 0.35);
-}
-.lens-scan {
-  left: 0;
-  right: 0;
-  top: var(--y);
-  height: 1px;
-  background: hsl(var(--primary) / 0.6);
-}
-.lens-box.is-lens:not(.is-photo) .lens-ring,
-.lens-box.is-lens:not(.is-photo) .lens-scan {
-  opacity: var(--o);
-}
-
-/* ---------- Hero sand area: clicks and double-clicks stir/pour sand, so its text (and the poster) is not selectable ---------- */
+/* ---------- The hero's pointer-driven artwork and text cannot be selected while interacting. ---------- */
 .hero-static {
   -webkit-user-select: none;
   user-select: none;
@@ -782,7 +690,7 @@ html.motion-off .h1-line::after {
   position: absolute;
   left: 0;
   top: 0;
-  --t: calc(var(--a) + var(--rot));
+  --t: calc(var(--a) + var(--rot) + var(--drag, 0deg));
   transform: rotate(var(--t)) translateY(calc(var(--R) * -1)) rotate(calc(var(--t) * -1));
   transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -882,7 +790,7 @@ html.motion-off .h1-line::after {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* Clamped in CSS (not after hydration) so the list height never changes after first paint; the floating card shows the full text. */
-  html:not(.motion-off) .idx-desc {
+  html:not(.motion-off) .project-index-ready .idx-desc {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -901,9 +809,6 @@ html.motion-off .h1-line::after {
   html:not(.motion-off) .caret {
     animation: blink 1.1s steps(1) infinite;
   }
-  html:not(.motion-off) .h1-line {
-    animation: h1-settle 600ms var(--ease-out) both;
-  }
   html:not(.motion-off) .tile-a {
     animation: tile-in-a 200ms var(--ease-out) both;
   }
@@ -914,9 +819,8 @@ html.motion-off .h1-line::after {
   /* .reveal-ready is added once JS runs, so prerendered content is never hidden */
   html:not(.motion-off).reveal-ready [data-reveal] {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 60ms);
+    transform: translate(var(--entrance-x, 0px), var(--entrance-y, 20px)) scale(var(--entrance-scale, 1)) rotate(var(--entrance-rotate, 0deg));
+    transition: none;
   }
   html:not(.motion-off).reveal-ready [data-reveal="mask"] {
     opacity: 1;
@@ -924,20 +828,30 @@ html.motion-off .h1-line::after {
   }
   html:not(.motion-off).reveal-ready [data-reveal="mask"] .h2-line {
     display: block;
-    transform: translateY(105%);
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate(var(--heading-x, 0%), var(--heading-y, 105%));
+    transition: none;
   }
   html:not(.motion-off).reveal-ready [data-reveal="wipe"] {
     transform: scaleX(0);
     opacity: 1;
-    transition: transform 800ms var(--ease-out);
+    transition: none;
   }
   html:not(.motion-off).reveal-ready [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+    transition: opacity 600ms var(--ease-out), transform 650ms var(--ease-out), clip-path 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 55ms);
   }
   html:not(.motion-off).reveal-ready [data-reveal="mask"].is-visible .h2-line {
     transform: none;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html:not(.motion-off).reveal-ready [data-reveal="wipe"].is-visible {
+    transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
+  }
+  html:not(.motion-off).reveal-ready [data-reveal]:focus-within {
+    opacity: 1;
   }
 }
 
@@ -1082,7 +996,6 @@ html.motion-off .h1-line::after {
     pointer-events: none;
   }
 
-  /* WANTED poster around the portrait */
   /* Frosted glass: translucent card tint, heavy backdrop blur, a light rim and a top highlight that catches the light */
   .glass {
     background-color: hsl(var(--card) / 0.42);
@@ -1096,35 +1009,6 @@ html.motion-off .h1-line::after {
     border-color: hsl(0 0% 100% / 0.12);
     box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), var(--win-shadow);
   }
-  .poster {
-    position: relative;
-    border: 3px double hsl(var(--input));
-    border-radius: 4px;
-    padding: 12px 12px 14px;
-    color: hsl(var(--card-foreground));
-    /* glass poster: the sand and chart grid show softly through it */
-    background: radial-gradient(120% 90% at 50% 40%, transparent 60%, hsl(30 50% 40% / 0.12)), hsl(var(--card) / 0.5);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), var(--win-shadow);
-  }
-  .poster-title {
-    text-align: center;
-    font-family: "IM Fell English SC", "Fell Fallback", Georgia, serif;
-    font-size: 2.5rem;
-    line-height: 1;
-    letter-spacing: 0.22em;
-    padding-left: 0.22em;
-    margin-bottom: 8px;
-  }
-  .poster .lens-box {
-    border: 2px solid hsl(var(--foreground));
-  }
-  .poster-foot {
-    margin-top: 10px;
-    text-align: center;
-  }
-
   /* Ship's log terminal: brass frame, portholes instead of dots */
   .window.tty-win {
     border-color: hsl(var(--tty-accent) / 0.5);
@@ -1273,39 +1157,8 @@ html.motion-off .h1-line::after {
   }
 }
 
-/* ======================= Horizon sections: brass weights, chart table, shelves, pennant, harbour (original CSS art) ======================= */
+/* ======================= Horizon sections: chart table, pennant, harbour (original CSS art) ======================= */
 @layer components {
-  /* About: brass weights. Ink on brass is ~9:1 in both themes. */
-  .weight {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    margin-top: 14px;
-    padding: 1.15rem 1rem 0.95rem;
-    border-radius: 18px 18px 6px 6px / 26px 26px 6px 6px;
-    color: hsl(var(--wood-edge));
-    background: linear-gradient(180deg, hsl(42 82% 74%), hsl(var(--brass)) 40%, hsl(40 68% 48%));
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), inset 0 -4px 0 hsl(32 60% 30% / 0.35), 0 8px 16px -10px hsl(26 45% 11% / 0.55);
-  }
-  .weight::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    top: -14px;
-    width: 28px;
-    height: 28px;
-    margin-left: -14px;
-    border-radius: 9999px;
-    border: 5px solid hsl(40 62% 42%);
-  }
-  .weight dt {
-    color: inherit;
-  }
-
   /* Experience: chart table with grid and rhumb lines */
   .chart-table {
     position: relative;
@@ -1322,91 +1175,6 @@ html.motion-off .h1-line::after {
     .chart-table {
       padding: 2rem 2rem 2.25rem;
     }
-  }
-
-  /* Skills: a cargo shelf: brass-rimmed card with rivets, a medallion + name plate, a plank under the tags */
-  .shelf {
-    position: relative;
-    padding: 1.1rem 1.1rem 2.1rem;
-    border: 1px solid hsl(var(--border));
-    border-top: 3px solid hsl(var(--brass));
-    border-radius: 8px 8px 0 0;
-    background:
-      radial-gradient(circle at 10px 10px, hsl(var(--brass)) 0 2.5px, transparent 3px),
-      radial-gradient(circle at calc(100% - 10px) 10px, hsl(var(--brass)) 0 2.5px, transparent 3px),
-      linear-gradient(180deg, hsl(var(--brass) / 0.12), transparent 4.5rem),
-      hsl(var(--card));
-    box-shadow: 0 10px 24px -14px hsl(28 45% 20% / 0.35);
-    transition: box-shadow 200ms, transform 200ms;
-  }
-  .shelf:hover,
-  .shelf:focus-within {
-    box-shadow: 0 16px 30px -14px hsl(28 45% 20% / 0.45);
-  }
-  .shelf::after {
-    content: "";
-    position: absolute;
-    inset: auto -1px -1px -1px;
-    height: 14px;
-    pointer-events: none;
-    border-top: 2px solid hsl(var(--brass));
-    background:
-      repeating-linear-gradient(90deg, transparent 0 46px, hsl(var(--plank-edge)) 46px 48px),
-      repeating-linear-gradient(0deg, hsl(var(--plank-edge) / 0.18) 0 1px, transparent 1px 4px),
-      linear-gradient(180deg, hsl(var(--plank)), hsl(var(--plank-edge) / 0.9));
-  }
-  .shelf-head {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-  .shelf-medal {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 9999px;
-    color: hsl(25 48% 12%);
-    background: radial-gradient(circle at 35% 30%, hsl(44 90% 80%), hsl(var(--brass)) 55%, hsl(38 62% 42%));
-    box-shadow: inset 0 0 0 2px hsl(38 62% 42% / 0.6), 0 2px 4px hsl(28 45% 20% / 0.3);
-  }
-  .shelf-plate {
-    font-size: clamp(1.1rem, 4vw, 1.35rem);
-    line-height: 1.15;
-    letter-spacing: 0.04em;
-    color: hsl(var(--foreground));
-  }
-  .shelf-count {
-    margin-left: auto;
-    flex: none;
-    white-space: nowrap;
-    padding: 0.1rem 0.55rem;
-    border: 1px dashed hsl(var(--input) / 0.6);
-    border-radius: 9999px;
-  }
-  /* Tags with a brand glyph drop the rope hole; the glyph keeps its brand colour until pressed */
-  .keycap.rope-tag.has-ico {
-    gap: 0.45rem;
-    padding-left: 0.65rem;
-  }
-  .keycap.rope-tag.has-ico::before {
-    display: none;
-  }
-  .sk-ico {
-    width: 1rem;
-    height: 1rem;
-    flex: none;
-    fill: var(--brand, currentColor);
-  }
-  .keycap[aria-pressed="true"] .sk-ico {
-    fill: currentColor;
-  }
-  .skill-log {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
   }
 
   /* Education: training-log card with a stamped pennant */
@@ -1579,34 +1347,24 @@ html.motion-off .h1-line::after {
   }
 }
 
-/* Section-to-section transition: each section body rises and fades in as it scrolls into view, and eases back out as it
-   leaves the top, so sections hand over smoothly. Scroll-linked (no JS, no layout); browsers without view timelines and
-   reduced-motion / motion-off visitors get the static page. .sec-fade = opacity only (a transform would trap a fixed child). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html:not(.motion-off) .sec-body {
-      animation: sec-in linear backwards, sec-out linear forwards; /* both fills would let sec-out mask sec-in */
-      animation-timeline: view(), view();
-      animation-range: entry 0% entry 45vh, exit calc(100% - 30vh) exit 100%;
-    }
-    html:not(.motion-off) .sec-body.sec-fade {
-      animation-name: sec-in-fade, sec-out-fade;
-    }
+/* Keep whole sections still while scrolling; replay individual entrances only after they leave view. */
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
-@keyframes sec-in {
-  from { opacity: 0.15; translate: 0 64px; scale: 0.97; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
-}
-@keyframes sec-out {
-  from { opacity: 1; translate: 0 0; }
-  to { opacity: 0.25; translate: 0 -32px; }
-}
-@keyframes sec-in-fade {
-  from { opacity: 0.15; }
-  to { opacity: 1; }
-}
-@keyframes sec-out-fade {
-  from { opacity: 1; }
-  to { opacity: 0.25; }
+@media (pointer: coarse), (max-width: 767px) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: hsl(var(--card) / 0.96);
+  }
+  .chip-link, .shell-row input { min-height: 44px; }
 }

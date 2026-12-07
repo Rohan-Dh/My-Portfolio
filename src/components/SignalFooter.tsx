@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Check, Copy } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/notifications";
 import { profile, sections } from "@/data/profile";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
 import { useMotionPref } from "@/hooks/use-motion-pref";
@@ -14,7 +14,7 @@ import LiquidSea from "./LiquidSea";
 import ShinyText from "./bits/ShinyText";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const statuses = ["building at Nest Nepal", "customizing Omarchy", "exploring developer tools"];
+const statuses = [`building at ${profile.company}`, "customizing Omarchy", "exploring developer tools"];
 const rows = [profile.name];
 const SHINE = { "footer-fg": "hsl(40 38% 92%)", "footer-accent": "hsl(42 90% 60%)" };
 
@@ -94,12 +94,11 @@ const SignalFooter = () => {
     };
   }, [motion]);
 
-  // Glyph-matrix name: drawn when the footer is within one viewport; interactive only with a fine pointer and motion on.
+  // The glyph name supports both mouse and touch, and remains composed under reduced motion.
   const nameRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const el = nameRef.current;
     if (!el) return;
-    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     let off = () => {};
     let dead = false;
     const io = new IntersectionObserver(
@@ -107,8 +106,8 @@ const SignalFooter = () => {
         if (!e.isIntersecting) return;
         io.disconnect();
         void import("@/effects/glyph-name").then((m) => {
-          if (!dead) off = m.initGlyphName(el, motion && fine);
-        });
+          if (!dead) off = m.initGlyphName(el, motion);
+        }).catch(() => { /* retain the text name */ });
       },
       { rootMargin: "100% 0px" },
     );
@@ -121,7 +120,7 @@ const SignalFooter = () => {
   }, [motion]);
 
   // Log Pose needle: loaded when the footer is within one viewport.
-  useMotionEffect((g, { fine }) => {
+  useMotionEffect((g) => {
     const el = root.current;
     if (!el) return;
     let off = () => {};
@@ -131,8 +130,8 @@ const SignalFooter = () => {
         if (!e.isIntersecting) return;
         io.disconnect();
         void import("@/effects/footer").then((m) => {
-          if (!dead) off = m.initFooter(g, el, fine);
-        });
+          if (!dead) off = m.initFooter(g, el);
+        }).catch(() => { /* retain the static compass */ });
       },
       { rootMargin: "100% 0px" },
     );
@@ -146,16 +145,16 @@ const SignalFooter = () => {
 
   const copy = async () => {
     if (copied) return;
-    await copyEmail(toast);
+    if (!(await copyEmail(toast))) return;
     setCopied(true);
     copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <footer ref={root} className="tty footer-harbour wave-edge relative overflow-x-clip bg-tty-bg text-tty-fg">
+    <footer ref={root} data-chapter="harbour" className="cv tty footer-harbour wave-edge relative overflow-x-clip bg-tty-bg text-tty-fg">
       <div className={`${wrap} pt-16 md:pt-24`}>
-        <div className="flex items-end justify-between gap-8">
-          <div>
+        <div data-reveal="harbour" className="flex items-end justify-between gap-4 md:gap-8">
+          <div className="min-w-0">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--footer-border))] bg-tty-cap/60 px-3 py-1 font-display text-[13px] tracking-[0.08em] text-tty-accent">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-tty-accent shadow-[0_0_8px_hsl(var(--footer-accent))]" />
               Grand Line · Port of Call
@@ -174,8 +173,8 @@ const SignalFooter = () => {
             </p>
           </div>
 
-          <div aria-hidden className="hidden shrink-0 text-center md:block [@media(pointer:coarse)]:hidden">
-            <svg viewBox="0 0 100 100" className="h-32 w-32 drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]">
+          <div aria-hidden className="footer-compass shrink-0 text-center">
+            <svg viewBox="0 0 100 100" className="h-[76px] w-[76px] drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:h-24 sm:w-24 md:h-32 md:w-32">
               <defs>
                 <linearGradient id="lp-bezel" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#f4d678" />
