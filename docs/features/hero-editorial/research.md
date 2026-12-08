@@ -8,7 +8,7 @@ The portfolio uses its own portrait, factual content, fonts, and theme. No refer
 
 - `src/components/Hero.tsx` / `.css`: full-height scene behind the entire hero; editorial name and native résumé/email/project links. Mobile includes the portrait beneath the copy, following the latest reference request.
 - `src/components/SignalPortrait.tsx` / `.css`: lazy mounting, OS motion preference, nonselectable/nondraggable image, accessible portrait alternative text, and composed CSS fallback if scripts fail or JavaScript is disabled. No View photo, pulse, or motion-toggle UI remains in the hero/header.
-- `src/lib/hero-scene-model.ts`: deterministic pointer, spring, idle orbit, click, entrance and crop calculations. Pointer lens radius 125px on desktop and 90px on mobile; idle/outside radius 75px / 54px; magnification 1.12; idle timeout 2.6 seconds; entrance 1.9 seconds.
+- `src/lib/hero-scene-model.ts`: deterministic pointer, spring, idle orbit, click, entrance and crop calculations. Over the portrait, pointer radius is 125px on desktop and 90px on mobile, and idle radius is 75px / 54px. Off the portrait, radius is 25px / 18px. Magnification remains 1.12, idle timeout 2.6 seconds and entrance 1.9 seconds.
 - `src/effects/hero-portrait.ts`: fine square point geometry, portrait sampling, clean monochrome sharp lens texture, a diffusing pointer velocity field, magnetic CTA handlers, viewport/theme rebuilding, offscreen/document-visibility suspension and cleanup. GPU backing store is capped at 4 million pixels and DPR 2. Expensive glass shading is scissored to the lens/shadow bounds.
 - `src/effects/hero-portrait-shaders.ts`: independently written point and refractive-glass shaders, including idle drift, twinkle, diagonal sweep, focus pulse, entrance assembly, shock wave, scroll dispersal, chromatic refraction, moving rim, gloss and movement stretch.
 
@@ -26,7 +26,11 @@ The interaction timings follow the observed live reference; the lens size is tun
 
 ## Idle lens refinement
 
-The owner requested another reduction for idle/outside movement and pointer tracking. Idle/outside diameter is now **150px on desktop and 108px on mobile**, down from 210px / 147px. Pointer diameter is **250px / 180px**, down from 300px / 210px. Radius is interpolated separately from visibility, preserving the lens opacity, magnification, drift and click impulse. The static Canvas/CSS fallbacks match the new idle size. Live graphics tests measure the rendered glass radius through idle, pointer tracking and leaving the hero, and verify the fallback rim dimensions.
+The lens distinguishes the portrait silhouette from the rest of the hero. On the portrait, idle diameter is **150px on desktop and 108px on mobile**, and pointer diameter is **250px / 180px**. On transparent/background areas it shrinks to **50px / 36px**, during both pointer tracking and the automatic idle orbit. This corrects the earlier behavior that treated the entire hero as the image region.
+
+`prepareArtwork` caches the portrait's alpha silhouette at roughly four CSS pixels per cell whenever artwork is rebuilt. Each frame checks the lens's smoothed center with one array lookup; there are no per-frame image reads, GPU readbacks, debug guides or extra rendering passes. Radius transitions remain separate from visibility, preserving opacity, magnification, drift and click impulses. The static Canvas fallback also checks its fixed center against the silhouette; the no-JavaScript CSS composition retains its fixed idle lens.
+
+Live graphics tests measure the actual radius over the portrait and over a transparent point **inside the image's rectangular bounds**, then verify re-entry, idle, pointer leave and fallback rim dimensions. State tests cover off-portrait sizing in both tracking and idle modes.
 
 ## Reload and opening coordination
 

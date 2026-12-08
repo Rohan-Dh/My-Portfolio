@@ -1,7 +1,7 @@
 /** Observed interaction timings from the reference; artwork and renderer are local. */
 export const HERO_SCENE = {
   entrance: 1900, idleDelay: 2600, radius: 125, mobileRadius: 90,
-  idleRadiusScale: 0.6, magnification: 1.12, shockLifetime: 1.8, shockSpeed: 720,
+  idleRadiusScale: 0.6, outsideRadiusScale: 0.2, magnification: 1.12, shockLifetime: 1.8, shockSpeed: 720,
   backgroundGap: 6.5, portraitGap: 2.4,
 } as const;
 
@@ -46,7 +46,7 @@ export function pressScene(state: SceneState, x: number, y: number, now: number,
   return true;
 }
 
-export function stepScene(state: SceneState, width: number, height: number, now: number, delta: number, scroll: number) {
+export function stepScene(state: SceneState, width: number, height: number, now: number, delta: number, scroll: number, portraitAt?: (x: number, y: number) => boolean) {
   const frames = clamp(delta / (1000 / 60), 0.05, 3);
   const seconds = Math.max(0, (now - state.startedAt) / 1000);
   state.intro = clamp((now - state.startedAt) / HERO_SCENE.entrance);
@@ -67,10 +67,13 @@ export function stepScene(state: SceneState, width: number, height: number, now:
     x = state.lens.x; y = state.lens.y; visible = 0; state.mode = "navigation";
   }
   const follow = 1 - Math.pow(0.76, frames);
-  state.lens.radiusScale += ((state.mode === "idle" ? HERO_SCENE.idleRadiusScale : 1) - state.lens.radiusScale) * follow;
   const oldX = state.lens.x, oldY = state.lens.y;
   state.lens.x += (x - state.lens.x) * follow;
   state.lens.y += (y - state.lens.y) * follow;
+  const radiusScale = portraitAt && !portraitAt(state.lens.x, state.lens.y)
+    ? HERO_SCENE.outsideRadiusScale
+    : state.mode === "idle" ? HERO_SCENE.idleRadiusScale : 1;
+  state.lens.radiusScale += (radiusScale - state.lens.radiusScale) * follow;
   const velocityBlend = 1 - Math.pow(0.7, frames);
   state.lens.vx += ((state.lens.x - oldX) / frames - state.lens.vx) * velocityBlend;
   state.lens.vy += ((state.lens.y - oldY) / frames - state.lens.vy) * velocityBlend;

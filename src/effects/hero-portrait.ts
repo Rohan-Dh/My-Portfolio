@@ -3,8 +3,14 @@ import { glassFragment, glassVertex, pointFragment, pointVertex } from "./hero-p
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
 type Palette = { background: number[]; ink: number[]; accentA: number[]; accentB: number[] };
+type PortraitMask = { width: number; height: number; data: Uint8Array };
 const orange = [1, 106 / 255, 26 / 255], pink = [1, 61 / 255, 127 / 255];
 const isInteractive = (target: EventTarget | null) => target instanceof Element && !!target.closest("a,button,nav,input,textarea,select,label,[role=button]");
+
+function portraitContains(mask: PortraitMask, width: number, height: number, x: number, y: number) {
+  if (x < 0 || y < 0 || x >= width || y >= height) return false;
+  return mask.data[Math.floor(y * mask.height / height) * mask.width + Math.floor(x * mask.width / width)] === 1;
+}
 
 function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string): Program {
   const program = gl.createProgram();
@@ -56,6 +62,15 @@ function prepareArtwork(host: HTMLElement, image: HTMLImageElement, width: numbe
   if (!ctx) throw new Error("Hero sampling unavailable");
   ctx.filter = "grayscale(1)"; ctx.drawImage(image, rect.x, rect.y, rect.width, rect.height); ctx.filter = "none";
   const pixels = ctx.getImageData(0, 0, sample.width, sample.height).data;
+  // Cache the real silhouette at one cell per ~4 CSS pixels. Frame updates only
+  // read this small array; they never resample the image or read back the GPU.
+  const maskWidth = Math.ceil(sample.width / 4), maskHeight = Math.ceil(sample.height / 4);
+  const mask: PortraitMask = { width: maskWidth, height: maskHeight, data: new Uint8Array(maskWidth * maskHeight) };
+  for (let y = 0; y < maskHeight; y++) for (let x = 0; x < maskWidth; x++) {
+    const px = Math.min(sample.width - 1, Math.floor((x + 0.5) * sample.width / maskWidth));
+    const py = Math.min(sample.height - 1, Math.floor((y + 0.5) * sample.height / maskHeight));
+    mask.data[y * maskWidth + x] = pixels[(py * sample.width + px) * 4 + 3] > 64 ? 1 : 0;
+  }
   const lightTheme = !document.documentElement.classList.contains("dark");
   const pixelAt = (x: number, y: number) => {
     const offset = (clamp(Math.floor(y), 0, sample.height - 1) * sample.width + clamp(Math.floor(x), 0, sample.width - 1)) * 4;
@@ -86,7 +101,7 @@ function prepareArtwork(host: HTMLElement, image: HTMLImageElement, width: numbe
   smooth.globalCompositeOperation = "multiply"; smooth.fillStyle = "#f3ede7"; smooth.fillRect(0, 0, sharp.width, sharp.height);
   smooth.globalCompositeOperation = "lighten"; smooth.fillStyle = document.documentElement.classList.contains("dark") ? "#0b0a0d" : "#000"; smooth.fillRect(0, 0, sharp.width, sharp.height);
   smooth.globalCompositeOperation = "source-over";
-  return { points: new Float32Array(points), sharp, colors, bgGap, bustGap };
+  return { points: new Float32Array(points), sharp, colors, bgGap, bustGap, mask };
 }
 
 function staticArtwork(host: HTMLElement, canvas: HTMLCanvasElement, image: HTMLImageElement) {
@@ -106,7 +121,9 @@ function staticArtwork(host: HTMLElement, canvas: HTMLCanvasElement, image: HTML
     ctx.fillRect(x - size / 2, y - size / 2, size, size);
   }
   ctx.globalAlpha = 1;
-  const focus = focusPoint(width, height), radius = (width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius) * HERO_SCENE.idleRadiusScale;
+  const focus = focusPoint(width, height);
+  const radiusScale = portraitContains(artwork.mask, width, height, focus.x, focus.y) ? HERO_SCENE.idleRadiusScale : HERO_SCENE.outsideRadiusScale;
+  const radius = (width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius) * radiusScale;
   ctx.save(); ctx.shadowColor = "#0009"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
   ctx.fillStyle = rgb(artwork.colors.background); ctx.beginPath(); ctx.arc(focus.x, focus.y, radius, 0, Math.PI * 2); ctx.fill();
   ctx.shadowColor = "transparent"; ctx.clip();
@@ -155,6 +172,8 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
   const particleProgram = particles, lensProgram = lens;
   const pointsBuffer = gpu.createBuffer()!, triangleBuffer = gpu.createBuffer()!, fieldTexture = gpu.createTexture()!, sharpTexture = gpu.createTexture()!;
   let pointCount = 0, dpr = 1, backgroundGap = 6.5, portraitGap = 2.4;
+  let portraitMask: PortraitMask = { width: 0, height: 0, data: new Uint8Array(0) };
+  const portraitAt = (x: number, y: number) => portraitContains(portraitMask, width, height, x, y);
   let colors = paletteFor(host), cellsX = 160, cellsY = 100;
   let flowX = new Float32Array(0), flowY = new Float32Array(0), heat = new Float32Array(0), scratch = new Float32Array(0), packed = new Uint8Array(0);
   gpu.bindBuffer(gpu.ARRAY_BUFFER, triangleBuffer); gpu.bufferData(gpu.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gpu.STATIC_DRAW);
@@ -169,7 +188,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
     width = Math.max(1, host.clientWidth); height = Math.max(1, host.clientHeight); bounds = null;
     dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4_000_000 / (width * height)));
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    const artwork = prepareArtwork(host, image, width, height, dpr); colors = artwork.colors;
+    const artwork = prepareArtwork(host, image, width, height, dpr); colors = artwork.colors; portraitMask = artwork.mask;
     pointCount = artwork.points.length / 5; backgroundGap = artwork.bgGap; portraitGap = artwork.bustGap;
     gpu.bindBuffer(gpu.ARRAY_BUFFER, pointsBuffer); gpu.bufferData(gpu.ARRAY_BUFFER, artwork.points, gpu.STATIC_DRAW);
     setupTexture(sharpTexture); gpu.texImage2D(gpu.TEXTURE_2D, 0, gpu.RGBA, gpu.RGBA, gpu.UNSIGNED_BYTE, artwork.sharp);
@@ -228,7 +247,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
     }
     const delta = Math.min(50, Math.max(1, now - previous)); previous = now;
     bounds = host.getBoundingClientRect();
-    stepScene(state, width, height, now, delta, -bounds.top / bounds.height);
+    stepScene(state, width, height, now, delta, -bounds.top / bounds.height, portraitAt);
     updateFlow(delta); buttonMix += ((button ? 1 : 0) - buttonMix) * (1 - Math.pow(0.88, delta / (1000 / 60)));
     const elapsed = (now - state.startedAt) / 1000;
     gpu.viewport(0, 0, canvas.width, canvas.height); gpu.disable(gpu.SCISSOR_TEST);
