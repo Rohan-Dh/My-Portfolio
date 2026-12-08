@@ -1,6 +1,6 @@
 # Gear transformation theme
 
-Active branch: `feat/gear-five-theme`, branched from the completed portfolio refresh (`fbd45be`). Do not merge into or push the earlier PR for this theme without a request. Historical local QA captures remain untouched.
+Active branch: `feat/gear-five-theme`, branched from the completed portfolio refresh (`fbd45be`). The owner authorized pushing this branch, opening a separate PR and deploying it on 2026-12-08. Historical local QA captures remain untouched.
 
 ## User requirements
 
@@ -30,8 +30,8 @@ The user's explicit character-theme request takes precedence over the older gene
 - Hero computed colors, fonts, borders and geometry match the parent in both modes. The full Hero, SignalPortrait, renderer, shader, scene model and RoleCycler source files have no diff from `fbd45be`.
 - Character tap/Space, theme switching, animation reset, offscreen pause and reduced-motion behavior passed on desktop and mobile. Static artwork and prerendered content remain available without JavaScript.
 
-Local preview: `http://localhost:4175/`. Temporary comparison captures are under `/tmp/gear-*`; these are review aids, not production assets. This theme stays on its separate branch and has not been published.
+Local preview: `http://localhost:4175/`. Temporary comparison captures are under `/tmp/gear-*`; these are review aids, not production assets. The theme stays on its separate branch for the requested PR.
 
 ## Deployment boundary
 
-At the owner's request, merged PR #2 was published separately from a clean detached worktree of `main` (`a818a06`). GitHub Pages built `gh-pages` commit `8e26d9d1910ba4481a49e84790ae17388644ae5f` successfully. The custom-domain HTML and its JS/CSS assets match that release; the Gear theme marker and artwork are absent from the published build. `public/CNAME` remains `www.rohandhungana.com.np`.
+Before this theme's publication, merged PR #2 was deployed separately from a clean detached worktree of `main` (`a818a06`), producing `gh-pages` commit `8e26d9d1910ba4481a49e84790ae17388644ae5f`. The owner has now requested deployment of the Gear theme branch as well as its PR. Publication uses the existing `gh-pages` branch; `public/CNAME` remains `www.rohandhungana.com.np`.

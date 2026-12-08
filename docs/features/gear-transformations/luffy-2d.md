@@ -41,4 +41,4 @@ A faint white/violet radial backdrop draws from the active theme tokens to blend
 
 Lint and strict client/SSR/prerender builds passed. **12 targeted tests passed** across desktop/mobile, covering the original reference hash, restored resolution and silhouette alignment, subject/background alpha landmarks, absence of image/hover filters, local-only loading, no 3D controls/iframes, hover, Enter/Space/click/touch, reduced motion and cancellation offscreen, both theme palettes and original hero geometry, WCAG A/AA, and content without JavaScript. Browser captures at 360px, 768px and 1280px showed no horizontal overflow or client exceptions. Hero, portrait renderer/shader/model and RoleCycler files have no diff from `fbd45be`.
 
-Preview: `http://localhost:4175/`, dark mode below the terminal. No push or deployment is part of this change.
+Preview: `http://localhost:4175/`, dark mode below the terminal. This implementation was first verified locally; the owner subsequently authorized branch push, PR creation and public deployment on 2026-12-08.

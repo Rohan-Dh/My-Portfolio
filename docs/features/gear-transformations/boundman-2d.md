@@ -53,4 +53,4 @@ Gear 4 has a gentle lift/tilt on fine-pointer hover or keyboard focus. Click, ta
 - Actual light-mode captures at 360px, 768px and 1280px show clear artwork without horizontal overflow or client exceptions. The image has no computed filter at any size.
 - Hero/portrait/renderer/shader/scene-model/RoleCycler source files have no diff from `fbd45be`. All three Gear 5 image/reference/mask assets have no diff from `e599c08`.
 
-Preview: `http://localhost:4175/`, **light mode, below the terminal**. No push or public deployment is included.
+Preview: `http://localhost:4175/`, **light mode, below the terminal**. This implementation was first verified locally; the owner subsequently authorized branch push, PR creation and public deployment on 2026-12-08.
