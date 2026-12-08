@@ -1,0 +1,851 @@
+{
+  "date": "2026-12-08",
+  "method": "Lighthouse CLI; PageSpeed hosted analysis blocked with HTTP 429; no PageSpeed score obtained. Default motion and all features enabled.",
+  "baselineSource": "006fa932c74a630f5ffaf3b68c727eea64d92492",
+  "deployedSource": "bbc7d527e6cc79fab81984959bc3295ba6608fee",
+  "publicationCommit": "c84b2209a7d7a4eacece9faabd8a9a93032c9f7b",
+  "runs": [
+    {
+      "label": "live-before-mobile",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:10:06.902Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 87,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 2040.176,
+          "unit": "millisecond",
+          "displayValue": "2.0\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2815.176,
+          "unit": "millisecond",
+          "displayValue": "2.8\u00a0s"
+        },
+        "speed-index": {
+          "value": 6090.806517730374,
+          "unit": "millisecond",
+          "displayValue": "6.1\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 150,
+          "unit": "millisecond",
+          "displayValue": "150\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless",
+          "displayValue": "0"
+        }
+      },
+      "transferBytes": 831149
+    },
+    {
+      "label": "live-before-mobile-2",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:33:10.020Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1457.7105000000001,
+          "unit": "millisecond",
+          "displayValue": "1.5\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2807.7105,
+          "unit": "millisecond",
+          "displayValue": "2.8\u00a0s"
+        },
+        "speed-index": {
+          "value": 5803.58510002328,
+          "unit": "millisecond",
+          "displayValue": "5.8\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 158.5,
+          "unit": "millisecond",
+          "displayValue": "160\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless",
+          "displayValue": "0"
+        }
+      },
+      "transferBytes": 831029
+    },
+    {
+      "label": "live-before-mobile-3",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:33:22.880Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 87,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1427.1770000000001,
+          "unit": "millisecond",
+          "displayValue": "1.4\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2777.177,
+          "unit": "millisecond",
+          "displayValue": "2.8\u00a0s"
+        },
+        "speed-index": {
+          "value": 7920.90286124216,
+          "unit": "millisecond",
+          "displayValue": "7.9\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 134.5,
+          "unit": "millisecond",
+          "displayValue": "130\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.00251816952702869,
+          "unit": "unitless",
+          "displayValue": "0.003"
+        }
+      },
+      "transferBytes": 830984
+    },
+    {
+      "label": "live-before-desktop",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:11:26.324Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 350.0085,
+          "unit": "millisecond",
+          "displayValue": "0.4\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 639.0085,
+          "unit": "millisecond",
+          "displayValue": "0.6\u00a0s"
+        },
+        "speed-index": {
+          "value": 2028.975874561324,
+          "unit": "millisecond",
+          "displayValue": "2.0\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 29,
+          "unit": "millisecond",
+          "displayValue": "30\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.022528274430574032,
+          "unit": "unitless",
+          "displayValue": "0.023"
+        }
+      },
+      "transferBytes": 831045
+    },
+    {
+      "label": "local-before-mobile",
+      "url": "http://127.0.0.1:4174/",
+      "fetchTime": "2026-12-08T14:18:25.799Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1057.5935,
+          "unit": "millisecond",
+          "displayValue": "1.1\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 3921.491875,
+          "unit": "millisecond",
+          "displayValue": "3.9\u00a0s"
+        },
+        "speed-index": {
+          "value": 1372.1636976265595,
+          "unit": "millisecond",
+          "displayValue": "1.4\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 54,
+          "unit": "millisecond",
+          "displayValue": "50\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0005267334554702282,
+          "unit": "unitless",
+          "displayValue": "0.001"
+        }
+      },
+      "transferBytes": 830394
+    },
+    {
+      "label": "local-render-mobile",
+      "url": "http://127.0.0.1:4174/",
+      "fetchTime": "2026-12-08T14:28:58.217Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1053.5187,
+          "unit": "millisecond",
+          "displayValue": "1.1\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 3488.5186999999996,
+          "unit": "millisecond",
+          "displayValue": "3.5\u00a0s"
+        },
+        "speed-index": {
+          "value": 1224.8809388209304,
+          "unit": "millisecond",
+          "displayValue": "1.2\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 124.5,
+          "unit": "millisecond",
+          "displayValue": "120\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0005267334554702282,
+          "unit": "unitless",
+          "displayValue": "0.001"
+        }
+      },
+      "transferBytes": 464421
+    },
+    {
+      "label": "live-after-mobile",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:42:10.205Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1748.2945,
+          "unit": "millisecond",
+          "displayValue": "1.7\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2914.2945,
+          "unit": "millisecond",
+          "displayValue": "2.9\u00a0s"
+        },
+        "speed-index": {
+          "value": 6228.526255134792,
+          "unit": "millisecond",
+          "displayValue": "6.2\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 57.5,
+          "unit": "millisecond",
+          "displayValue": "60\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0005267334554702282,
+          "unit": "unitless",
+          "displayValue": "0.001"
+        }
+      },
+      "transferBytes": 464939
+    },
+    {
+      "label": "live-after-mobile-2",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:42:23.633Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1246.7714999999998,
+          "unit": "millisecond",
+          "displayValue": "1.2\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2408.7715,
+          "unit": "millisecond",
+          "displayValue": "2.4\u00a0s"
+        },
+        "speed-index": {
+          "value": 1439.9831206580152,
+          "unit": "millisecond",
+          "displayValue": "1.4\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 48,
+          "unit": "millisecond",
+          "displayValue": "50\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0005267334554702282,
+          "unit": "unitless",
+          "displayValue": "0.001"
+        }
+      },
+      "transferBytes": 464758
+    },
+    {
+      "label": "live-after-mobile-3",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:42:35.119Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1230,
+          "unit": "millisecond",
+          "displayValue": "1.2\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 2430,
+          "unit": "millisecond",
+          "displayValue": "2.4\u00a0s"
+        },
+        "speed-index": {
+          "value": 3294.2407968686293,
+          "unit": "millisecond",
+          "displayValue": "3.3\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 100,
+          "unit": "millisecond",
+          "displayValue": "100\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless",
+          "displayValue": "0"
+        }
+      },
+      "transferBytes": 464883
+    },
+    {
+      "label": "live-after-desktop",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:42:48.061Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 714.3225,
+          "unit": "millisecond",
+          "displayValue": "0.7\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 904.3225,
+          "unit": "millisecond",
+          "displayValue": "0.9\u00a0s"
+        },
+        "speed-index": {
+          "value": 2843.08412662853,
+          "unit": "millisecond",
+          "displayValue": "2.8\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0.5,
+          "unit": "millisecond",
+          "displayValue": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.02252111448258886,
+          "unit": "unitless",
+          "displayValue": "0.023"
+        }
+      },
+      "transferBytes": 464803
+    },
+    {
+      "label": "live-after-desktop-2",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:43:47.679Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 93,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 568.2585,
+          "unit": "millisecond",
+          "displayValue": "0.6\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 678.2585,
+          "unit": "millisecond",
+          "displayValue": "0.7\u00a0s"
+        },
+        "speed-index": {
+          "value": 2795.2713096099346,
+          "unit": "millisecond",
+          "displayValue": "2.8\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 1,
+          "unit": "millisecond",
+          "displayValue": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.02257781235800338,
+          "unit": "unitless",
+          "displayValue": "0.023"
+        }
+      },
+      "transferBytes": 464924
+    },
+    {
+      "label": "live-after-desktop-3",
+      "url": "https://www.rohandhungana.com.np/",
+      "fetchTime": "2026-12-08T14:44:01.981Z",
+      "lighthouseVersion": "13.6.0",
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 364.378,
+          "unit": "millisecond",
+          "displayValue": "0.4\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 585.3779999999999,
+          "unit": "millisecond",
+          "displayValue": "0.6\u00a0s"
+        },
+        "speed-index": {
+          "value": 770.7123393380352,
+          "unit": "millisecond",
+          "displayValue": "0.8\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 1,
+          "unit": "millisecond",
+          "displayValue": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.02259646696602234,
+          "unit": "unitless",
+          "displayValue": "0.023"
+        }
+      },
+      "transferBytes": 464934
+    }
+  ],
+  "staticPortraitPixelsBefore": [
+    {
+      "mobile": false,
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "sha256": "209f565112e77e865ebd1d3b460a1e35dd334011928d7bb37cd3bcddf30d7b89"
+    },
+    {
+      "mobile": false,
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "sha256": "efdceeaf0ce4df10701e5e4f7373dcfaf489bd5914eb811acf6e582f944f3309"
+    },
+    {
+      "mobile": true,
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "sha256": "68f81e190415c2761c89ae1c0d84671a1d94dc93094a0e103fc00b51fe83d185"
+    },
+    {
+      "mobile": true,
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "sha256": "1f98631fe6415eb9057f33e457e180fc1a904d06a380bca70fd88816e364eba0"
+    }
+  ],
+  "staticPortraitPixelsAfter": [
+    {
+      "mobile": false,
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "sha256": "209f565112e77e865ebd1d3b460a1e35dd334011928d7bb37cd3bcddf30d7b89"
+    },
+    {
+      "mobile": false,
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "sha256": "efdceeaf0ce4df10701e5e4f7373dcfaf489bd5914eb811acf6e582f944f3309"
+    },
+    {
+      "mobile": true,
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "sha256": "68f81e190415c2761c89ae1c0d84671a1d94dc93094a0e103fc00b51fe83d185"
+    },
+    {
+      "mobile": true,
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "sha256": "1f98631fe6415eb9057f33e457e180fc1a904d06a380bca70fd88816e364eba0"
+    }
+  ],
+  "publicationFiles": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 226826,
+      "sha256": "a163b9a1890f3eaa5f6ed4f6ea56d2b1e236c9b199161934cef7625c7d189282",
+      "matchesProduction": true
+    },
+    {
+      "path": "/assets/index-CVWsmJVM.js",
+      "status": 200,
+      "bytes": 328067,
+      "sha256": "d5726383a9b3bb929d3364b1df0956e52ef65a036b41afc8459e20edda2b0a4c",
+      "matchesProduction": true
+    },
+    {
+      "path": "/assets/index-DDZw0fIm.css",
+      "status": 200,
+      "bytes": 137073,
+      "sha256": "cad4dc0a57d5091b4425d7eddaf505dce059bf54a67ed4fdc24cd9626282954f",
+      "matchesProduction": true
+    },
+    {
+      "path": "/images/gear4-boundman-400.webp",
+      "status": 200,
+      "bytes": 45312,
+      "sha256": "c3dc547e59f02e4cd71e6e7527de417aed9bb246bce8b996772acb2a30b8e21f",
+      "matchesProduction": true
+    },
+    {
+      "path": "/images/gear4-boundman-800.webp",
+      "status": 200,
+      "bytes": 128448,
+      "sha256": "5343c99810e035b0e1defad65b01c2b37beb4e82cbd3bbe614f2f241ca5d3800",
+      "matchesProduction": true
+    },
+    {
+      "path": "/images/gear5-luffy-400.webp",
+      "status": 200,
+      "bytes": 55768,
+      "sha256": "38b7584c51580ed86bb9cd6c6a2b70f3befdb72394d6be242af380de324acd9d",
+      "matchesProduction": true
+    },
+    {
+      "path": "/images/gear5-luffy-800.webp",
+      "status": 200,
+      "bytes": 152708,
+      "sha256": "0e352d614d602ad3ef9920fede408c29c41a88fcfdd8da1c4da8c815f98535dd",
+      "matchesProduction": true
+    },
+    {
+      "path": "/fonts/im-fell-english-core.woff2",
+      "status": 200,
+      "bytes": 43500,
+      "sha256": "32bcd5a9b6b8045c7bc48d04086fe7b89c196475aae0fa4ca4dee137c19980ff",
+      "matchesProduction": true
+    },
+    {
+      "path": "/fonts/im-fell-english-italic-core.woff2",
+      "status": 200,
+      "bytes": 41764,
+      "sha256": "46c3d59ecf92af742143a88a8fcb58e52baa904c3db6af9dc2d0690b673641c6",
+      "matchesProduction": true
+    },
+    {
+      "path": "/fonts/im-fell-english-sc-core.woff2",
+      "status": 200,
+      "bytes": 41108,
+      "sha256": "c020c3add849785ef3332b0a2951ea87d34906f883d3b320fb300adb80c643e7",
+      "matchesProduction": true
+    },
+    {
+      "path": "/fonts/jetbrains-mono-core.woff2",
+      "status": 200,
+      "bytes": 24800,
+      "sha256": "49bb1e0d906fc50f9febc4a03e4712442ed6877fb1c49e859c53ff1a982c6e74",
+      "matchesProduction": true
+    },
+    {
+      "path": "/404.html",
+      "status": 200,
+      "bytes": 4497,
+      "sha256": "01c298fb04e3f6538f6012727fe6266b2102b2a1c5812ab73af12e1bdd62bb49",
+      "matchesProduction": true
+    }
+  ]
+}
