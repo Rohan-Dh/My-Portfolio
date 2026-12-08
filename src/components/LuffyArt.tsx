@@ -4,6 +4,9 @@ import { useMotionPref } from "@/hooks/use-motion-pref";
 /** Clear, transparent 2D artwork with a separate movement profile for each form. */
 export default function LuffyArt({ visible, form = "gear5" }: { visible: boolean; form?: "gear4" | "gear5" }) {
   const boundman = form === "gear4";
+  const sources = boundman
+    ? "/images/gear4-boundman-400.webp 400w, /images/gear4-boundman-800.webp 800w, /images/gear4-boundman-clear.webp 1448w"
+    : "/images/gear5-luffy-400.webp 400w, /images/gear5-luffy-800.webp 800w, /images/gear5-luffy-clear.webp 1371w";
   const art = useRef<HTMLSpanElement>(null);
   const animation = useRef<Animation | null>(null);
   const { motion } = useMotionPref();
@@ -35,6 +38,6 @@ export default function LuffyArt({ visible, form = "gear5" }: { visible: boolean
   };
 
   return <button type="button" className={`gear-spirit-figure ${boundman ? "spirit-four boundman-art" : "spirit-five"} luffy-art`} aria-label={boundman ? "Animate Boundman's bounce" : "Animate Luffy's laugh"} disabled={!motion} data-laughing={boundman ? undefined : laughing} data-bouncing={boundman ? laughing : undefined} onClick={laugh} onDragStartCapture={(event) => event.preventDefault()}>
-    <span className="luffy-hover"><span ref={art} className="luffy-laugh"><img src={boundman ? "/images/gear4-boundman-clear.webp" : "/images/gear5-luffy-clear.webp"} alt={boundman ? "Luffy in Gear 4 Boundman, with an inflated torso, oversized black and crimson fists, short legs and curling shoulder steam." : "Luffy in Gear 5 laughing with his hand over his eyes and both sandals raised."} width={boundman ? 1448 : 1371} height={boundman ? 1086 : 1148} loading="lazy" decoding="async" draggable={false} /></span></span>
+    <span className="luffy-hover"><span ref={art} className="luffy-laugh"><img src={boundman ? "/images/gear4-boundman-clear.webp" : "/images/gear5-luffy-clear.webp"} srcSet={sources} sizes="(max-width: 767px) min(381px, calc(53.49vw - 25.12px)), 381px" alt={boundman ? "Luffy in Gear 4 Boundman, with an inflated torso, oversized black and crimson fists, short legs and curling shoulder steam." : "Luffy in Gear 5 laughing with his hand over his eyes and both sandals raised."} width={boundman ? 1448 : 1371} height={boundman ? 1086 : 1148} loading="lazy" decoding="async" draggable={false} /></span></span>
   </button>;
 }

@@ -12,8 +12,14 @@ test("clear Luffy stays aligned with the supplied reference, is transparent and 
   const art = page.getByRole("button", { name: "Animate Luffy's laugh" });
   await art.scrollIntoViewIfNeeded();
   const image = art.locator("img");
-  await expect(image).toHaveJSProperty("naturalWidth", 1371);
-  await expect(image).toHaveJSProperty("naturalHeight", 1148);
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  const selected = await image.evaluate(async (el: HTMLImageElement) => {
+    const source = new Image(); source.src = el.currentSrc; await source.decode();
+    return { width: source.naturalWidth, height: source.naturalHeight };
+  });
+  expect([400, 800, 1371]).toContain(selected.width);
+  expect(selected.height / selected.width).toBeCloseTo(1148 / 1371, 2);
+  await expect(image).toHaveAttribute("srcset", /gear5-luffy-clear.webp 1371w/);
   await expect(image).toHaveAttribute("draggable", "false");
   const comparison = await image.evaluate(async (element: HTMLImageElement) => {
     await element.decode();

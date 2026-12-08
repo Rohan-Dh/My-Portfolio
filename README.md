@@ -32,6 +32,8 @@ Tests use `/usr/bin/chromium` when available, otherwise Playwright’s downloade
 
 The browser suite covers prerendering and structured data, filtered-project navigation, deep links, terminal state, keyboard controls, reduced motion, clipboard failures, missing optional chunks, accessibility in both themes, narrow layouts, and reading without JavaScript. It never submits the contact form.
 
+Performance measurements and reproduction commands are in [the December 2026 audit](docs/performance/2026-12-08.md). Gear artwork uses responsive 400/800px variants with the original images retained for larger displays. Font files split common and extended characters using complementary Unicode ranges; original outlines, advances, ligatures and extended characters remain available. Hero artwork rebuilds only when its size or theme changes, using a preallocated particle buffer.
+
 ## Structure
 
 - `src/App.tsx`: page composition and global command shortcuts.

@@ -25,14 +25,17 @@ test("gear palettes preserve the hero while dark backgrounds stay continuous", a
       expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(210, 198, 183)");
       const image = page.locator(".boundman-art img");
       await expect(image).toBeVisible();
-      await expect(image).toHaveJSProperty("naturalWidth", 1448);
+      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      await expect(image).toHaveAttribute("srcset", /gear4-boundman-clear.webp 1448w/);
       const transparency = await image.evaluate(async (el: HTMLImageElement) => {
-        await el.decode();
-        const canvas = document.createElement("canvas"); canvas.width = el.naturalWidth; canvas.height = el.naturalHeight;
-        const context = canvas.getContext("2d")!; context.drawImage(el, 0, 0);
-        return [[0,0],[1447,0],[0,1085],[1447,1085]].map(([x,y]) => context.getImageData(x,y,1,1).data[3]);
+        const source = new Image(); source.src = el.currentSrc; await source.decode();
+        const canvas = document.createElement("canvas"); canvas.width = source.naturalWidth; canvas.height = source.naturalHeight;
+        const context = canvas.getContext("2d")!; context.drawImage(source, 0, 0);
+        const x = canvas.width - 1, y = canvas.height - 1;
+        return { width: canvas.width, corners: [[0,0],[x,0],[0,y],[x,y]].map(([x,y]) => context.getImageData(x,y,1,1).data[3]) };
       });
-      expect(transparency).toEqual([0,0,0,0]);
+      expect([400, 800, 1448]).toContain(transparency.width);
+      expect(transparency.corners).toEqual([0,0,0,0]);
     }
   }
 });
