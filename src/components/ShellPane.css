@@ -6,7 +6,10 @@
 .terminal-shell-label { margin-left: auto; color: hsl(var(--tty-dim)); font-size: 10px; }
 .terminal-body { height: clamp(320px, 48svh, 440px); min-width: 0; }
 .terminal-session { height: 100%; min-width: 0; font: 13px/1.75 "JetBrains Mono", ui-monospace, monospace; }
-.terminal-viewport, .terminal-static { height: 100%; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(var(--tty-dim) / .5) transparent; padding: 16px; }
+.terminal-viewport, .terminal-static { height: 100%; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: hsl(var(--tty-dim) / .5) transparent; padding: 16px; }
+/* Leave wheel/touch scrolling with the page until the terminal is activated. */
+.js .linux-terminal:not([data-interacting="true"]) :is(.terminal-viewport, .terminal-static) { overflow-y: hidden; }
+.linux-terminal[data-interacting="true"] :is(.terminal-viewport, .terminal-static) { overscroll-behavior: contain; }
 .terminal-static { margin: 0; font: 13px/1.75 "JetBrains Mono", ui-monospace, monospace; }
 .terminal-static pre, .terminal-scrollback { overflow-wrap: anywhere; }
 .terminal-scrollback { outline-offset: -2px; }

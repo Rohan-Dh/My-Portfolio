@@ -1,5 +1,77 @@
 import { test, expect } from "@playwright/test";
 
+test("terminal only captures scrolling after activation and releases it outside or on Escape", async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#shell");
+  const terminal = page.locator("#shell"), viewport = terminal.locator(".terminal-viewport");
+  const input = page.getByRole("textbox", { name: "Terminal command" });
+  await expect(input).toBeVisible();
+  const center = async () => {
+    await terminal.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await viewport.hover({ position: { x: 80, y: 100 } });
+  };
+  const pageY = () => page.evaluate(() => scrollY);
+  const terminalY = () => viewport.evaluate((el) => el.scrollTop);
+  await center();
+  await expect(terminal).toHaveAttribute("data-interacting", "false");
+  let before = await pageY();
+  await page.mouse.wheel(0, 180);
+  await expect.poll(pageY).toBeGreaterThan(before + 80);
+
+  await center();
+  if (info.project.name === "mobile") await viewport.tap({ position: { x: 80, y: 100 } });
+  else await viewport.click({ position: { x: 80, y: 100 } });
+  await expect(terminal).toHaveAttribute("data-interacting", "true");
+  before = await pageY();
+  await page.mouse.wheel(0, 180);
+  await page.waitForTimeout(200); // wheel scrolling is dispatched asynchronously
+  expect(await pageY()).toBeCloseTo(before, 0);
+
+  await input.fill("help"); await input.press("Enter");
+  expect(await viewport.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await viewport.evaluate((el) => { el.scrollTop = 0; });
+  await viewport.hover({ position: { x: 80, y: 100 } });
+  before = await pageY();
+  await page.mouse.wheel(0, 140);
+  await expect.poll(terminalY).toBeGreaterThan(60);
+  expect(await pageY()).toBeCloseTo(before, 0);
+  await viewport.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await page.mouse.wheel(0, 180);
+  await page.waitForTimeout(200);
+  expect(await pageY()).toBeCloseTo(before, 0);
+
+  await page.keyboard.press("Escape");
+  await expect(terminal).toHaveAttribute("data-interacting", "false");
+  await page.mouse.wheel(0, 180);
+  await expect.poll(pageY).toBeGreaterThan(before + 80);
+  await center();
+  await terminal.locator(".terminal-titlebar").click();
+  await expect(terminal).toHaveAttribute("data-interacting", "true");
+  await page.mouse.click(2, 150); // outside, including a non-focusable page margin
+  await expect(terminal).toHaveAttribute("data-interacting", "false");
+  await input.focus();
+  await expect(terminal).toHaveAttribute("data-interacting", "true");
+  await input.press("Tab");
+  await expect(terminal).toHaveAttribute("data-interacting", "false");
+
+  if (info.project.name === "mobile") {
+    await center();
+    const box = (await viewport.boundingBox())!;
+    const beforeTouch = await pageY();
+    const touch = await page.context().newCDPSession(page);
+    const x = box.x + box.width / 2, y = box.y + 220;
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let step = 1; step <= 10; step++) {
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - step * 16 }] });
+      await page.waitForTimeout(20); // give the browser a frame for each real touch move
+    }
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect.poll(pageY).toBeGreaterThan(beforeTouch + 60);
+    await expect(terminal).toHaveAttribute("data-interacting", "false");
+    await touch.detach();
+  }
+});
+
 test("Linux terminal keeps mobile gutters, inline input, scrollback and shell shortcuts", async ({ page }, info) => {
   await page.setViewportSize({ width: info.project.name === "mobile" ? 360 : 1280, height: 800 });
   await page.goto("/#shell");

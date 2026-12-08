@@ -22,6 +22,28 @@ const StaticShell = () => (
 const ShellPane = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+
+  // Hovering must not trap page scroll. Only an intentional click or keyboard focus
+  // gives scroll control to the terminal, until focus/click moves outside or Escape.
+  useEffect(() => {
+    if (!interacting) return;
+    const outside = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setInteracting(false);
+    };
+    const escape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setInteracting(false);
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && ref.current?.contains(focused)) focused.blur();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [interacting]);
 
   // Load the terminal chunk when the pane is within 100px of the viewport, or on first interaction.
   useEffect(() => {
@@ -36,8 +58,13 @@ const ShellPane = () => {
     <div
       ref={ref}
       id="shell"
+      data-interacting={interacting}
       onPointerDown={() => setLive(true)}
-      onFocusCapture={() => setLive(true)}
+      onClick={() => setInteracting(true)}
+      onFocusCapture={() => { setLive(true); setInteracting(true); }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
+      }}
       className="linux-terminal tty-win tty"
     >
       <div className="terminal-titlebar">
