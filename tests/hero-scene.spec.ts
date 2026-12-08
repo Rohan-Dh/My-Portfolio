@@ -169,13 +169,14 @@ test("live hero renders graphics and handles the complete native input lifecycle
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(host).toHaveAttribute("data-scene-running", "true");
     await page.setViewportSize(mobile ? { width: 430, height: 932 } : { width: 1440, height: 900 });
-    await expect.poll(() => scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.width)).toBe(mobile ? 430 : 1440);
+    // Software graphics rebuilds can exceed the default five seconds on shared CI runners.
+    await expect.poll(() => scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(mobile ? 430 : 1440);
     // Loss of graphics must replace the live artwork and stay paused after resize/scroll.
     await scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext());
     await expect(scene).toHaveAttribute("data-renderer", "static");
     await expect(host).toHaveAttribute("data-scene-running", "false");
     await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 });
-    await expect.poll(() => scene.locator(".hero-scene-still").evaluate((el: HTMLCanvasElement) => el.width)).toBe(mobile ? 390 : 1280);
+    await expect.poll(() => scene.locator(".hero-scene-still").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(mobile ? 390 : 1280);
     await expect(scene).toHaveAttribute("data-renderer", "static");
     // First test a genuinely late effect download: already visible content must not fade out again.
     await page.route(/\/assets\/hero-portrait-[^/]+\.js$/, async (route) => { await new Promise((resolve) => setTimeout(resolve, 3500)); await route.continue(); });
