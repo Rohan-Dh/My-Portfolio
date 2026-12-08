@@ -28,7 +28,7 @@ test("gear palettes preserve the hero while dark backgrounds stay continuous", a
   }
 });
 
-test("Gear 4 responds to keyboard and touch, switches to the model, and pauses", async ({ page }, info) => {
+test("Gear 4 responds to keyboard and touch, switches to the 2D artwork, and pauses", async ({ page }, info) => {
   await page.goto("/#shell");
   const spirit = page.locator(".gear-spirit"), control = page.getByRole("button", { name: "Animate the Gear spirit" });
   const toggle = page.getByRole("button", { name: "Toggle light/dark theme" });

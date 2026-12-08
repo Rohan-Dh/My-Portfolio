@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useMotionPref } from "@/hooks/use-motion-pref";
-import GearModel from "./GearModel";
+import LuffyArt from "./LuffyArt";
 
-/** Gear 4 stays original vector art; Gear 5 uses an attributed CC BY model. */
+/** Gear 4 stays vector art; Gear 5 preserves the owner's exact 2D reference. */
 function GearFour() {
   return <svg className="spirit-art spirit-four" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
     <g className="spirit-steam" fill="none" stroke="var(--spirit-paper)" strokeWidth="10" strokeLinecap="round"><path d="M105 224C50 220 57 158 84 168C112 179 80 198 74 181M311 192C380 190 365 108 336 124C315 137 347 154 350 135M138 86C97 79 106 35 132 45M277 70C312 42 331 71 314 87" /></g>
@@ -53,7 +53,7 @@ export default function GearSpirit() {
         <p className="spirit-four-copy">A little more<br /><em>impact.</em></p>
         <div className="gear-spirit-caption"><span className="spirit-five-copy">05 / Liberation</span><span className="spirit-four-copy">04 / Boundman</span><span className="spirit-four-copy">Tap for a little chaos</span></div>
       </div>
-      <div className="gear-spirit-stage"><GearModel /><button type="button" className="gear-spirit-figure spirit-four" aria-label="Animate the Gear spirit" disabled={!motion} onClick={bounce}><GearFour /></button></div>
+      <div className="gear-spirit-stage"><LuffyArt visible={running} /><button type="button" className="gear-spirit-figure spirit-four" aria-label="Animate the Gear spirit" disabled={!motion} onClick={bounce}><GearFour /></button></div>
     </div>
   </aside>;
 }

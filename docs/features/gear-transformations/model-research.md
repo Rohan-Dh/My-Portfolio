@@ -1,5 +1,7 @@
 # Free Gear 5 asset research and integration
 
+**Historical / superseded:** the owner subsequently requested their exact supplied 2D picture with no 3D model. The model integration described below has been removed. Current implementation and comparison: [Exact-reference 2D Luffy](./luffy-2d.md).
+
 ## Selection
 
 Selected **[Luffy Gear 5 by Cloud Runner](https://sketchfab.com/3d-models/luffy-gear-5-71ad795568244190beb124a124cd0fd1)** on Sketchfab. Its white hair, jacket and shoulder cloud, black outlines and violet sash fit the Gear 5 dark palette. The creator lists it under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. This is freely licensed artwork; the Sketchfab viewer itself is a hosted service, not an open-source renderer bundled with the portfolio.
