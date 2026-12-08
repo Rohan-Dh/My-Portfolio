@@ -6,7 +6,7 @@ Active branch: `feat/gear-five-theme`, branched from the completed portfolio ref
 
 - Dark mode: Gear 5 inspired cloud white, ink black and violet; page background matches the existing hero's `#0b0a0d`.
 - Light mode: Gear 4 inspired charcoal, deep crimson and warm stone. Reduce the amount of bright white.
-- **Keep the entire hero unchanged**: its layout, colors in each mode, portrait, lens, size, behaviors and animations. Hero source files must have no diff from the parent branch.
+- Preserve the hero's layout, colors in each mode, portrait, behaviors and animations. After the initial theme deployment, the owner explicitly requested a smaller lens for idle/outside and pointer movement; the sizing constants and static CSS now include that adjustment. See [current lens dimensions](../hero-editorial/research.md#idle-lens-refinement).
 - Bring the character's energy to life outside the hero, including on mobile, while preserving reduced motion and existing functionality.
 
 ## References
@@ -27,7 +27,7 @@ The user's explicit character-theme request takes precedence over the older gene
 - Strict lint and production build (client, SSR and prerender) passed.
 - Latest targeted Playwright checks: **12 passed** across desktop/mobile. Includes original-reference identity, restored image resolution and silhouette alignment, transparency and absence of blur filters, hover/click/keyboard/touch, reduced motion/offscreen cancellation, palette/hero preservation, Gear 4 interaction, WCAG A/AA and no-JavaScript fallbacks. Superseded 3D viewer tests are removed with that feature.
 - WCAG A/AA automated checks passed in both modes at 360px, including a selected Skills state. Manual browser captures checked the artwork and footer at 360px and 768px, and Skills/Beyond at desktop size; no horizontal overflow or client exceptions.
-- Hero computed colors, fonts, borders and geometry match the parent in both modes. The full Hero, SignalPortrait, renderer, shader, scene model and RoleCycler source files have no diff from `fbd45be`.
+- Hero copy colors, fonts, borders and geometry match the parent in both modes. Hero layout, portrait renderer/shader and RoleCycler remain unchanged from `fbd45be`; the scene model and static portrait CSS include the owner's subsequent lens-size reduction.
 - Character tap/Space, theme switching, animation reset, offscreen pause and reduced-motion behavior passed on desktop and mobile. Static artwork and prerendered content remain available without JavaScript.
 
 Local preview: `http://localhost:4175/`. Temporary comparison captures are under `/tmp/gear-*`; these are review aids, not production assets. The theme stays on its separate branch for the requested PR.

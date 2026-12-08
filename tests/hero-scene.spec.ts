@@ -9,7 +9,7 @@ test("hero model preserves idle, native press, spring, navigation and scroll beh
   expect(s.lens.scale).toBe(0);
   for (let now = 1200; now < 2500; now += 16.667) stepScene(s, 1280, 800, now, 16.667, 0);
   expect(s.mode).toBe("idle");
-  expect(s.lens.radiusScale).toBeCloseTo(0.7, 2);
+  expect(s.lens.radiusScale).toBeCloseTo(0.6, 2);
   expect(s.lens.scale).toBeCloseTo(1, 2);
   moveScenePointer(s, 100, 200, 2500, false, "mouse");
   for (let now = 2500; now < 3000; now += 16.667) stepScene(s, 1280, 800, now, 16.667, 0);
@@ -89,6 +89,14 @@ test("live hero renders graphics and handles the complete native input lifecycle
     expect(await page.evaluate(() => (Reflect.get(window, "heroEntrances") as { booting: boolean; exiting: boolean }[]).every((entry) => entry.booting && entry.exiting))).toBe(true);
     await expect(host).toHaveAttribute("data-scene-mode", "idle");
     await expect.poll(async () => Number(await host.getAttribute("data-scene-lens"))).toBeGreaterThan(0.9);
+    const renderedRadius = () => scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => {
+      const gl = el.getContext("webgl2")!, program = gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram | null;
+      const uniform = program && gl.getUniformLocation(program, "glass");
+      const glass = uniform && gl.getUniform(program!, uniform) as Float32Array | null;
+      return glass ? glass[2] * glass[3] / (el.width / el.clientWidth) : 0;
+    });
+    await expect.poll(renderedRadius).toBeCloseTo(mobile ? 54 : 75, 0);
+    await expect(scene.locator(".hero-static-rim")).toHaveCSS("width", mobile ? "108px" : "150px");
     const dimensions = await scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => ({ width: el.width, height: el.height, cssWidth: el.clientWidth, cssHeight: el.clientHeight }));
     expect(dimensions.width).toBe(mobile ? 390 : 1280);
     expect(dimensions.height).toBeGreaterThanOrEqual(mobile ? 844 : 800);
@@ -101,6 +109,12 @@ test("live hero renders graphics and handles the complete native input lifecycle
       await expect(host).toHaveAttribute("data-scene-mode", "idle");
     } else {
       await page.mouse.move(x, y, { steps: 8 });
+      await expect(host).toHaveAttribute("data-scene-mode", "pointer");
+      await expect.poll(renderedRadius).toBeCloseTo(125, 0);
+      await page.mouse.move(-10, 400);
+      await expect(host).toHaveAttribute("data-scene-mode", "idle");
+      await expect.poll(renderedRadius).toBeCloseTo(75, 0);
+      await page.mouse.move(x, y);
       await expect(host).toHaveAttribute("data-scene-mode", "pointer");
       await page.mouse.click(x, y);
       await expect(host).toHaveAttribute("data-scene-impacts", "1");
@@ -119,6 +133,7 @@ test("live hero renders graphics and handles the complete native input lifecycle
       await expect(host).toHaveAttribute("data-scene-impacts", "4");
       await page.waitForTimeout(2800);
       await expect(host).toHaveAttribute("data-scene-mode", "idle");
+      await expect.poll(renderedRadius).toBeCloseTo(75, 0);
       await page.locator("header").hover();
       await expect(host).toHaveAttribute("data-scene-mode", "navigation");
       await expect.poll(async () => Number(await host.getAttribute("data-scene-lens"))).toBeLessThan(0.05);

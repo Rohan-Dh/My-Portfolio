@@ -1,7 +1,7 @@
 /** Observed interaction timings from the reference; artwork and renderer are local. */
 export const HERO_SCENE = {
-  entrance: 1900, idleDelay: 2600, radius: 150, mobileRadius: 105,
-  idleRadiusScale: 0.7, magnification: 1.12, shockLifetime: 1.8, shockSpeed: 720,
+  entrance: 1900, idleDelay: 2600, radius: 125, mobileRadius: 90,
+  idleRadiusScale: 0.6, magnification: 1.12, shockLifetime: 1.8, shockSpeed: 720,
   backgroundGap: 6.5, portraitGap: 2.4,
 } as const;
 
