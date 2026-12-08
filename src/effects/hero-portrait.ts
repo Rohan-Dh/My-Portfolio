@@ -123,7 +123,7 @@ function staticArtwork(host: HTMLElement, canvas: HTMLCanvasElement, image: HTML
   ctx.globalAlpha = 1;
   const focus = focusPoint(width, height);
   const radius = portraitContains(artwork.mask, width, height, focus.x, focus.y)
-    ? (width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius) * HERO_SCENE.idleRadiusScale
+    ? width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius
     : width < 760 ? HERO_SCENE.mobileOutsideRadius : HERO_SCENE.outsideRadius;
   ctx.save(); ctx.shadowColor = "#0009"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
   ctx.fillStyle = rgb(artwork.colors.background); ctx.beginPath(); ctx.arc(focus.x, focus.y, radius, 0, Math.PI * 2); ctx.fill();
