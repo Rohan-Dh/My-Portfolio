@@ -90,6 +90,14 @@ test("hero keeps a composed static fallback, native links, and no removed contro
   page.on("pageerror", (error) => errors.push(error.message));
   // Exercise unsupported graphics deliberately, independently of the CI graphics driver.
   await page.addInitScript(() => {
+    const width = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "width")!;
+    Object.defineProperty(HTMLCanvasElement.prototype, "width", {
+      ...width,
+      set: function (this: HTMLCanvasElement, value: number) {
+        if (this.classList.contains("hero-scene-still")) Reflect.set(window, "heroStaticBuilds", (Reflect.get(window, "heroStaticBuilds") ?? 0) + 1);
+        width.set!.call(this, value);
+      },
+    });
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type: string, options?: object) {
       return type === "webgl2" ? null : original.call(this, type, options);
@@ -99,6 +107,8 @@ test("hero keeps a composed static fallback, native links, and no removed contro
   const portrait = page.locator(".hero-scene");
   await expect(portrait).toHaveAttribute("data-renderer", "static");
   await expect(portrait).toBeVisible();
+  await page.waitForTimeout(350); // includes the old redundant 180ms initial resize rebuild
+  expect(await page.evaluate(() => Reflect.get(window, "heroStaticBuilds"))).toBe(1);
   const image = portrait.locator("img");
   await expect(image).toHaveAttribute("draggable", "false");
   await expect(portrait).toHaveCSS("user-select", "none");

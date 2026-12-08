@@ -1,0 +1,351 @@
+/* Gear 5 at night; Gear 4 by day. Hero colors are isolated at the end of this file. */
+:root[data-portfolio-theme="gears"] {
+  --gear-canvas: #d2c6b7;
+  --gear-accent: 352 65% 32%;
+  --gear-ink: 15 18% 11%;
+  --background: 33 23% 77%;
+  --foreground: 15 18% 11%;
+  --card: 33 26% 85%;
+  --card-foreground: 15 18% 11%;
+  --popover: 33 26% 85%;
+  --popover-foreground: 15 18% 11%;
+  --primary: 352 65% 32%;
+  --primary-foreground: 35 30% 96%;
+  --primary-strong: 352 69% 28%;
+  --secondary: 30 18% 69%;
+  --secondary-foreground: 15 18% 11%;
+  --muted: 30 18% 71%;
+  --muted-foreground: 15 14% 28%;
+  --accent: 352 22% 73%;
+  --accent-foreground: 15 18% 11%;
+  --destructive: 352 70% 32%;
+  --destructive-foreground: 35 30% 96%;
+  --border: 24 14% 52%;
+  --input: 24 16% 39%;
+  --ring: 352 65% 32%;
+  --signal: 352 65% 32%;
+  --gold: 352 65% 32%;
+  --sea: 352 48% 38%;
+  --sand: 352 48% 36%;
+  --band: 33 23% 77%;
+  --band-2: 30 18% 72%;
+  --deck: 33 23% 77%;
+  --sea-accent: 352 65% 36%;
+  --scrim: 33 23% 77%;
+  --cap: 33 26% 85%;
+  --cap-edge: 18 18% 23%;
+  --wood: 20 14% 19%;
+  --wood-edge: 15 18% 11%;
+  --brass: 352 50% 46%;
+  --plank: 22 18% 35%;
+  --plank-edge: 15 18% 11%;
+  --grid: 15 18% 11% / .055;
+  --grain: .025;
+  --tty-bg: 33 25% 85%;
+  --tty-fg: 15 18% 11%;
+  --tty-dim: 15 14% 28%;
+  --tty-accent: 352 65% 32%;
+  --tty-signal: 352 65% 32%;
+  --tty-cap: 30 18% 73%;
+  --footer-bg: 260 13% 4.51%;
+  --footer-bg-deep: 260 13% 4.51%;
+  --footer-fg: 33 28% 92%;
+  --footer-dim: 25 14% 72%;
+  --footer-accent: 7 79% 74%;
+  --footer-signal: 7 79% 74%;
+  --footer-cap: 15 9% 12%;
+  --footer-border: 7 50% 70% / .24;
+  --footer-sea-foam: 30 24% 93%;
+  --footer-sea-mid: 352 65% 65%;
+  --footer-sea-deep: 352 38% 25%;
+  --win-shadow: 0 3px 0 hsl(15 18% 11% / .22), 0 16px 28px -22px #241b1990;
+  --sea-chart: radial-gradient(hsl(var(--foreground) / .07) .65px, transparent .8px);
+  --sea-size: 8px 8px;
+  --spirit-paper: #f8f4ec;
+  --spirit-ink: #181418;
+  --spirit-face: #d7b59b;
+}
+:root[data-portfolio-theme="gears"].dark {
+  --gear-canvas: #0b0a0d;
+  --gear-accent: 262 85% 78%;
+  --gear-ink: 260 12% 6%;
+  --background: 260 13% 4.51%;
+  --foreground: 45 20% 96%;
+  --card: 260 11% 8%;
+  --card-foreground: 45 20% 96%;
+  --popover: 260 11% 10%;
+  --popover-foreground: 45 20% 96%;
+  --primary: 45 20% 96%;
+  --primary-foreground: 260 13% 4.51%;
+  --primary-strong: 262 85% 82%;
+  --secondary: 260 10% 13%;
+  --secondary-foreground: 45 20% 96%;
+  --muted: 260 10% 13%;
+  --muted-foreground: 260 8% 72%;
+  --accent: 262 20% 17%;
+  --accent-foreground: 45 20% 96%;
+  --destructive: 350 74% 76%;
+  --destructive-foreground: 260 13% 4.51%;
+  --border: 260 9% 27%;
+  --input: 260 8% 51%;
+  --ring: 262 85% 78%;
+  --signal: 262 85% 78%;
+  --gold: 262 85% 78%;
+  --sea: 262 58% 68%;
+  --sand: 262 85% 78%;
+  --band: 260 13% 4.51%;
+  --band-2: 260 13% 4.51%;
+  --deck: 260 13% 4.51%;
+  --sea-accent: 262 85% 78%;
+  --scrim: 260 13% 4.51%;
+  --cap: 260 10% 12%;
+  --cap-edge: 260 13% 3%;
+  --wood: 260 9% 15%;
+  --wood-edge: 260 13% 3%;
+  --brass: 262 85% 78%;
+  --plank: 260 8% 18%;
+  --plank-edge: 260 13% 3%;
+  --grid: 45 20% 96% / .055;
+  --tty-bg: 260 13% 4.51%;
+  --tty-fg: 45 20% 96%;
+  --tty-dim: 260 8% 72%;
+  --tty-accent: 262 85% 78%;
+  --tty-signal: 262 85% 78%;
+  --tty-cap: 260 10% 12%;
+  --footer-fg: 45 20% 96%;
+  --footer-dim: 260 8% 72%;
+  --footer-accent: 262 85% 78%;
+  --footer-signal: 262 85% 78%;
+  --footer-cap: 260 10% 12%;
+  --footer-border: 262 45% 78% / .22;
+  --footer-sea-foam: 45 20% 96%;
+  --footer-sea-mid: 262 85% 78%;
+  --footer-sea-deep: 262 30% 27%;
+  --win-shadow: 0 3px 0 hsl(262 85% 78% / .1), 0 20px 35px -24px #000;
+  --spirit-face: #f4f0eb;
+}
+:root[data-portfolio-theme="gears"] body { background-color: var(--gear-canvas); }
+:root[data-portfolio-theme="gears"].dark :is(.log-band,.stack-sea,.footer-harbour,.gear-spirit) { background-color: #0b0a0d; background-image: none; }
+:root[data-portfolio-theme="gears"] .glass { background-color: hsl(var(--background) / .92); border-color: hsl(var(--border) / .65); }
+:root[data-portfolio-theme="gears"] :is(.window,.linux-terminal,.about-facts,.skills-category,.shore-card,.proj-tile) { border-color: hsl(var(--border)); box-shadow: var(--win-shadow); }
+:root[data-portfolio-theme="gears"] .window-bar { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .02em; }
+:root[data-portfolio-theme="gears"] .tty-win { --tty-accent: var(--term-l, 352 65% 32%); }
+:root[data-portfolio-theme="gears"].dark .tty-win { --tty-accent: var(--term-d, 262 85% 78%); }
+:root[data-portfolio-theme="gears"] .footer-harbour { --tty-accent: var(--footer-accent); }
+:root[data-portfolio-theme="gears"] .btn-rope { border-radius: 12px; }
+:root[data-portfolio-theme="gears"] .chapter-cue { color: hsl(var(--gear-accent)); }
+:root[data-portfolio-theme="gears"].dark .chapter-label { color: hsl(var(--foreground)); }
+:root[data-portfolio-theme="gears"] .chapter-mark { padding: 3px; border: 1px solid hsl(var(--gear-accent) / .24); border-radius: 40% 55% 44% 52%; background: hsl(var(--gear-accent) / .035); }
+:root[data-portfolio-theme="gears"] .chapter-bezel { stroke: hsl(var(--gear-accent) / .25); stroke-dasharray: 3 8; }
+/* Replace the chart's inherited navy/brass literals with the active gear palette. */
+:root[data-portfolio-theme="gears"] .skills-chart { color: hsl(var(--foreground)); border-color: hsl(var(--border)); background: radial-gradient(ellipse at 50% 18%, hsl(var(--gear-accent) / .08), transparent 58%), hsl(var(--card)); box-shadow: var(--win-shadow); }
+:root[data-portfolio-theme="gears"] :is(.skills-chart-heading,.skills-map-label,.skills-chart-kicker,.skills-inspector-empty > p > span,.skills-selected-label,.skills-evidence-caption,.skills-no-evidence,.skills-chart-footer) { color: hsl(var(--muted-foreground)); }
+:root[data-portfolio-theme="gears"] .skills-live-dot { background: hsl(var(--gear-accent)); box-shadow: 0 0 0 5px hsl(var(--gear-accent) / .08); }
+:root[data-portfolio-theme="gears"] :is(.skills-map-orbit,.skills-map-orbit-inner) { stroke: hsl(var(--input) / .25); }
+:root[data-portfolio-theme="gears"] .skills-beam-track { stroke: hsl(var(--gear-accent) / .24); }
+:root[data-portfolio-theme="gears"] .skills-beam-pulse { stroke: hsl(var(--gear-accent)); }
+:root[data-portfolio-theme="gears"] .skills-map-glyph { background: hsl(var(--background)); color: hsl(var(--foreground)); border-color: hsl(var(--border)); box-shadow: 0 4px 10px #0002; }
+:root[data-portfolio-theme="gears"] .skills-map-node[data-active="true"] .skills-map-glyph { color: hsl(var(--primary-strong)); border-color: hsl(var(--gear-accent)); box-shadow: 0 0 0 4px hsl(var(--gear-accent) / .08); }
+:root[data-portfolio-theme="gears"] .skills-map-core { background: hsl(var(--background)); box-shadow: 0 0 0 8px hsl(var(--gear-accent) / .035); }
+:root[data-portfolio-theme="gears"] :is(.skills-map-core > svg,.skills-map-core > span,.skills-inspector-top,.skills-inspector-top > button,.skills-inspector-empty > svg) { color: hsl(var(--primary-strong)); }
+:root[data-portfolio-theme="gears"] .skills-inspector { background: hsl(var(--background) / .7); border-color: hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .skills-selected-glyph { color: hsl(var(--primary-strong)); border-color: hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .skills-evidence-links a { color: hsl(var(--primary-strong)); border-color: hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .skills-category { --skill-tint: var(--gear-accent); background: linear-gradient(145deg,hsl(var(--gear-accent) / .035),transparent 65%),hsl(var(--card)); }
+:root[data-portfolio-theme="gears"] .skills-category::before { background: hsl(var(--gear-accent)); border-radius: 0 0 3px 3px; }
+:root[data-portfolio-theme="gears"] .shore-ship > .shore-card { --foreground: 45 20% 96%; --muted-foreground: 260 8% 75%; --primary-strong: var(--footer-accent); --input: 260 8% 48%; --sea: var(--footer-sea-mid); --signal: var(--footer-signal); color: hsl(var(--foreground)); background: radial-gradient(ellipse at 25% 50%,hsl(var(--gear-accent) / .1),transparent 70%), #141116; }
+:root[data-portfolio-theme="gears"] .shore-ship :is(.shore-card-top,.shore-voyage-stamp,.shore-voyage-coordinates) { color: hsl(var(--muted-foreground)); }
+:root[data-portfolio-theme="gears"] .shore-ship .shore-card-top svg { color: hsl(var(--primary-strong)); }
+:root[data-portfolio-theme="gears"] .shore-voyage-chart { color: hsl(var(--footer-accent)); }
+:root[data-portfolio-theme="gears"] :is(.shore-ship .shore-voyage-scene > svg,.footer-harbour [data-footer-sea] > div > svg) { filter: grayscale(1); }
+:root[data-portfolio-theme="gears"] .shore-desktop { background: #100e13; }
+:root[data-portfolio-theme="gears"] .shore-window { border-color: #77707e; }
+:root[data-portfolio-theme="gears"] .moon-halo { background: radial-gradient(circle,hsl(var(--footer-accent) / .26),transparent 68%); }
+:root[data-portfolio-theme="gears"] .cl-base { background: radial-gradient(closest-side,#554d61d9,#554d6177 55%,transparent); }
+:root[data-portfolio-theme="gears"] .cl-body { background: radial-gradient(closest-side,#d5ccdfe8,#b9afc670 60%,transparent); }
+:root[data-portfolio-theme="gears"] .cl-crown { background: radial-gradient(closest-side,#fffefaed,#fffefa55 60%,transparent); }
+/* Theme artwork stays outside the protected hero. */
+.gear-spirit { overflow: clip; position: relative; background: var(--gear-canvas); }
+.gear-spirit-inner { display: grid; grid-template-columns: 1fr 440px; align-items: center; width: min(100% - 64px, 1120px); min-height: 330px; margin: 0 auto; border-top: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); }
+.gear-spirit-copy { position: relative; padding: 30px 0; }
+.gear-chapter { display: inline-flex; align-items: center; gap: 10px; font: 9px/1.4 "JetBrains Mono",monospace; color: hsl(var(--primary-strong)); letter-spacing: .13em; text-transform: uppercase; }
+.gear-chapter > i { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; box-shadow: 0 0 0 5px hsl(var(--gear-accent) / .06); }
+.gear-spirit-copy > p { margin-top: 22px; font: 700 clamp(42px,5vw,70px)/.95 Arial,sans-serif; letter-spacing: -.055em; }
+.gear-spirit-copy > p > em { color: hsl(var(--primary-strong)); font: italic 400 1.06em/1.05 "IM Fell English",Georgia,serif; letter-spacing: -.025em; }
+.gear-spirit-caption { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; color: hsl(var(--muted-foreground)); font: 9px/1.6 "JetBrains Mono",monospace; }
+.gear-spirit-caption > span:first-child { color: hsl(var(--primary-strong)); }
+.gear-spirit-figure { display: block; align-self: stretch; width: 100%; padding: 0; border: 0; background: radial-gradient(ellipse,hsl(var(--gear-accent) / .08),transparent 63%); cursor: pointer; }
+.gear-spirit-figure:disabled { cursor: default; }
+.gear-spirit-figure:focus-visible { outline: 2px dashed hsl(var(--gear-accent)); outline-offset: -8px; box-shadow: none; border-radius: 20px; }
+.gear-spirit-stage { display: grid; align-items: center; align-self: stretch; min-width: 0; }
+.luffy-art { position: relative; isolation: isolate; min-height: 330px; background: none; user-select: none; touch-action: manipulation; }
+.luffy-art::before { content: ""; position: absolute; z-index: 0; inset: 9% 0 7%; pointer-events: none; background: radial-gradient(ellipse at 56% 42%, hsl(var(--foreground) / .065), transparent 57%), radial-gradient(ellipse at 43% 61%, hsl(var(--gear-accent) / .075), transparent 67%); }
+.boundman-art::before { background: radial-gradient(ellipse at 50% 57%, hsl(var(--gear-accent) / .10), transparent 63%), radial-gradient(ellipse at 60% 34%, hsl(var(--card) / .5), transparent 60%); }
+.luffy-hover { position: relative; z-index: 1; display: grid; place-items: center; min-height: 330px; padding: 24px 12px; }
+.luffy-laugh { display: block; width: min(100%, 381px); transform-origin: center; }
+.luffy-laugh > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not(.motion-off) .luffy-hover { transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
+  html:not(.motion-off) .luffy-art:not(:disabled):is(:hover,:focus-visible) .luffy-hover { transform: translateY(-5px) rotate(-2deg) scale(1.025); }
+  html:not(.motion-off) .boundman-art:not(:disabled):is(:hover,:focus-visible) .luffy-hover { transform: translateY(-4px) rotate(1deg) scale(1.02); }
+}
+.spirit-five,.spirit-five-copy { display: none; }
+:root.dark .spirit-five,:root.dark .spirit-five-copy { display: block; }
+:root.dark .spirit-four,:root.dark .spirit-four-copy { display: none; }
+.gear-mode-badge { font: 8px/1 "JetBrains Mono",monospace; color: hsl(var(--primary-strong)); }
+.gear-mode-five { display: none; }
+.dark .gear-mode-five { display: inline; }
+.dark .gear-mode-four { display: none; }
+@media (max-width: 767px) {
+  .gear-spirit-inner { width: calc(100% - 32px); grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); min-height: 245px; }
+  .gear-spirit-copy { padding: 28px 0; }
+  .gear-spirit-copy > p { font-size: clamp(31px,5.5vw,44px); }
+  .gear-chapter { max-width: 19ch; font-size: 8px; line-height: 1.6; }
+  .gear-spirit-caption { font-size: 8px; margin-top: 14px; }
+  .gear-spirit-caption > span:last-child { display: none; }
+  .gear-spirit-figure { margin-left: -4px; width: calc(100% + 8px); }
+  .luffy-art { min-height: 245px; margin-left: 0; width: 100%; }
+  .luffy-hover { min-height: 245px; padding: 20px 4px; }
+}
+
+/* Preserve every inherited hero token from the parent branch in both modes. */
+:root[data-portfolio-theme="gears"] .hero-editorial {
+  --background: 40 48% 89%;
+  --foreground: 26 45% 11%;
+  --card: 41 55% 93%;
+  --card-foreground: 26 45% 11%;
+  --popover: 41 55% 94%;
+  --popover-foreground: 26 45% 11%;
+  --primary: 205 86% 25%;
+  --primary-foreground: 41 60% 96%;
+  --primary-strong: 205 88% 21%;
+  --secondary: 38 38% 84%;
+  --secondary-foreground: 26 45% 11%;
+  --muted: 38 38% 84%;
+  --muted-foreground: 27 30% 28%;
+  --accent: 38 38% 84%;
+  --accent-foreground: 26 45% 11%;
+  --destructive: 4 72% 36%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 34 30% 68%;
+  --input: 30 24% 40%;
+  --ring: 205 86% 25%;
+  --signal: 6 72% 36%;
+  --gold: 42 90% 52%;
+  --sea: 205 72% 40%;
+  --sand: 26 62% 27%;
+  --band: 37 36% 83%;
+  --band-2: 35 34% 78%;
+  --sea-accent: 42 90% 46%;
+  --scrim: 40 48% 89%;
+  --deck: 37 36% 83%;
+  --wood: 27 42% 20%;
+  --wood-edge: 25 48% 9%;
+  --brass: 42 78% 62%;
+  --cap: 40 52% 91%;
+  --cap-edge: 33 30% 58%;
+  --plank: 34 52% 58%;
+  --plank-edge: 28 46% 40%;
+  --grid: 28 45% 25% / 0.09;
+  --grain: 0.05;
+  --radius: 0.625rem;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --win-shadow: 0 1px 0 hsl(34 30% 68%), 0 12px 32px -16px hsl(26 45% 11% / 0.28);
+  --tty-bg: 42 52% 96%;
+  --tty-fg: 26 42% 13%;
+  --tty-dim: 28 20% 34%;
+  --tty-accent: 34 90% 26%;
+  --tty-signal: 6 70% 40%;
+  --tty-cap: 38 34% 87%;
+  --footer-bg: 205 60% 24%;
+  --footer-bg-deep: 207 64% 17%;
+  --footer-fg: 40 45% 94%;
+  --footer-dim: 202 32% 80%;
+  --footer-accent: 42 92% 62%;
+  --footer-signal: 6 88% 72%;
+  --footer-cap: 205 52% 31%;
+  --footer-border: 42 70% 70% / 0.24;
+  --footer-sea-foam: 190 90% 88%;
+  --footer-sea-mid: 196 80% 60%;
+  --footer-sea-deep: 206 70% 38%;
+}
+:root[data-portfolio-theme="gears"].dark .hero-editorial {
+  --tty-bg: 216 42% 9%;
+  --tty-fg: 40 40% 90%;
+  --tty-dim: 38 22% 70%;
+  --tty-accent: 42 88% 62%;
+  --tty-signal: 8 85% 68%;
+  --tty-cap: 216 32% 16%;
+  --footer-bg: 222 56% 6%;
+  --footer-bg-deep: 224 62% 4%;
+  --footer-fg: 40 38% 92%;
+  --footer-dim: 215 20% 66%;
+  --footer-accent: 42 92% 62%;
+  --footer-signal: 8 85% 68%;
+  --footer-cap: 220 38% 12%;
+  --footer-border: 42 65% 62% / 0.15;
+  --footer-sea-foam: 190 88% 82%;
+  --footer-sea-mid: 200 84% 50%;
+  --footer-sea-deep: 216 74% 26%;
+  --background: 220 52% 7%;
+  --foreground: 40 34% 91%;
+  --card: 220 42% 11%;
+  --card-foreground: 40 34% 91%;
+  --popover: 220 42% 11%;
+  --popover-foreground: 40 34% 91%;
+  --primary: 42 92% 62%;
+  --primary-foreground: 220 52% 7%;
+  --primary-strong: 42 92% 62%;
+  --secondary: 219 36% 15%;
+  --secondary-foreground: 40 34% 91%;
+  --muted: 219 36% 15%;
+  --muted-foreground: 40 14% 70%;
+  --accent: 219 36% 15%;
+  --accent-foreground: 40 34% 91%;
+  --destructive: 4 80% 68%;
+  --destructive-foreground: 220 52% 7%;
+  --border: 219 30% 22%;
+  --input: 217 18% 50%;
+  --ring: 42 92% 62%;
+  --signal: 6 88% 70%;
+  --sea: 208 70% 46%;
+  --sand: 42 78% 64%;
+  --band: 216 42% 9%;
+  --deck: 216 42% 9%;
+  --band-2: 217 38% 12%;
+  --sea-accent: 42 92% 62%;
+  --scrim: 220 52% 7%;
+  --cap: 219 34% 16%;
+  --cap-edge: 220 52% 4%;
+  --plank: 27 42% 20%;
+  --plank-edge: 25 48% 9%;
+  --grid: 40 34% 91% / 0.06;
+  --grain: 0.06;
+  --win-shadow: 0 1px 0 hsl(219 30% 22%), 0 12px 32px -16px #000;
+}
+:root[data-portfolio-theme="gears"] .hero-editorial { color: hsl(var(--foreground)); }
+/* The opening keeps its original timing and words, in the active gear palette. */
+:root[data-portfolio-theme="gears"].booting #boot { color: hsl(var(--foreground)); background-color: var(--gear-canvas); background-image: radial-gradient(ellipse at 20% 60%,hsl(var(--gear-accent) / .1),transparent 60%),radial-gradient(hsl(var(--foreground) / .055) .7px,transparent .8px); }
+:root[data-portfolio-theme="gears"] :is(.boot-log,.boot-hint) { color: hsl(var(--muted-foreground)); }
+:root[data-portfolio-theme="gears"] .boot-mono { color: hsl(var(--primary-strong)); border-color: hsl(var(--input) / .5); }
+:root[data-portfolio-theme="gears"] :is(.boot-word i,.boot-meter::before) { background: hsl(var(--gear-accent)); }
+:root[data-portfolio-theme="gears"] .boot-meter { background: hsl(var(--input) / .4); }
+:root[data-portfolio-theme="gears"] .boot-tide { fill: var(--gear-canvas); }
+:root[data-portfolio-theme="gears"] .boot-ship { filter: grayscale(1); }
+
+/* Keep the stack's brand tiles in the active three-color ink palette. */
+:root[data-portfolio-theme="gears"] .wheel-tile { background: hsl(var(--card)) !important; color: hsl(var(--foreground)) !important; border: 1px solid hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .wheel-item.is-on .wheel-tile { background: hsl(var(--gear-accent)) !important; color: hsl(var(--primary-foreground)) !important; }
+/* Give the miniature desktop the same ink/stone surfaces as its surrounding UI. */
+:root[data-portfolio-theme="gears"] .shore-desktop { color: hsl(var(--foreground)); background: hsl(var(--background)); border-color: hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .shore-desktop-bar { color: hsl(var(--muted-foreground)); background: hsl(var(--muted)); }
+:root[data-portfolio-theme="gears"] .shore-window { background: hsl(var(--card)); border-color: hsl(var(--input) / .5); }
+:root[data-portfolio-theme="gears"] .shore-window > span { color: hsl(var(--foreground)); background: hsl(var(--background)); }
+:root[data-portfolio-theme="gears"] :is(.shore-window pre,.shore-window p) { color: hsl(var(--muted-foreground)); }
+:root[data-portfolio-theme="gears"] :is(.shore-window pre > b,.shore-desktop-bar > span:last-child,.shore-desktop-dock > span,.shore-desktop-dock svg) { color: hsl(var(--primary-strong)); }
+:root[data-portfolio-theme="gears"] :is(.shore-window > span > i,.shore-terminal-cursor,.shore-code-lines > i) { background: hsl(var(--gear-accent)); }
+:root[data-portfolio-theme="gears"] .shore-code-lines > i:nth-child(2n) { background: hsl(var(--foreground) / .4); }
+:root[data-portfolio-theme="gears"] .shore-desktop-dock { background: hsl(var(--muted)); border-color: hsl(var(--border)); }
+:root[data-portfolio-theme="gears"] .shore-keyboard-scene[data-lighting="0"] { --key-light: var(--gear-accent); }
+:root[data-portfolio-theme="gears"] .shore-keyboard-board > span { background: linear-gradient(hsl(var(--cap)),hsl(var(--card))); }
+:root[data-portfolio-theme="gears"] .shore-voyage-coordinate { color: hsl(var(--foreground)); }

@@ -32,6 +32,8 @@ Tests use `/usr/bin/chromium` when available, otherwise Playwright’s downloade
 
 The browser suite covers prerendering and structured data, filtered-project navigation, deep links, terminal state, keyboard controls, reduced motion, clipboard failures, missing optional chunks, accessibility in both themes, narrow layouts, and reading without JavaScript. It never submits the contact form.
 
+Performance measurements and reproduction commands are in [the December 2026 audit](docs/performance/2026-12-08.md). Gear artwork uses responsive 400/800px variants with the original images retained for larger displays. Font files split common and extended characters using complementary Unicode ranges; original outlines, advances, ligatures and extended characters remain available. Hero artwork rebuilds only when its size or theme changes, using a preallocated particle buffer.
+
 ## Structure
 
 - `src/App.tsx`: page composition and global command shortcuts.
@@ -91,3 +93,9 @@ The shore-leave notebook adapts 21st.dev's bento and 3D-card patterns into six i
 ## Ship’s log terminal
 
 The terminal uses a responsive Arch-style window with JetBrains Mono, a colored prompt and inline command input. Mobile keeps 16px page gutters. Scrollback wraps long output inside the window, and the input follows the last command rather than sitting in a detached bottom bar. Up/Down history restores an unfinished draft; Tab completes commands/arguments; Ctrl+C cancels input, Ctrl+L clears output, Ctrl+A/E move the caret and Ctrl+U/K remove text before/after it. The local portfolio command parser remains the source of supported commands. SSR/no-JavaScript retains readable sample output.
+
+Hovering or swiping over the inactive terminal scrolls the page. Clicking/tapping inside or focusing it with the keyboard activates its internal scrollback and contains scrolling at the panel edges. Clicking outside, moving focus outside or pressing Escape returns scrolling to the page.
+
+## Gear transformation themes
+
+Dark mode uses cloud white, ink black and violet with the hero's dark canvas color; light mode uses warm stone, charcoal and crimson. The hero retains its existing layout, palette and portrait effects in both modes. Below the terminal, transparent 2D Gear 5 and Gear 4 Boundman illustrations respond to hover/focus and click/tap/keyboard input. Reduced motion keeps static artwork, and animations cancel offscreen or when switching modes. Artwork is local and lazy-loaded, with no embedded 3D viewer or additional animation dependency. See the [theme notes](docs/features/gear-transformations/theme.md), [Gear 5 comparison](docs/features/gear-transformations/luffy-2d.md) and [Boundman research and comparison](docs/features/gear-transformations/boundman-2d.md).

@@ -7,6 +7,7 @@ const DECK_SEEDS = [
   [0.22, 0.7, 0.9, 0.003, -0.003],
   [0.8, 0.3, 0.8, -0.004, 0.002],
   [0.5, 0.12, 0.6, 0, 0.003],
+  [0.48, 0.65, 0.75, -0.002, -0.002],
 ];
 
 interface Props {
@@ -31,7 +32,7 @@ const Section = ({ id, title, eyebrow, children, cv = true, deck = false, aside 
   >
     {deck && (
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <SandField seeds={DECK_SEEDS} />
+        <SandField seeds={DECK_SEEDS} ambient={1.35} />
       </div>
     )}
     <div className={`${deck ? `${wrap} cv relative` : wrap}`}>

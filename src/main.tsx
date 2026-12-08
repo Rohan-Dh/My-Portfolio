@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import "./themes/gears.css";
 import { initNavigation } from "./lib/navigation";
 
 const root = document.getElementById("root")!;

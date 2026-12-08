@@ -3,8 +3,27 @@ import { glassFragment, glassVertex, pointFragment, pointVertex } from "./hero-p
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
 type Palette = { background: number[]; ink: number[]; accentA: number[]; accentB: number[] };
+type PortraitMask = { width: number; height: number; data: Uint8Array };
 const orange = [1, 106 / 255, 26 / 255], pink = [1, 61 / 255, 127 / 255];
 const isInteractive = (target: EventTarget | null) => target instanceof Element && !!target.closest("a,button,nav,input,textarea,select,label,[role=button]");
+
+// ResizeObserver reports the initial box too. Rebuilding unchanged artwork duplicates
+// image sampling, particle allocation and painting immediately after the first render.
+function observeSizeChanges(host: HTMLElement, changed: () => void) {
+  let width = host.clientWidth, height = host.clientHeight;
+  const observer = new ResizeObserver(() => {
+    const nextWidth = host.clientWidth, nextHeight = host.clientHeight;
+    if (nextWidth === width && nextHeight === height) return;
+    width = nextWidth; height = nextHeight; changed();
+  });
+  observer.observe(host);
+  return observer;
+}
+
+function portraitContains(mask: PortraitMask, width: number, height: number, x: number, y: number) {
+  if (x < 0 || y < 0 || x >= width || y >= height) return false;
+  return mask.data[Math.floor(y * mask.height / height) * mask.width + Math.floor(x * mask.width / width)] === 1;
+}
 
 function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string): Program {
   const program = gl.createProgram();
@@ -56,26 +75,40 @@ function prepareArtwork(host: HTMLElement, image: HTMLImageElement, width: numbe
   if (!ctx) throw new Error("Hero sampling unavailable");
   ctx.filter = "grayscale(1)"; ctx.drawImage(image, rect.x, rect.y, rect.width, rect.height); ctx.filter = "none";
   const pixels = ctx.getImageData(0, 0, sample.width, sample.height).data;
+  // Cache the real silhouette at one cell per ~4 CSS pixels. Frame updates only
+  // read this small array; they never resample the image or read back the GPU.
+  const maskWidth = Math.ceil(sample.width / 4), maskHeight = Math.ceil(sample.height / 4);
+  const mask: PortraitMask = { width: maskWidth, height: maskHeight, data: new Uint8Array(maskWidth * maskHeight) };
+  for (let y = 0; y < maskHeight; y++) for (let x = 0; x < maskWidth; x++) {
+    const px = Math.min(sample.width - 1, Math.floor((x + 0.5) * sample.width / maskWidth));
+    const py = Math.min(sample.height - 1, Math.floor((y + 0.5) * sample.height / maskHeight));
+    mask.data[y * maskWidth + x] = pixels[(py * sample.width + px) * 4 + 3] > 64 ? 1 : 0;
+  }
   const lightTheme = !document.documentElement.classList.contains("dark");
-  const pixelAt = (x: number, y: number) => {
+  const pixelAt = (x: number, y: number, alphaOnly = false) => {
     const offset = (clamp(Math.floor(y), 0, sample.height - 1) * sample.width + clamp(Math.floor(x), 0, sample.width - 1)) * 4;
     const alpha = pixels[offset + 3] / 255, luminance = pixels[offset] / 255;
-    return { alpha, tone: (lightTheme ? 1 - luminance : luminance) * alpha };
+    return alphaOnly ? alpha : (lightTheme ? 1 - luminance : luminance) * alpha;
   };
   const mobile = width < 760;
   const bgGap = HERO_SCENE.backgroundGap * (mobile ? 1.25 : 1);
   const bustGap = HERO_SCENE.portraitGap * (mobile ? 1.35 : 1);
-  const points: number[] = [];
+  const capacity = Math.ceil(width / bgGap) * Math.ceil(height / bgGap) + Math.ceil(width / bustGap) * Math.ceil(height / bustGap);
+  const points = new Float32Array(capacity * 5);
+  let pointOffset = 0;
   let randomState = 7;
   const random = () => { randomState ^= randomState << 13; randomState ^= randomState >>> 17; randomState ^= randomState << 5; return (randomState >>> 0) / 4294967296; };
+  const point = (x: number, y: number, brightness: number, layer: number) => {
+    points[pointOffset++] = x; points[pointOffset++] = y; points[pointOffset++] = brightness;
+    points[pointOffset++] = random(); points[pointOffset++] = layer;
+  };
   for (let y = bgGap / 2; y < height; y += bgGap) for (let x = bgGap / 2; x < width; x += bgGap) {
-    const pixel = pixelAt(x, y);
-    if ((lightTheme ? pixel.alpha : pixel.tone) <= 0.07) points.push(x, y, 0, random(), 0);
+    if (pixelAt(x, y, lightTheme) <= 0.07) point(x, y, 0, 0);
   }
   for (let y = bustGap / 2; y < height; y += bustGap) for (let x = bustGap / 2; x < width; x += bustGap) {
     // Dark paper uses light marks; light paper uses shadow marks, preserving a positive portrait.
-    const light = pixelAt(x, y).tone;
-    if (light > 0.07) points.push(x, y, light, random(), 1);
+    const light = pixelAt(x, y);
+    if (light > 0.07) point(x, y, light, 1);
   }
   const colors = paletteFor(host);
   const sharp = document.createElement("canvas"); sharp.width = Math.round(width * dpr); sharp.height = Math.round(height * dpr);
@@ -86,7 +119,7 @@ function prepareArtwork(host: HTMLElement, image: HTMLImageElement, width: numbe
   smooth.globalCompositeOperation = "multiply"; smooth.fillStyle = "#f3ede7"; smooth.fillRect(0, 0, sharp.width, sharp.height);
   smooth.globalCompositeOperation = "lighten"; smooth.fillStyle = document.documentElement.classList.contains("dark") ? "#0b0a0d" : "#000"; smooth.fillRect(0, 0, sharp.width, sharp.height);
   smooth.globalCompositeOperation = "source-over";
-  return { points: new Float32Array(points), sharp, colors, bgGap, bustGap };
+  return { points: points.subarray(0, pointOffset), sharp, colors, bgGap, bustGap, mask };
 }
 
 function staticArtwork(host: HTMLElement, canvas: HTMLCanvasElement, image: HTMLImageElement) {
@@ -106,7 +139,10 @@ function staticArtwork(host: HTMLElement, canvas: HTMLCanvasElement, image: HTML
     ctx.fillRect(x - size / 2, y - size / 2, size, size);
   }
   ctx.globalAlpha = 1;
-  const focus = focusPoint(width, height), radius = (width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius) * HERO_SCENE.idleRadiusScale;
+  const focus = focusPoint(width, height);
+  const radius = portraitContains(artwork.mask, width, height, focus.x, focus.y)
+    ? width < 760 ? HERO_SCENE.mobileRadius : HERO_SCENE.radius
+    : width < 760 ? HERO_SCENE.mobileOutsideRadius : HERO_SCENE.outsideRadius;
   ctx.save(); ctx.shadowColor = "#0009"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
   ctx.fillStyle = rgb(artwork.colors.background); ctx.beginPath(); ctx.arc(focus.x, focus.y, radius, 0, Math.PI * 2); ctx.fill();
   ctx.shadowColor = "transparent"; ctx.clip();
@@ -146,7 +182,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
   }
   if (!gl || !particles || !lens) {
     renderStatic();
-    const resize = new ResizeObserver(() => { clearTimeout(timer); timer = window.setTimeout(() => !destroyed && renderStatic(), 180); }); resize.observe(host);
+    const resize = observeSizeChanges(host, () => { clearTimeout(timer); timer = window.setTimeout(() => !destroyed && renderStatic(), 180); });
     let dark = document.documentElement.classList.contains("dark");
     const theme = new MutationObserver(() => { const next = document.documentElement.classList.contains("dark"); if (!destroyed && next !== dark) { dark = next; renderStatic(); } }); theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => { destroyed = true; clearTimeout(timer); resize.disconnect(); theme.disconnect(); };
@@ -155,6 +191,8 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
   const particleProgram = particles, lensProgram = lens;
   const pointsBuffer = gpu.createBuffer()!, triangleBuffer = gpu.createBuffer()!, fieldTexture = gpu.createTexture()!, sharpTexture = gpu.createTexture()!;
   let pointCount = 0, dpr = 1, backgroundGap = 6.5, portraitGap = 2.4;
+  let portraitMask: PortraitMask = { width: 0, height: 0, data: new Uint8Array(0) };
+  const portraitAt = (x: number, y: number) => portraitContains(portraitMask, width, height, x, y);
   let colors = paletteFor(host), cellsX = 160, cellsY = 100;
   let flowX = new Float32Array(0), flowY = new Float32Array(0), heat = new Float32Array(0), scratch = new Float32Array(0), packed = new Uint8Array(0);
   gpu.bindBuffer(gpu.ARRAY_BUFFER, triangleBuffer); gpu.bufferData(gpu.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gpu.STATIC_DRAW);
@@ -169,7 +207,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
     width = Math.max(1, host.clientWidth); height = Math.max(1, host.clientHeight); bounds = null;
     dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4_000_000 / (width * height)));
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    const artwork = prepareArtwork(host, image, width, height, dpr); colors = artwork.colors;
+    const artwork = prepareArtwork(host, image, width, height, dpr); colors = artwork.colors; portraitMask = artwork.mask;
     pointCount = artwork.points.length / 5; backgroundGap = artwork.bgGap; portraitGap = artwork.bustGap;
     gpu.bindBuffer(gpu.ARRAY_BUFFER, pointsBuffer); gpu.bufferData(gpu.ARRAY_BUFFER, artwork.points, gpu.STATIC_DRAW);
     setupTexture(sharpTexture); gpu.texImage2D(gpu.TEXTURE_2D, 0, gpu.RGBA, gpu.RGBA, gpu.UNSIGNED_BYTE, artwork.sharp);
@@ -228,7 +266,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
     }
     const delta = Math.min(50, Math.max(1, now - previous)); previous = now;
     bounds = host.getBoundingClientRect();
-    stepScene(state, width, height, now, delta, -bounds.top / bounds.height);
+    stepScene(state, width, height, now, delta, -bounds.top / bounds.height, portraitAt);
     updateFlow(delta); buttonMix += ((button ? 1 : 0) - buttonMix) * (1 - Math.pow(0.88, delta / (1000 / 60)));
     const elapsed = (now - state.startedAt) / 1000;
     gpu.viewport(0, 0, canvas.width, canvas.height); gpu.disable(gpu.SCISSOR_TEST);
@@ -285,7 +323,7 @@ export function mountHeroPortrait(host: HTMLElement, canvas: HTMLCanvasElement, 
   const onVisibility = () => { host.dataset.sceneRunning = String(!lost && visible && !document.hidden); if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else resume(); };
   document.addEventListener("visibilitychange", onVisibility);
   const onResize = () => { clearTimeout(timer); timer = window.setTimeout(() => { if (!destroyed) build(); }, 180); };
-  const resize = new ResizeObserver(onResize); resize.observe(host);
+  const resize = observeSizeChanges(host, onResize);
   let dark = document.documentElement.classList.contains("dark");
   const theme = new MutationObserver(() => { const next = document.documentElement.classList.contains("dark"); if (next !== dark) { dark = next; onResize(); } }); theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   const contextLost = (event: Event) => { event.preventDefault(); lost = true; cancelAnimationFrame(frame); frame = 0; disposers.forEach((dispose) => dispose()); renderStatic(); };

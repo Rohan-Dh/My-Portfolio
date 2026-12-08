@@ -5,7 +5,7 @@ import { useEnhance } from "@/hooks/use-enhance";
  * WebGL sand for a positioned parent (the parent is the host it fills and listens on). Only on capable desktops with a
  * fine pointer and motion on, after idle and near the viewport; otherwise nothing is mounted. Seeds: [x, y, amt, vx, vy].
  */
-const SandField = ({ seeds }: { seeds: number[][] }) => {
+const SandField = ({ seeds, ambient = 1 }: { seeds: number[][]; ambient?: number }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const { rich } = useEnhance();
   useEffect(() => {
@@ -18,7 +18,7 @@ const SandField = ({ seeds }: { seeds: number[][] }) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       void import("@/effects/sand").then((m) => {
-        if (!dead) off = m.initSand(c, host, seeds);
+        if (!dead) off = m.initSand(c, host, seeds, ambient);
       }).catch(() => { /* static background */ });
     }, { rootMargin: "50% 0px" });
     io.observe(host);
@@ -27,7 +27,7 @@ const SandField = ({ seeds }: { seeds: number[][] }) => {
       io.disconnect();
       off();
     };
-  }, [rich, seeds]);
+  }, [rich, seeds, ambient]);
   return rich ? <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full text-[hsl(var(--sand))]" /> : null;
 };
 

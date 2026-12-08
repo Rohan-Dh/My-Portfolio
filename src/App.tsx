@@ -13,6 +13,7 @@ import SignalFooter from "@/components/SignalFooter";
 import SkillsExplorer from "@/components/SkillsExplorer";
 import SparkOverlay from "@/components/SparkOverlay";
 import ShipLog from "@/components/ShipLog";
+import GearSpirit from "@/components/GearSpirit";
 import StackLoop from "@/components/StackLoop";
 import StatusBar from "@/components/StatusBar";
 import { useMotionEffect } from "@/hooks/use-gsap-motion";
@@ -69,6 +70,7 @@ const Page = () => {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <ShipLog />
+        <GearSpirit />
         <StackLoop />
         <AboutNeofetch />
         <Experience />
