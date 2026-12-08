@@ -1,0 +1,22 @@
+Luffy Gear 5 — model and rendered preview attribution
+
+Title: Luffy Gear 5
+Creator: Cloud Runner (Psycho.com)
+Creator page: https://sketchfab.com/Psycho.com
+Source: https://sketchfab.com/3d-models/luffy-gear-5-71ad795568244190beb124a124cd0fd1
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The creator's public Sketchfab Data API listed the model as downloadable and
+licensed CC Attribution 4.0 when checked on 2026-12-08.
+
+public/images/gear5-cloud-runner.jpg is a render captured through Sketchfab's
+documented getScreenShot Viewer API, with a #0b0a0d background to match this site.
+The creator's geometry, materials and initial camera are unchanged. The preview
+is served locally; the interactive geometry remains in the supported Sketchfab
+embed and is loaded only when the visitor opens the 3D view. No mesh files or
+authentication credentials are distributed in this repository.
+
+Visible model/creator and CC BY 4.0 links appear alongside the preview and viewer.
+This notice applies to the credited asset/render, not unrelated portfolio code.

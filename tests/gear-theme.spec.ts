@@ -23,26 +23,27 @@ test("gear palettes preserve the hero while dark backgrounds stay continuous", a
       expect(surfaces).toEqual(Array(5).fill("rgb(11, 10, 13)"));
     } else {
       expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(210, 198, 183)");
-      await expect(page.locator(".spirit-four")).toBeVisible();
+      await expect(page.locator("svg.spirit-four")).toBeVisible();
     }
   }
 });
 
-test("Gear spirit responds to keyboard and touch, switches forms, and pauses", async ({ page }, info) => {
+test("Gear 4 responds to keyboard and touch, switches to the model, and pauses", async ({ page }, info) => {
   await page.goto("/#shell");
   const spirit = page.locator(".gear-spirit"), control = page.getByRole("button", { name: "Animate the Gear spirit" });
+  const toggle = page.getByRole("button", { name: "Toggle light/dark theme" });
+  if (await page.locator("html").evaluate((el) => el.classList.contains("dark"))) await toggle.click();
   await spirit.scrollIntoViewIfNeeded();
   await expect(spirit).toHaveAttribute("data-running", "true");
-  for (let i = 0; i < 2; i++) {
-    const dark = await page.locator("html").evaluate((el) => el.classList.contains("dark"));
-    await expect(spirit.locator(dark ? ".spirit-five" : ".spirit-four")).toBeVisible();
-    await expect(spirit.locator(dark ? ".spirit-four" : ".spirit-five")).toBeHidden();
-    if (info.project.name === "mobile") await control.tap();
-    else { await control.focus(); await control.press("Space"); }
-    await expect(spirit).toHaveAttribute("data-burst", "true");
-    await expect(spirit).toHaveAttribute("data-burst", "false");
-    await page.getByRole("button", { name: "Toggle light/dark theme" }).click();
-  }
+  if (info.project.name === "mobile") await control.tap();
+  else { await control.focus(); await control.press("Space"); }
+  await expect(spirit).toHaveAttribute("data-burst", "true");
+  await expect(spirit).toHaveAttribute("data-burst", "false");
+  await toggle.click();
+  await expect(spirit.locator(".spirit-five")).toBeVisible();
+  await expect(control).toBeHidden();
+  await toggle.click();
+  await expect(control).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(spirit).toHaveAttribute("data-running", "false");
   await expect(control).toBeDisabled();
