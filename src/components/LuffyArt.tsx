@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useMotionPref } from "@/hooks/use-motion-pref";
 
-/** Original supplied pixels, with only their background hidden by a registered mask. */
+/** Clear 2D restoration of the supplied pose; the original remains available for comparison. */
 export default function LuffyArt({ visible }: { visible: boolean }) {
   const art = useRef<HTMLSpanElement>(null);
   const animation = useRef<Animation | null>(null);
@@ -28,6 +28,6 @@ export default function LuffyArt({ visible }: { visible: boolean }) {
   };
 
   return <button type="button" className="gear-spirit-figure spirit-five luffy-art" aria-label="Animate Luffy's laugh" disabled={!motion} data-laughing={laughing} onClick={laugh} onDragStartCapture={(event) => event.preventDefault()}>
-    <span className="luffy-hover"><span ref={art} className="luffy-laugh"><img src="/images/gear5-luffy-original.png" alt="Luffy in Gear 5 laughing with his hand over his eyes and both sandals raised." width={381} height={319} loading="lazy" decoding="async" draggable={false} /></span></span>
+    <span className="luffy-hover"><span ref={art} className="luffy-laugh"><img src="/images/gear5-luffy-clear.webp" alt="Luffy in Gear 5 laughing with his hand over his eyes and both sandals raised." width={1371} height={1148} loading="lazy" decoding="async" draggable={false} /></span></span>
   </button>;
 }
