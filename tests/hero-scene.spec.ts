@@ -50,10 +50,10 @@ test("hero model preserves idle, native press, spring, navigation and scroll beh
   moveScenePointer(region, 500, 100, 8600, false, "mouse");
   for (let now = 8600; now < 9300; now += 16.667) stepScene(region, 1280, 800, now, 16.667, 0, portraitAt);
   expect(region.mode).toBe("pointer");
-  expect(region.lens.radiusScale).toBeCloseTo(0.2, 2);
+  expect(HERO_SCENE.radius * region.lens.radiusScale).toBeCloseTo(25, 1);
   for (let now = 12000; now < 12600; now += 16.667) stepScene(region, 1280, 800, now, 16.667, 0, () => false);
   expect(region.mode).toBe("idle");
-  expect(region.lens.radiusScale).toBeCloseTo(0.2, 2);
+  expect(HERO_SCENE.radius * region.lens.radiusScale).toBeCloseTo(25, 1);
   for (let now = 12600; now < 13200; now += 16.667) stepScene(region, 1280, 800, now, 16.667, 0, () => true);
   expect(region.lens.radiusScale).toBeCloseTo(0.6, 2);
 });
@@ -112,10 +112,10 @@ test("live hero renders graphics and handles the complete native input lifecycle
     });
     const idleRadiusInRange = async () => {
       const radius = await renderedRadius();
-      return radius >= (mobile ? 18 : 25) - 1 && radius <= (mobile ? 54 : 75) + 1;
+      return radius >= (mobile ? 18 : 25) - 1 && radius <= (mobile ? 39 : 54) + 1;
     };
     await expect.poll(idleRadiusInRange).toBe(true);
-    await expect(scene.locator(".hero-static-rim")).toHaveCSS("width", mobile ? "108px" : "150px");
+    await expect(scene.locator(".hero-static-rim")).toHaveCSS("width", mobile ? "78px" : "108px");
     const dimensions = await scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => ({ width: el.width, height: el.height, cssWidth: el.clientWidth, cssHeight: el.clientHeight }));
     expect(dimensions.width).toBe(mobile ? 390 : 1280);
     expect(dimensions.height).toBeGreaterThanOrEqual(mobile ? 844 : 800);
@@ -129,7 +129,7 @@ test("live hero renders graphics and handles the complete native input lifecycle
     } else {
       await page.mouse.move(x, y, { steps: 8 });
       await expect(host).toHaveAttribute("data-scene-mode", "pointer");
-      await expect.poll(renderedRadius).toBeCloseTo(125, 0);
+      await expect.poll(renderedRadius).toBeCloseTo(90, 0);
       const transparentPoint = await scene.locator("img").evaluate((img: HTMLImageElement) => {
         const host = img.closest<HTMLElement>(".hero-editorial")!, style = getComputedStyle(host);
         const x = parseFloat(style.getPropertyValue("--scene-photo-x")), y = parseFloat(style.getPropertyValue("--scene-photo-y"));
@@ -143,7 +143,7 @@ test("live hero renders graphics and handles the complete native input lifecycle
       await expect(host).toHaveAttribute("data-scene-mode", "pointer");
       await expect.poll(renderedRadius).toBeCloseTo(25, 0);
       await page.mouse.move(x, y);
-      await expect.poll(renderedRadius).toBeCloseTo(125, 0);
+      await expect.poll(renderedRadius).toBeCloseTo(90, 0);
       await page.mouse.move(-10, 400);
       await expect(host).toHaveAttribute("data-scene-mode", "idle");
       await expect.poll(idleRadiusInRange).toBe(true);
