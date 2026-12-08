@@ -11,7 +11,15 @@ Active branch: `feat/gear-five-theme`, branched from the completed portfolio ref
 
 ## References
 
-The official [Gear 5 collection](https://one-piece.com/news/62396/index.html) describes white and pale violet as its palette; [official Gear 5 figure notes](https://one-piece.com/figure/62727/index.html) emphasize its joyful expression and free movement. The official [Gear 4 Snakeman figure](https://one-piece.com/figure/o4943/index.html) documents its red/black colors. These informed the palettes and motion language; no reference artwork is downloaded or bundled.
+The official [Gear 5 collection](https://one-piece.com/news/62396/index.html) describes white and pale violet as its palette; [official Gear 5 figure notes](https://one-piece.com/figure/62727/index.html) emphasize its joyful expression and free movement. The official [Gear 4 Snakeman figure](https://one-piece.com/figure/o4943/index.html) documents its red/black colors. These informed the palettes and motion language; no reference artwork is bundled.
+
+### Gear 5 anatomy refinement
+
+Studied the official [S.H.Figuarts Gear 5 gallery](https://tamashiiweb.com/item/14625/?wovn=en), including its [running pose](https://tamashiiweb.com/storage/images/products/imported/item_0000014625_N3f3LB7z_01.jpg) and [bent-limb pose](https://tamashiiweb.com/storage/images/products/imported/item_0000014625_GG5x9h6n_04.jpg). Reference images were inspected temporarily outside the repository; no photographs are shipped.
+
+Replaced the compact mascot with an original anime-style figure: smaller head relative to the body, longer bare limbs, defined elbows/knees/ankles, individual fingers, an open shirt over a lean torso and X-shaped chest scar, curled brows and the under-eye scar. White hair sweeps upward in separate cloud/flame locks. Loose shorts have soft cuffs; feet wear strapped sandals. A layered shoulder ribbon, folded violet sash and restrained skin/fabric shading add depth. Existing animation groups, tap/keyboard interactions, offscreen pause and reduced-motion behavior remain intact. Gear 4 and all hero files are unchanged.
+
+Refinement validation: lint and production build passed; all four theme/interaction tests and both no-JavaScript tests passed on desktop/mobile. Browser captures at 360px, 768px and 1280px show no horizontal overflow, unresolved SVG gradient references or client exceptions. Preview remains on localhost; this refinement is not pushed or deployed.
 
 The user's explicit character-theme request takes precedence over the older generic repository rule excluding characters. Both illustrations are original code-native SVG fan art, with no official logos, copied image assets or external runtime dependencies.
 
