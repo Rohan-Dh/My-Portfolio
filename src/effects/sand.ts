@@ -86,8 +86,9 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /**
  * `host` is the box the sand fills (a click-through overlay); clicks are heard on its parent, the section the visitor
  * actually clicks on. `seeds` are initial drops as [x, y, amount, vx, vy] in 0..1 (y up).
+ * `ambient` increases initial/idle clouds without changing pointer effects or the GPU budget.
  */
-export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: number[][]) {
+export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: number[][], ambient = 1) {
   const opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
   const gl2 = canvas.getContext("webgl2", opts) as WebGL2RenderingContext | null;
   const gl = (gl2 ?? canvas.getContext("webgl", opts)) as WebGLRenderingContext | null;
@@ -229,8 +230,8 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
     simTime += 1 / 60;
     const t = simTime;
     if (auto && t > nextDrop) {
-      nextDrop = t + rand(2.2, 3.6);
-      if (t - lastTouch > 2.5) drop(rand(0.15, 0.85), rand(0.2, 0.8), rand(0.5, 0.9));
+      nextDrop = t + rand(2.2, 3.6) / ambient;
+      if (t - lastTouch > 2.5) drop(rand(0.15, 0.85), rand(0.2, 0.8), rand(0.5, 0.9) * ambient);
     }
     let mvx = 0;
     let mvy = 0;
@@ -325,7 +326,7 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
     raf = 0;
   };
 
-  for (const s of seeds) drop(s[0], s[1], s[2], s[3], s[4]);
+  for (const s of seeds) drop(s[0], s[1], s[2] * ambient, s[3], s[4]);
   for (let i = 0; i < 20; i++) step(false);
   draw();
 
@@ -354,7 +355,7 @@ export function initSand(canvas: HTMLCanvasElement, host: HTMLElement, seeds: nu
       build();
       lastW = W;
       lastH = H;
-      drop(0.5, 0.5, 0.9, 0, 0);
+      drop(0.5, 0.5, 0.9 * ambient, 0, 0);
       for (let i = 0; i < 10; i++) step(false);
       draw();
     }, 150);
