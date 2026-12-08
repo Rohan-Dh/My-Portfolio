@@ -180,35 +180,22 @@
 .gear-spirit-stage { display: grid; align-items: center; align-self: stretch; min-width: 0; }
 .luffy-art { position: relative; isolation: isolate; min-height: 330px; background: none; user-select: none; touch-action: manipulation; }
 .luffy-art::before { content: ""; position: absolute; z-index: 0; inset: 9% 0 7%; pointer-events: none; background: radial-gradient(ellipse at 56% 42%, hsl(var(--foreground) / .065), transparent 57%), radial-gradient(ellipse at 43% 61%, hsl(var(--gear-accent) / .075), transparent 67%); }
+.boundman-art::before { background: radial-gradient(ellipse at 50% 57%, hsl(var(--gear-accent) / .10), transparent 63%), radial-gradient(ellipse at 60% 34%, hsl(var(--card) / .5), transparent 60%); }
 .luffy-hover { position: relative; z-index: 1; display: grid; place-items: center; min-height: 330px; padding: 24px 12px; }
 .luffy-laugh { display: block; width: min(100%, 381px); transform-origin: center; }
 .luffy-laugh > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   html:not(.motion-off) .luffy-hover { transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
   html:not(.motion-off) .luffy-art:not(:disabled):is(:hover,:focus-visible) .luffy-hover { transform: translateY(-5px) rotate(-2deg) scale(1.025); }
+  html:not(.motion-off) .boundman-art:not(:disabled):is(:hover,:focus-visible) .luffy-hover { transform: translateY(-4px) rotate(1deg) scale(1.02); }
 }
-.spirit-art { display: block; width: 100%; height: 100%; max-height: 360px; overflow: visible; }
 .spirit-five,.spirit-five-copy { display: none; }
 :root.dark .spirit-five,:root.dark .spirit-five-copy { display: block; }
 :root.dark .spirit-four,:root.dark .spirit-four-copy { display: none; }
-.spirit-body,.spirit-head,.spirit-steam,.spirit-impact { transform-box: fill-box; transform-origin: center; }
-.spirit-impact { opacity: 0; }
 .gear-mode-badge { font: 8px/1 "JetBrains Mono",monospace; color: hsl(var(--primary-strong)); }
 .gear-mode-five { display: none; }
 .dark .gear-mode-five { display: inline; }
 .dark .gear-mode-four { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off) .gear-spirit[data-running="true"] .spirit-art { animation: gear-float 5s ease-in-out infinite; }
-  html:not(.motion-off) .gear-spirit[data-running="true"] .spirit-steam { animation: gear-steam 4.5s ease-in-out infinite alternate; }
-  html:not(.motion-off) .gear-spirit[data-running="true"][data-burst="true"] .spirit-body { animation: gear-laugh 850ms cubic-bezier(.22,1.4,.38,1); }
-  html:not(.motion-off) .gear-spirit[data-running="true"][data-burst="true"] .spirit-impact { animation: gear-impact 850ms ease-out both; }
-  html:not(.motion-off) .gear-spirit[data-running="true"][data-burst="true"] .spirit-head { animation: gear-chuckle 160ms ease-in-out 4 alternate; }
-}
-@keyframes gear-float { 0%,100% { transform: translateY(4px) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
-@keyframes gear-steam { from { transform: translateY(3px) scale(.98); opacity: .7; } to { transform: translateY(-4px) scale(1.04); opacity: 1; } }
-@keyframes gear-laugh { 0% { transform: scale(1); } 25% { transform: scale(1.08,.92); } 52% { transform: scale(.96,1.06) translateY(-8px); } 76% { transform: scale(1.02,.98); } 100% { transform: scale(1); } }
-@keyframes gear-chuckle { from { transform: rotate(-4deg) translateY(-2px); } to { transform: rotate(3deg) translateY(2px); } }
-@keyframes gear-impact { from { opacity: .8; transform: scale(.8); } to { opacity: 0; transform: scale(1.18); } }
 @media (max-width: 767px) {
   .gear-spirit-inner { width: calc(100% - 32px); grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); min-height: 245px; }
   .gear-spirit-copy { padding: 28px 0; }
