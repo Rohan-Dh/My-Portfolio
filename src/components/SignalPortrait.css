@@ -10,9 +10,6 @@
 .hero-static-magnify { position: absolute; inset: 0; transform: scale(1.12); transform-origin: 67.5% 37%; background: var(--scene-background, hsl(var(--background))); }
 .hero-static-sharp { background: url(/images/rohan-portrait-960.webp) center / contain no-repeat; filter: grayscale(1) sepia(0.12); }
 .hero-static-rim { position: absolute; left: calc(67.5% - 16px); top: calc(37% - 16px); width: 32px; height: 32px; border-radius: 50%; border: 1px solid #ff6a1a; border-right-color: #ff3d7f; background: radial-gradient(circle at 28% 22%, #ffffff44, transparent 36%), linear-gradient(135deg, #ffffff16, transparent 46%, #00000026); box-shadow: 0 12px 18px #0005, inset 0 1px 1px #ffffff88; }
-@media (max-width: 759px) {
-  .hero-static-photo { left: var(--scene-photo-x, calc(64% - 100svh * 0.675 * 640 / 722)); top: var(--scene-photo-y, calc(81% - 100svh * 1.35 * 0.208)); width: var(--scene-photo-width, calc(100svh * 1.35 * 640 / 722)); height: var(--scene-photo-height, calc(100svh * 1.35)); }
-  .hero-static-lens { clip-path: circle(12px at 52% 82%); }
-  .hero-static-magnify { transform-origin: 52% 82%; }
-  .hero-static-rim { left: calc(52% - 12px); top: calc(82% - 12px); width: 24px; height: 24px; }
+@media (max-width: 767px) {
+  .hero-scene { display: none; }
 }

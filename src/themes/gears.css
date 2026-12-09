@@ -324,14 +324,7 @@
   --win-shadow: 0 1px 0 hsl(219 30% 22%), 0 12px 32px -16px #000;
 }
 :root[data-portfolio-theme="gears"] .hero-editorial { color: hsl(var(--foreground)); }
-/* The opening keeps its original timing and words, in the active gear palette. */
-:root[data-portfolio-theme="gears"].booting #boot { color: hsl(var(--foreground)); background-color: var(--gear-canvas); background-image: radial-gradient(ellipse at 20% 60%,hsl(var(--gear-accent) / .1),transparent 60%),radial-gradient(hsl(var(--foreground) / .055) .7px,transparent .8px); }
-:root[data-portfolio-theme="gears"] :is(.boot-log,.boot-hint) { color: hsl(var(--muted-foreground)); }
-:root[data-portfolio-theme="gears"] .boot-mono { color: hsl(var(--primary-strong)); border-color: hsl(var(--input) / .5); }
-:root[data-portfolio-theme="gears"] :is(.boot-word i,.boot-meter::before) { background: hsl(var(--gear-accent)); }
-:root[data-portfolio-theme="gears"] .boot-meter { background: hsl(var(--input) / .4); }
-:root[data-portfolio-theme="gears"] .boot-tide { fill: var(--gear-canvas); }
-:root[data-portfolio-theme="gears"] .boot-ship { filter: grayscale(1); }
+/* Opening styles and first-paint palette live together in index.html. */
 
 /* Keep the stack's brand tiles in the active three-color ink palette. */
 :root[data-portfolio-theme="gears"] .wheel-tile { background: hsl(var(--card)) !important; color: hsl(var(--foreground)) !important; border: 1px solid hsl(var(--border)); }

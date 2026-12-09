@@ -1,5 +1,53 @@
 import { test, expect } from "@playwright/test";
 
+test("mobile omits the portrait before hydration and restores it only at tablet widths", async ({ page, browser }, info) => {
+  const requests: string[] = [], errors: string[] = [];
+  const portraitAsset = /\/(?:images\/rohan-portrait-[^/]+\.webp|assets\/hero-portrait-[^/]+\.js)$/;
+  page.on("request", (request) => { if (portraitAsset.test(request.url())) requests.push(request.url()); });
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#top");
+  for (const width of [360, 390, 767]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const dark of [false, true]) {
+      if (await page.locator("html").evaluate((el) => el.classList.contains("dark")) !== dark) await page.getByRole("button", { name: "Toggle light/dark theme" }).click();
+      await expect(page.locator(".hero-scene")).toHaveCount(0);
+      await expect(page.locator(".hero-copy")).toBeVisible();
+      await expect(page.getByRole("link", { name: /Download résumé/ })).toBeVisible();
+      await expect(page.getByRole("link", { name: /^Email/ })).toBeVisible();
+      await expect(page.locator(".hero-editorial")).toHaveCSS("background-color", dark ? "rgb(11, 10, 13)" : "rgb(246, 241, 230)");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+  expect(requests).toEqual([]);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(page.locator(".hero-scene")).toBeVisible();
+  await expect(page.locator(".hero-scene")).toHaveAttribute("data-renderer", "static", { timeout: 10000 });
+  expect(requests.some((url) => url.includes("/images/rohan-portrait-"))).toBe(true);
+  expect(requests.some((url) => url.includes("/assets/hero-portrait-"))).toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".hero-scene")).toHaveCount(0);
+  await expect(page.locator(".hero-editorial")).toHaveAttribute("data-scene-running", "false");
+  await page.getByRole("button", { name: "Toggle light/dark theme" }).click();
+  await expect(page.locator(".hero-editorial")).toHaveCSS("background-color", "rgb(246, 241, 230)");
+  await page.screenshot({ path: info.outputPath("mobile-without-portrait.png") });
+  expect(errors).toEqual([]);
+
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const fallback = await noJs.newPage(), fallbackRequests: string[] = [];
+    fallback.on("request", (request) => { if (portraitAsset.test(request.url())) fallbackRequests.push(request.url()); });
+    await fallback.goto("http://127.0.0.1:4174/");
+    await expect(fallback.locator(".hero-scene")).toBeHidden();
+    await expect(fallback.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(fallbackRequests).toEqual([]);
+    await fallback.setViewportSize({ width: 768, height: 1024 });
+    await expect(fallback.locator(".hero-scene-fallback")).toBeVisible();
+    await expect(fallback.locator(".hero-static-photo img")).toBeVisible();
+  } finally { await noJs.close(); }
+});
+
 test("terminal only captures scrolling after activation and releases it outside or on Escape", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#shell");

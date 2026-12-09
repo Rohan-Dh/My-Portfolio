@@ -73,30 +73,41 @@
 
     <!--intro-style:start-->
     <style>
-      #boot { display: none; }
+      /* Keep the opening independent of app CSS. These tokens mirror the Gear palettes. */
+      #boot {
+        --boot-canvas: #d2c6b7; --boot-ink: 15 18% 11%; --boot-muted: 15 14% 28%;
+        --boot-accent: 352 65% 32%; --boot-strong: 352 69% 28%; --boot-input: 24 16% 39%;
+        display: none;
+      }
+      html.dark #boot {
+        --boot-canvas: #0b0a0d; --boot-ink: 45 20% 96%; --boot-muted: 260 8% 72%;
+        --boot-accent: 262 85% 78%; --boot-strong: 262 85% 82%; --boot-input: 260 8% 51%;
+      }
+      #boot, #boot *, #boot *::before, #boot *::after { box-sizing: border-box; }
+      #boot p { margin: 0; }
       .booting #boot {
         position: fixed; inset: 0; z-index: 100; pointer-events: none;
         display: grid; grid-template-rows: auto 1fr auto;
-        padding: clamp(20px, 4vw, 48px); color: #efe6d6; background: #0d1521;
-        background-image: radial-gradient(55% 45% at 15% 55%, #eac06014, transparent), radial-gradient(#efe6d60f 1px, transparent 1px);
+        padding: clamp(20px, 4vw, 48px); color: hsl(var(--boot-ink)); background: var(--boot-canvas);
+        background-image: radial-gradient(ellipse at 20% 60%, hsl(var(--boot-accent) / .1), transparent 60%), radial-gradient(hsl(var(--boot-ink) / .055) .7px, transparent .8px);
         background-size: 100% 100%, 24px 24px;
         font: 400 14px/1.4 "IM Fell English SC", Georgia, serif; letter-spacing: .12em;
         animation: boot-exit 3000ms cubic-bezier(.7, 0, .2, 1) forwards;
       }
       .boot-row, .boot-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
       .boot-brand { justify-content: flex-start; gap: 12px; }
-      .boot-mono { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #efe6d640; border-radius: 50%; color: #eac060; }
-      .boot-log, .boot-hint { color: #c3b69f; }
+      .boot-mono { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid hsl(var(--boot-input) / .5); border-radius: 50%; color: hsl(var(--boot-strong)); }
+      .boot-log, .boot-hint { color: hsl(var(--boot-muted)); }
       .boot-word { position: relative; align-self: center; height: 1.1em; margin: 0; overflow: hidden; font-size: clamp(4.5rem, 17vw, 16rem); line-height: 1; letter-spacing: 0; }
       .boot-word span { position: absolute; inset: 0; opacity: 0; animation: boot-word 680ms ease-out both; }
       .boot-word span:nth-child(2) { animation-delay: 650ms; }
       .boot-word span:nth-child(3) { animation-delay: 1300ms; }
       .boot-word span:nth-child(4) { animation: boot-arrive 240ms 1950ms ease-out both; }
-      .boot-word i { display: inline-block; width: .17em; height: .17em; margin-left: .04em; border-radius: 50%; background: #eac060; }
-      .boot-meter { position: relative; width: clamp(120px, 22vw, 260px); height: 1px; background: #efe6d62e; }
-      .boot-meter::before { content: ""; position: absolute; inset: 0; background: #eac060; transform-origin: left; animation: boot-route 2500ms ease-out both; }
-      .boot-ship { position: absolute; left: 0; bottom: 0; width: 24px; height: 26px; animation: boot-sail 2500ms ease-out both; }
-      .boot-tide { position: absolute; left: 0; top: 100%; width: 100%; height: 32px; fill: #0d1521; }
+      .boot-word i { display: inline-block; width: .17em; height: .17em; margin-left: .04em; border-radius: 50%; background: hsl(var(--boot-accent)); }
+      .boot-meter { position: relative; width: clamp(120px, 22vw, 260px); height: 1px; background: hsl(var(--boot-input) / .4); }
+      .boot-meter::before { content: ""; position: absolute; inset: 0; background: hsl(var(--boot-accent)); transform-origin: left; animation: boot-route 2500ms ease-out both; }
+      .boot-ship { position: absolute; left: 0; bottom: 0; width: 24px; height: 26px; filter: grayscale(1); animation: boot-sail 2500ms ease-out both; }
+      .boot-tide { position: absolute; left: 0; top: 100%; width: 100%; height: 32px; fill: var(--boot-canvas); }
       @keyframes boot-word { 0% { opacity: 0; transform: translateY(100%); } 20%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20%); } }
       @keyframes boot-arrive { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
       @keyframes boot-route { from { transform: scaleX(0); } to { transform: scaleX(1); } }

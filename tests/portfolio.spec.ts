@@ -85,7 +85,8 @@ test("saved motion-off skips the opening", async ({ page }) => {
   await expect(page.locator("html")).not.toHaveClass(/booting/);
 });
 
-test("hero keeps a composed static fallback, native links, and no removed controls", async ({ page }) => {
+test("hero keeps a composed static fallback, native links, and no removed controls", async ({ page }, info) => {
+  if (info.project.name === "mobile") await page.setViewportSize({ width: 820, height: 1180 });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   // Exercise unsupported graphics deliberately, independently of the CI graphics driver.
@@ -362,11 +363,14 @@ test("clipboard feedback reflects failure and success", async ({ page }) => {
   await expect(page.getByText("Email copied to clipboard", { exact: true })).toBeVisible();
 });
 
-test("optional chunk failures preserve the page and its controls", async ({ page }) => {
+test("optional chunk failures preserve the page and its controls", async ({ page }, info) => {
   await page.route(/\/(StarBorder|ClickSpark|StackWheel|hero-portrait)-[^/]+\.js$/, (route) => route.abort());
   await page.goto("/");
-  await expect(page.locator(".hero-scene")).toHaveAttribute("data-renderer", "fallback");
-  await expect(page.locator(".hero-static-photo img")).toBeVisible();
+  if (info.project.name === "mobile") await expect(page.locator(".hero-scene")).toHaveCount(0);
+  else {
+    await expect(page.locator(".hero-scene")).toHaveAttribute("data-renderer", "fallback");
+    await expect(page.locator(".hero-static-photo img")).toBeVisible();
+  }
   await page.getByRole("region", { name: "Tech stack" }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { name: profile.name, exact: true })).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Download résumé", exact: true })).toBeVisible();

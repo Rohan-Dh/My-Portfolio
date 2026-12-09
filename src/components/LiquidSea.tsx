@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useIdleReady } from "@/hooks/use-enhance";
 import { useMotionPref } from "@/hooks/use-motion-pref";
-import { Waves } from "./Waves";
 import GoingMerry from "./GoingMerry";
 
 /**
@@ -41,7 +40,7 @@ const LiquidSea = () => {
             interactive: motion,
             onInteract: () => setHinted(true),
           });
-        }).catch(() => { /* retain the static SVG sea when the enhancement fails */ });
+        }).catch(() => { /* retain the gradient backdrop and static ship if the enhancement fails */ });
       },
       { rootMargin: "100px" },
     );
@@ -67,8 +66,6 @@ const LiquidSea = () => {
           "linear-gradient(180deg, transparent 0%, hsl(var(--footer-sea-deep) / 0.14) 55%, hsl(var(--footer-bg-deep)) 100%)",
       }}
     >
-      <Waves className="absolute inset-x-0 bottom-0 h-32 opacity-35" />
-
       {/* Background & body Liquid ASCII sea */}
       <canvas ref={seaRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 

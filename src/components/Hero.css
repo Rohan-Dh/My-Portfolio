@@ -36,7 +36,8 @@
   .hero-last-name { font-size: 112px; }
 }
 @media (max-width: 767px) {
-  .hero-copy-wrap { padding-top: 96px; padding-bottom: 240px; }
+  .hero-editorial { min-height: 0; --scene-background: #f6f1e6; }
+  .hero-copy-wrap { padding-top: 96px; padding-bottom: 112px; }
   .hero-first-name { font-size: clamp(50px, 14vw, 72px); }
   .hero-last-name { font-size: clamp(50px, 14.5vw, 76px); }
   .hero-kicker { font-size: 9px; gap: 8px; margin-bottom: 25px; }

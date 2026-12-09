@@ -60,14 +60,15 @@ test("hero model preserves idle, native press, spring, navigation and scroll beh
   expect(region.lens.radiusScale).toBeCloseTo(1, 2);
 });
 
-test("live hero renders graphics and handles the complete native input lifecycle", async ({ browser }, info) => {
+test("desktop and tablet hero render graphics and handle the complete native input lifecycle", async ({ browser }, info) => {
   test.setTimeout(120_000);
-  const mobile = info.project.name === "mobile";
+  const touch = info.project.name === "mobile";
+  const viewport = touch ? { width: 820, height: 1180 } : { width: 1280, height: 800 };
   const graphicsBrowser = await browser.browserType().launch({
     executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined,
     args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
-  const context = await graphicsBrowser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, hasTouch: mobile, deviceScaleFactor: 1 });
+  const context = await graphicsBrowser.newContext({ viewport, hasTouch: touch, deviceScaleFactor: 1 });
   // Test-only capability override exercises live shaders on the software CI adapter.
   // Production continues to reject software renderers and uses the composed fallback.
   await context.addInitScript(() => {
@@ -114,17 +115,17 @@ test("live hero renders graphics and handles the complete native input lifecycle
     });
     const idleRadiusInRange = async () => {
       const radius = await renderedRadius();
-      return radius >= (mobile ? 12 : 16) - 1 && radius <= (mobile ? 18 : 25) + 1;
+      return radius >= 15 && radius <= 26;
     };
     await expect.poll(idleRadiusInRange).toBe(true);
-    await expect(scene.locator(".hero-static-rim")).toHaveCSS("width", mobile ? "24px" : "32px");
+    await expect(scene.locator(".hero-static-rim")).toHaveCSS("width", "32px");
     const dimensions = await scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => ({ width: el.width, height: el.height, cssWidth: el.clientWidth, cssHeight: el.clientHeight }));
-    expect(dimensions.width).toBe(mobile ? 390 : 1280);
-    expect(dimensions.height).toBeGreaterThanOrEqual(mobile ? 844 : 800);
+    expect(dimensions.width).toBe(viewport.width);
+    expect(dimensions.height).toBeGreaterThanOrEqual(viewport.height);
     expect(dimensions.cssWidth).toBe(dimensions.width);
     await page.screenshot({ path: info.outputPath("hero-live.png") });
-    const x = mobile ? 270 : 1050, y = mobile ? 670 : 280;
-    if (mobile) {
+    const x = touch ? 600 : 1050, y = touch ? 400 : 280;
+    if (touch) {
       await page.touchscreen.tap(x, y); await page.touchscreen.tap(x, y);
       await expect(host).toHaveAttribute("data-scene-impacts", "0");
       await expect(host).toHaveAttribute("data-scene-mode", "idle");
@@ -203,20 +204,28 @@ test("live hero renders graphics and handles the complete native input lifecycle
     await expect(host).toHaveAttribute("data-scene-running", "false");
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(host).toHaveAttribute("data-scene-running", "true");
-    await page.setViewportSize(mobile ? { width: 430, height: 932 } : { width: 1440, height: 900 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(scene).toHaveCount(0);
+    await expect(host).toHaveAttribute("data-scene-running", "false");
+    await page.setViewportSize(viewport);
+    await expect(scene).toHaveAttribute("data-renderer", "webgl", { timeout: 20_000 });
+    await expect(host).toHaveAttribute("data-scene-running", "true");
+    await page.setViewportSize(touch ? { width: 900, height: 1200 } : { width: 1440, height: 900 });
     // Software graphics rebuilds can exceed the default five seconds on shared CI runners.
-    await expect.poll(() => scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(mobile ? 430 : 1440);
+    await expect.poll(() => scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(touch ? 900 : 1440);
     // Loss of graphics must replace the live artwork and stay paused after resize/scroll.
     await scene.locator(".hero-scene-gpu").evaluate((el: HTMLCanvasElement) => el.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext());
     await expect(scene).toHaveAttribute("data-renderer", "static");
     await expect(host).toHaveAttribute("data-scene-running", "false");
-    await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 });
-    await expect.poll(() => scene.locator(".hero-scene-still").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(mobile ? 390 : 1280);
+    await page.setViewportSize(viewport);
+    await expect.poll(() => scene.locator(".hero-scene-still").evaluate((el: HTMLCanvasElement) => el.width), { timeout: 15_000 }).toBe(viewport.width);
     await expect(scene).toHaveAttribute("data-renderer", "static");
     // First test a genuinely late effect download: already visible content must not fade out again.
     await page.route(/\/assets\/hero-portrait-[^/]+\.js$/, async (route) => { await new Promise((resolve) => setTimeout(resolve, 3500)); await route.continue(); });
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator("#boot")).toHaveCount(0, { timeout: 5000 });
+    // Forced software WebGL can delay timer delivery while recreating a context.
+    // The normal startup tests separately enforce the opening's independent timing.
+    await expect(page.locator("#boot")).toHaveCount(0, { timeout: 15_000 });
     await expect(scene).toHaveAttribute("data-renderer", "webgl", { timeout: 20_000 });
     await expect(host).toHaveAttribute("data-hero-phase", "ready");
     expect(await page.evaluate(() => Reflect.get(window, "heroEntrances"))).toEqual([]);
